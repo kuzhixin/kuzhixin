@@ -10,6 +10,7 @@ html,body{background:#f1f0ed!important}
 #kz{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);overflow:hidden;background:#f1f0ed;color:#1b1b1b;z-index:2;font-family:var(--serif);user-select:none;-webkit-user-select:none;touch-action:none}
 #kz:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 #kz .sm{position:absolute;border-radius:50%;background:radial-gradient(rgba(120,120,125,.22),transparent 65%);filter:blur(18px);pointer-events:none;animation:smk 14s ease-in-out infinite alternate}
+@keyframes blink{50%{opacity:.35}}
 @keyframes smk{to{transform:translate(18px,-14px) scale(1.15);opacity:.6}}
 #kz .ab{position:absolute;transition:all .9s cubic-bezier(.2,.8,.2,1)}
 #kz .itl{font-family:"Didot","Bodoni 72","Cormorant Garamond","Times New Roman",serif;font-style:italic}
@@ -33,7 +34,7 @@ html,body{background:#f1f0ed!important}
 #kz .box b{display:block;font-size:4.8vw;font-weight:700;letter-spacing:.3vw;margin:.4vw 0 .2vw;line-height:1.1}
 #kz .box .fg{color:#8a2a33;font-size:1.55vw}
 #kz .lk{transition:opacity .6s}
-#kz.desk .lk{opacity:0;pointer-events:none}
+#kz.desk .lk{opacity:0!important;pointer-events:none;animation-play-state:paused}
 #kz .dk{opacity:0;transition:opacity .8s .3s;pointer-events:none}
 #kz.desk .dk{opacity:1;pointer-events:auto}
 #kz .rq{display:inline-block;width:2.5vw;height:2.5vw;background:#7d1d27;vertical-align:-2px;margin-right:8px}
@@ -43,6 +44,25 @@ html,body{background:#f1f0ed!important}
 #kz .arcA{transition:all .9s}
 #kz .tap{position:absolute;width:46px;height:46px;border-radius:50%;border:1.2px solid rgba(138,42,51,.5);background:rgba(138,42,51,.08);pointer-events:none;transform:translate(-50%,-50%) scale(.4);opacity:0}
 #kz .tap.go{animation:tp .6s ease-out}@keyframes tp{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.2)}}
+
+#kz .drw{stroke-dasharray:1;stroke-dashoffset:1;animation:drw 1.8s cubic-bezier(.6,0,.2,1) forwards}
+#kz .drw.d2{animation-delay:.25s}#kz .drw.d3{animation-delay:.5s}
+@keyframes drw{to{stroke-dashoffset:0}}
+#kz .lines .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.6,0,.2,1)}
+#kz.desk .lines .ln{stroke-dashoffset:0}
+#kz .fin{opacity:0;animation:fin 1.1s ease forwards}
+@keyframes fin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#kz .hrt{opacity:0;animation:hin 1.6s .3s ease forwards,beat 2.6s 1.9s ease-in-out infinite}
+@keyframes hin{from{opacity:0;filter:blur(6px)}to{opacity:.88;filter:none}}
+#kz .eye{clip-path:inset(0 100% 0 0);animation:eyeIn 1.2s .9s cubic-bezier(.7,0,.2,1) forwards}
+@keyframes eyeIn{to{clip-path:inset(0 0 0 0)}}
+#kz.desk .eye{opacity:0;transform:translateY(-8px)}
+#kz .box{transform:scale(.96)}#kz.desk .box{transform:none;transition:opacity .6s .5s,transform .6s .5s}
+#kz.desk .nd b:before{animation:pop .5s ease both}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
+.kp{opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}.kp.open{opacity:1}
+.kp .lt,.kp .to,.kp .cap2{animation:fin .9s ease both}
+
 /* letter pages */
 .kp{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:29;background:#f3f2ef;color:#1b1b1b;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);font-family:var(--serif)}
 .kp.open{transform:none}
@@ -77,13 +97,13 @@ k.innerHTML=`
 <svg class="base" id="kzs" preserveAspectRatio="none"></svg>
 <img class="hrt" src="heart.png" alt="">
 <div class="ab lk eye"><img src="eye.jpg" alt=""><i></i></div>
-<div class="ab lk fg" style="left:59%;top:25.9%;font-size:1.9vw">fig. 01 — the eye remembers</div>
-<div class="ab itl clk" id="kclk" style="left:6.5%;top:15.4%;font-size:13.5vw"></div>
-<div class="ab lk fg" id="kf0" style="left:7.3%;top:24.8%;font-size:2.3vw">fig. 00 — the hour it rained</div>
+<div class="ab lk fg fin" style="animation-delay:1.6s;left:59%;top:25.9%;font-size:1.9vw">fig. 01 — the eye remembers</div>
+<div class="ab itl clk fin" id="kclk" style="left:6.5%;top:15.4%;font-size:13.5vw"></div>
+<div class="ab lk fg fin" id="kf0" style="animation-delay:.5s;left:7.3%;top:24.8%;font-size:2.3vw">fig. 00 — the hour it rained</div>
 <div class="ab dk" style="left:6.5%;top:8.3%;font-size:2.5vw"><span class="rq"></span><span class="itl" style="color:#555;font-size:2.6vw">· · · WITHERED</span><div style="font-weight:700;margin:.9vw 0 0 5.4vw;font-size:2.5vw">(枯枝信</div></div>
 <div class="ab dk fg" id="kdate" style="left:72.3%;top:13.4%;font-size:1.7vw"></div>
-<div class="ab lk" style="left:6.5%;top:83.4%;font-size:2.4vw" id="kl1"><span class="rq"></span><span class="itl" style="color:#555;font-size:2.4vw">· · · <span id="kun">1</span> letter</span><div style="color:#8c8b88;margin:.9vw 0 0 4vw;font-size:2.2vw" id="kl2"></div></div>
-<div class="ab lk fg" style="left:0;right:0;text-align:center;top:90.6%;font-size:1.9vw">— swipe —</div>
+<div class="ab lk fin" style="animation-delay:1.4s;left:6.5%;top:83.4%;font-size:2.4vw" id="kl1"><span class="rq"></span><span class="itl" style="color:#555;font-size:2.4vw">· · · <span id="kun">1</span> letter</span><div style="color:#8c8b88;margin:.9vw 0 0 4vw;font-size:2.2vw" id="kl2"></div></div>
+<div class="ab lk fg" style="left:0;right:0;text-align:center;top:90.6%;font-size:1.9vw;animation:fin 1s 2s ease both,blink 2.4s 3s ease-in-out infinite">— swipe —</div>
 <div class="box" data-k="letter"><div class="fg">fig. 02</div><b>信笺</b><div class="fg" id="kbu">2 unread</div></div>
 ${NODES.map(n=>`<div class="nd" data-k="${n[5]}" style="left:calc(${n[3]}% - 5px);top:calc(${n[4]}% - 12px)"><i class="q ${n[6]?'n':''}"></i><b>${n[0]}</b><div class="fg">fig. ${n[1]} — ${n[2]}</div></div>`).join('')}
 <div class="tap" id="ktap"></div>`;
@@ -94,8 +114,8 @@ function drawBase(){const W=k.clientWidth,H=k.clientHeight,s=$('kzs');s.setAttri
  const cx=W*.5,cy=H*.53,R=W*.385,desk=k.classList.contains('desk');
  const arc=(r,a0,a1)=>{const p=a=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];const A=p(a0),B=p(a1);const lg=Math.abs(a0-a1)>Math.PI?1:0;return `M${A[0]} ${A[1]}A${r} ${r} 0 ${lg} 1 ${B[0]} ${B[1]}`};
  const rad=d=>d*Math.PI/180;
- let h=`<path d="${arc(W*.48,rad(178),rad(8))}" fill="none" stroke="#c6c5c2" stroke-width=".8"/><path d="${arc(W*.43,rad(160),rad(12))}" fill="none" stroke="#bdbcb9" stroke-width=".8"/><path d="${arc(R,rad(188),rad(-6))}" fill="none" stroke="#232a6e" stroke-width="1.6"/>`;
- h+=`<g class="lines">${NODES.map(n=>`<line class="ln" x1="${cx}" y1="${cy}" x2="${W*n[3]/100}" y2="${H*n[4]/100}"/>`).join('')}<line class="ln" x1="${cx}" y1="${cy}" x2="${W*.22}" y2="${H*.39}" style="stroke:#c99"/></g>`;
+ let h=`<path pathLength="1" class="drw d3" d="${arc(W*.48,rad(178),rad(8))}" fill="none" stroke="#c6c5c2" stroke-width=".8"/><path pathLength="1" class="drw d2" d="${arc(W*.43,rad(160),rad(12))}" fill="none" stroke="#bdbcb9" stroke-width=".8"/><path pathLength="1" class="drw" d="${arc(R,rad(188),rad(-6))}" fill="none" stroke="#232a6e" stroke-width="1.6"/>`;
+ h+=`<g class="lines">${NODES.map(n=>`<line class="ln" pathLength="1" style="transition-delay:${.15+NODES.indexOf(n)*.07}s" x1="${cx}" y1="${cy}" x2="${W*n[3]/100}" y2="${H*n[4]/100}"/>`).join('')}<line class="ln" pathLength="1" x1="${cx}" y1="${cy}" x2="${W*.22}" y2="${H*.39}" style="stroke:#c99"/></g>`;
  h+=`<line x1="0" y1="${H*.14}" x2="${W}" y2="${H*.89}" stroke="#7a7a7a" stroke-width="1" stroke-dasharray="14 9"/>`;
  s.innerHTML=h;k._line=[0,H*.14,W,H*.89]}
 let drops=[];
