@@ -40,7 +40,7 @@ const preview=m=>m?({text:m.x,img:'[照片]',voice:'[语音] '+(m.d||1)+'″',st
 
 /* ---------- css ---------- */
 const css=`
-#wxa{position:fixed;inset:0;z-index:28;touch-action:pan-y;overscroll-behavior:none;background:#f3f2ee;color:#1b1b1b;font-family:'Songti SC','Noto Serif SC',var(--serif,serif);overflow:hidden;opacity:0;transition:opacity .35s}
+#wxa{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:28;touch-action:pan-y;overscroll-behavior:none;background:#f3f2ee;color:#1b1b1b;font-family:'Songti SC','Noto Serif SC',var(--serif,serif);overflow:hidden;opacity:0;transition:opacity .35s}
 #wxa.on{opacity:1}#wxa *{box-sizing:border-box}
 #wxa .vw{position:absolute;inset:0;background:#f3f2ee;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-top:env(safe-area-inset-top);padding-bottom:calc(70px + env(safe-area-inset-bottom));transform:translateX(100%);transition:transform .32s cubic-bezier(.3,.7,.2,1)}
 #wxa .vw{overscroll-behavior:none}#wxa .vw::-webkit-scrollbar{display:none}#wxa .vw.in{transform:none}#wxa .vw.root{transform:none;transition:none}#wxa .vw.back{transform:translateX(-28%)}
@@ -70,7 +70,7 @@ const css=`
 #wxa .bb{border:1px solid #999;padding:9px 12px;font-size:14px;max-width:230px;line-height:1.6;background:rgba(255,255,255,.45);word-break:break-word;white-space:pre-wrap}#wxa .me .bb{border-color:#8a2a33}
 #wxa .q{font-size:11px;color:#999;border:1px dashed #bbb;padding:4px 8px;margin-bottom:4px;max-width:230px}
 #wxa .tm{text-align:center;font:italic 10px Georgia,serif;color:#bbb;margin:14px 0 4px}#wxa .tm.s{font-style:normal;font-family:inherit}
-#wxa .tab{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e4e2de;background:#f3f2ee;z-index:5}
+#wxa .tab{position:fixed;left:0;right:0;bottom:var(--kzGap,0px);display:flex;justify-content:space-around;padding:10px 0 calc(10px + env(safe-area-inset-bottom));border-top:1px solid #e4e2de;background:#f3f2ee;z-index:5}
 #wxa .tab b{font-weight:400;font-size:12px;color:#aaa;text-align:center;position:relative;min-width:50px}#wxa .tab b.on{color:#1b1b1b}#wxa .tab b.on:before{content:'';position:absolute;left:2px;top:4px;width:5px;height:5px;background:#7d1d27}#wxa .tab b span{display:block;font:italic 8px Georgia,serif;color:#ccc}
 #wxa .tab b i{position:absolute;right:0;top:-4px;min-width:14px;height:14px;border-radius:7px;background:#7d1d27;color:#fff;font:9px/14px -apple-system;padding:0 3px;font-style:normal}
 #wxa .dot{display:inline-block;min-width:16px;height:16px;border-radius:8px;background:#7d1d27;color:#fff;font-size:10px;text-align:center;line-height:16px;padding:0 4px;font-family:-apple-system}
@@ -82,7 +82,7 @@ const css=`
 #wxa input.f,#wxa textarea.f{width:100%;border:0;border-bottom:1px solid #d6d2cb;background:none;font-size:16px;padding:8px 0;outline:none;font-family:inherit;color:#1b1b1b;border-radius:0}
 #wxa textarea.f{border:1px solid #d6d2cb;padding:10px;min-height:90px;background:#fbfaf6;resize:none}
 /* chat bar */
-#wxa .bar{position:fixed;left:0;right:0;bottom:0;background:#ece9e4;border-top:1px solid #d6d2cb;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:6}
+#wxa .bar{position:fixed;left:0;right:0;bottom:var(--kzGap,0px);background:#ece9e4;border-top:1px solid #d6d2cb;padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:6}
 #wxa .bar .in{display:flex;gap:8px;align-items:flex-end}
 #wxa .bar textarea{flex:1;border:0;border-bottom:1px solid #bbb;background:none;font-size:16px;font-family:inherit;padding:6px 2px;resize:none;max-height:96px;outline:none;line-height:1.4;height:34px;border-radius:0}
 #wxa .ic{width:30px;height:30px;border:1px solid #777;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#555;flex-shrink:0;background:none}
@@ -97,12 +97,12 @@ const css=`
 #wxa .sg .bx{height:68px;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden;font-size:12px}
 #wxa .typing{font:italic 10px Georgia,serif;color:#c9a0a4;margin:0 16px 8px 64px}
 #wxa .menu{position:fixed;z-index:20;background:#1f1e1e;color:#f3f2ee;display:flex;font-size:12px;box-shadow:0 6px 20px rgba(0,0,0,.2)}#wxa .menu b{font-weight:400;padding:9px 12px}
-#wxa .mask{position:fixed;inset:0;z-index:15;background:rgba(20,10,10,.45);display:flex;align-items:center;justify-content:center}
-#wxa .sheet{position:fixed;left:0;right:0;bottom:0;z-index:16;background:#f8f7f3;padding:20px 24px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.12);transform:translateY(105%);transition:transform .32s}#wxa .sheet.on{transform:none}
-#wxa .call{position:fixed;inset:0;z-index:18;background:#1a1a1c;color:#d9d7d2;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+#wxa .mask{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:15;background:rgba(20,10,10,.45);display:flex;align-items:center;justify-content:center}
+#wxa .sheet{position:fixed;left:0;right:0;bottom:var(--kzGap,0px);z-index:16;background:#f8f7f3;padding:20px 24px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -6px 24px rgba(0,0,0,.12);transform:translateY(105%);transition:transform .32s}#wxa .sheet.on{transform:none}
+#wxa .call{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:18;background:#1a1a1c;color:#d9d7d2;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
 #wxa .cap2{flex:1;overflow-y:auto;padding:0 28px;font-size:13px;line-height:1.8;color:#aaa;text-align:center}
 #wxa .cap2 .u{color:#777}#wxa .cap2 .c{color:#e6dcdc}
-#wxa .viewer{position:fixed;inset:0;z-index:19;background:#111;display:flex;flex-direction:column;justify-content:center}
+#wxa .viewer{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:19;background:#111;display:flex;flex-direction:column;justify-content:center}
 #wxa input[type=time]{-webkit-appearance:none;appearance:none;font-family:inherit;color:inherit}#wxa input[type=time]::-webkit-calendar-picker-indicator{display:none}
 @keyframes wxbeat{0%,100%{transform:scale(1)}15%{transform:scale(1.06)}30%{transform:scale(.98)}45%{transform:scale(1.04)}}
 @keyframes wxecg{from{stroke-dashoffset:600}to{stroke-dashoffset:0}}
