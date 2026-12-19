@@ -7,7 +7,7 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)]}
 
 const css=`
-#kzsp{position:fixed;inset:0;z-index:200;background:#f4f3f0;color:#1b1b1b;font-family:var(--serif,'Songti SC',serif);overflow:hidden;transition:opacity .9s}
+#kzsp{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:200;background:#f4f3f0;color:#1b1b1b;font-family:var(--serif,'Songti SC',serif);overflow:hidden;transition:opacity .9s}
 #kzsp *{box-sizing:border-box}
 #kzsp .a{position:absolute;opacity:0;transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
 #kzsp .a.on{opacity:1;transform:none!important}
@@ -23,7 +23,7 @@ const css=`
 #kzsp .drop{position:absolute;width:1.6vw;height:2.2vw;border:1px solid #555;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:kzdrop 2.4s ease-in infinite}
 #kzsp .skip{position:absolute;right:5vw;bottom:calc(5vw + env(safe-area-inset-bottom));font-size:2.6vw;color:#aaa;letter-spacing:.2em}
 /* 须知 · 挂号回执 */
-#kzr{position:fixed;inset:0;z-index:199;background:#f4f3f0;overflow-y:auto;font-family:var(--serif,'Songti SC',serif);color:#1b1b1b;opacity:0;transition:opacity .8s;-webkit-overflow-scrolling:touch}
+#kzr{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:199;background:#f4f3f0;overflow-y:auto;font-family:var(--serif,'Songti SC',serif);color:#1b1b1b;opacity:0;transition:opacity .8s;-webkit-overflow-scrolling:touch}
 #kzr.on{opacity:1}#kzr *{box-sizing:border-box}
 #kzr .in{padding:calc(env(safe-area-inset-top) + 7vw) 6vw 14vw;position:relative;min-height:100%}
 #kzr .tr{position:absolute;right:-10vw;top:calc(env(safe-area-inset-top) + 10vw);width:46vw;opacity:.28;pointer-events:none}
@@ -85,7 +85,7 @@ async function keyFor(code,salt){const b=await sha((salt||SALT)+'|'+code);let k=
 function devCode(){let c=LS('dev2',null);if(!c){const r=crypto.getRandomValues(new Uint8Array(12));const s=[...r].map(x=>'0123456789ABCDEF'[x%16]).join('');c='KZX-'+s.match(/.{4}/g).join('-');SV('dev2',c)}return c}
 window.KZkey={keyFor,devCode};
 const css3=`
-#kzg{position:fixed;inset:0;z-index:199;background:#f3f2ee;color:#1b1b1b;font-family:'Songti SC','Noto Serif SC',var(--serif,serif);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .8s}
+#kzg{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:199;background:#f3f2ee;color:#1b1b1b;font-family:'Songti SC','Noto Serif SC',var(--serif,serif);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .8s}
 #kzg.on{opacity:1}#kzg *{box-sizing:border-box}
 #kzg .in{position:relative;min-height:100%;padding:calc(env(safe-area-inset-top) + 30vw) 10vw 14vw}
 #kzg .tr1{position:absolute;right:-8vw;top:calc(env(safe-area-inset-top) + 4vw);width:58vw;opacity:.26;pointer-events:none}
