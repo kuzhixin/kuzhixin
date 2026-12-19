@@ -60,12 +60,14 @@ html,body{background:#f1f0ed!important}
 #kz .box{transform:scale(.96)}#kz.desk .box{transform:none;transition:opacity .6s .5s,transform .6s .5s}
 #kz.desk .nd b:before{animation:pop .5s ease both}
 @keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.4)}100%{transform:scale(1)}}
-.kp{opacity:0;transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s}.kp.open{opacity:1}
+.kp{opacity:0;transition:opacity .55s ease}.kp.open{opacity:1}.kp .kh,.kp .kb{opacity:0;transition:opacity .9s ease .35s}.kp.open .kh,.kp.open .kb{opacity:1}
+.kp input.f{width:100%;border:0;border-bottom:1px solid #dcdad6;background:none;outline:none;font-family:var(--serif);font-size:16px;padding:10px 0;color:#1b1b1b;border-radius:0}
+.kp .lb{display:block;font-size:10px;letter-spacing:2px;color:#999;margin-top:22px;font-family:'Helvetica Neue',sans-serif}
+.kp .btn2{display:inline-block;margin-top:26px;padding:10px 0;border-bottom:1.2px solid #8a2a33;color:#8a2a33;font-size:14px;cursor:pointer}
 .kp .lt,.kp .to,.kp .cap2{animation:fin .9s ease both}
 
 /* letter pages */
-.kp{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:29;background:#f3f2ef;color:#1b1b1b;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);font-family:var(--serif)}
-.kp.open{transform:none}
+.kp{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:29;background:#f3f2ef;color:#1b1b1b;display:flex;flex-direction:column;font-family:var(--serif)}
 .kp .kh{display:flex;justify-content:space-between;align-items:center;padding:calc(var(--st) + 12px) 22px 10px;font-size:15px}
 .kp .kh span{cursor:pointer}.kp .kh .r{font-size:12px;letter-spacing:2px;color:#777}
 .kp .kb{flex:1;overflow-y:auto;overflow-x:hidden;padding:24px 26px 40px;overscroll-behavior:contain}
@@ -137,14 +139,7 @@ k.addEventListener('pointerup',e=>{const dy=e.clientY-sy,dx=e.clientX-sx;const d
  const t=e.target.closest('[data-k]');if(t&&Math.abs(dy)<10){const tp=$('ktap');tp.style.left=e.clientX+'px';tp.style.top=e.clientY+'px';tp.classList.remove('go');void tp.offsetWidth;tp.classList.add('go');setTimeout(()=>go(t.dataset.k),260)}});
 
 function go(key){
- if(key==='letter')return openLetter();
- if(key==='box')return openBox();
- if(key==='diary')return openDiary();
- if(key==='wb'){renderWB();openSheet('wb');return}
- if(key==='set'){fillSet();openSheet('set');return}
- if(key==='circle'){openRoom('relmap');return}
- if(key==='index')return openIndex();
- if(key==='meet'){$('rcap').textContent='MEETING';$('ren').textContent='MEETING · 见面';$('rt').textContent='见面';$('rs').textContent='a room in the rain';$('ric').innerHTML='<svg class="i"><use href="#i-bell"/></svg>';openSheet('room')}
+ ({letter:openLetter,box:openBox,diary:openDiary,wb:openWB,set:openRole,circle:openCircle,index:openLog,meet:openMeet}[key]||(()=>{}))();
 }
 /* ---- page helper ---- */
 function page(head,right,body,onR){const p=document.createElement('div');p.className='kp';p.innerHTML=`<div class="kh"><span data-c>‹ ${head}</span><span class="r" data-r>${right||''}</span></div><div class="kb">${body}</div>`;document.body.appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('open')));
@@ -168,8 +163,25 @@ function openBox(){const rows=L.slice().reverse().map(x=>`<div class="it" data-i
  const p=page('信匣','',`<div class="cap2">fig. 05 — archive</div><h3>信匣</h3><div style="border-top:1.3px solid #1b1b1b">${rows||'<p class="wait">还没有信。</p>'}</div>`);
  p.querySelector('.kb').addEventListener('click',e=>{const r=e.target.closest('[data-id]');if(!r)return;const x=L.find(y=>y.id==r.dataset.id);x.read=1;SV('letters',L);page('信匣','',letterView(x))})}
 function openDiary(){const D=LS('diary',[]);const p=page('日记','记下',`<div class="cap2">fig. 09 — diary · ${fmt(Date.now()).slice(0,10)}</div><textarea id="kdi" style="min-height:30vh"></textarea><div class="grp">PAST · 过去的日记</div>${D.slice().reverse().map(x=>`<div class="it"><s>${fmt(x.ts).slice(5,10)}</s><p>${esc(x.t)}</p></div>`).join('')||'<p class="wait">还没有写过。</p>'}`,pp=>{const v=pp.querySelector('#kdi').value.trim();if(!v)return;D.push({t:v,ts:Date.now()});SV('diary',D);toast('记下了');pp.querySelector('[data-c]').click();setTimeout(openDiary,540)})}
-function openIndex(){const G=[['日常',['聊天','回忆','他的房间','他今天的样子','删掉的话','写给某天的信','他的语音']],['档案',['人物档案','人际','秘密关系','记忆网','城市地图','编年史','没走的路','私人博物馆']],['超越',['你不在时','时间线分叉','视角互换','第四面墙']],['房间',['塔罗','火漆信','雾窗','深夜电台','等待','心跳','想念潮汐','共振','气味','两地天空','影子信','平行宇宙','共读一页','默契','晚安','查手机']],['一起玩',['手谈','纸飞机','同一张纸','赌约','一起种的树']]];
- let i=0;const p=page('录','',`<div class="cap2">fig. 07 — index</div><h3>录</h3>${G.map(g=>`<div class="grp">${g[0]}</div>${g[1].map(n=>`<div class="it" data-n="${n}"><s>${p2(++i)}</s><p>${n}</p><em style="color:#999">⟶</em></div>`).join('')}`).join('')}`);
- p.querySelector('.kb').addEventListener('click',e=>{const r=e.target.closest('[data-n]');if(!r)return;const n=r.dataset.n;if(n==='聊天'){openChat();return}openRoom(ROOM_MAP[n])})}
+
+function openWB(){const W=(typeof WB!=='undefined')?WB:LS('wb',[]);
+ const p=page('世界书','＋ 写一页',`<div class="cap2">fig. 03 — lore</div><h3>世界书</h3><div style="border-top:1.3px solid #1b1b1b">${W.map((e,i)=>`<div class="it" data-i="${i}"><s>${p2(i+1)}</s><p style="${e.on?'':'opacity:.35'}">${esc(e.n)}</p><em style="color:#999">${esc(e.c||'')}${e.a?' · 常驻':''}</em></div>`).join('')||'<p class="wait">还没有设定。</p>'}</div><div class="grp">点开一页可以修改；「常驻」会一直写进他的记忆</div>`,()=>editWB(-1));
+ p.querySelector('.kb').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(r)editWB(+r.dataset.i)})}
+function editWB(i){const W=(typeof WB!=='undefined')?WB:LS('wb',[]);const e=i>=0?W[i]:{n:'',c:'其他',k:'',t:'',a:0,on:1};
+ const p=page('世界书','收好',`<div class="cap2">fig. 03 — lore · no.${p2(i>=0?i+1:W.length+1)}</div><span class="lb">名</span><input class="f" id="wn" value="${esc(e.n)}" style="font-size:22px;font-weight:700"><span class="lb">唤起它的词 · 用逗号分开</span><input class="f" id="wk" value="${esc(e.k||'')}"><span class="lb">正文</span><textarea id="wt" style="min-height:34vh">${esc(e.t||'')}</textarea><div style="display:flex;gap:26px"><span class="btn2" id="wa">${e.a?'● 常驻':'○ 常驻'}</span><span class="btn2" id="wo">${e.on?'● 启用':'○ 启用'}</span>${i>=0?'<span class="btn2" id="wd" style="color:#999;border-color:#ccc">删掉</span>':''}</div>`,pp=>{
+  const v={n:pp.querySelector('#wn').value.trim()||'无题',k:pp.querySelector('#wk').value.replace(/[，、\s]+/g,','),t:pp.querySelector('#wt').value,c:e.c||'其他',a:e.a,on:e.on};
+  if(i>=0)Object.assign(W[i],v);else W.push({id:Date.now(),...v});SV('wb',W);toast('收好了');pp.querySelector('[data-c]').click();closeKP();setTimeout(openWB,600)});
+ p.querySelector('#wa').onclick=ev=>{e.a=e.a?0:1;ev.target.textContent=e.a?'● 常驻':'○ 常驻'};p.querySelector('#wo').onclick=ev=>{e.on=e.on?0:1;ev.target.textContent=e.on?'● 启用':'○ 启用'};
+ const d=p.querySelector('#wd');if(d)d.onclick=()=>{if(!confirm('删掉「'+e.n+'」？'))return;W.splice(i,1);SV('wb',W);p.querySelector('[data-c]').click();closeKP();setTimeout(openWB,600)}}
+function closeKP(){document.querySelectorAll('.kp').forEach(x=>{x.classList.remove('open');setTimeout(()=>x.remove(),560)})}
+function openRole(){const F=[['char','他的名字'],['persona','他是谁 · 人设',1],['user','你的名字'],['start','认识的那天'],['base','API 地址'],['key','API Key'],['model','模型']];
+ const p=page('角色','保存',`<div class="cap2">fig. 04 — persona</div><h3>角色</h3>${F.map(f=>`<span class="lb">${f[1]}</span>${f[2]?`<textarea id="r_${f[0]}" style="min-height:22vh">${esc(S[f[0]]||'')}</textarea>`:`<input class="f" id="r_${f[0]}" ${f[0]==='key'?'type="password"':''} ${f[0]==='start'?'type="date"':''} value="${esc(S[f[0]]||'')}" placeholder="${f[0]==='base'?'https://api.openai.com/v1':f[0]==='model'?'gpt-4o-mini':''}">`}`).join('')}<div><span class="btn2" id="rup">检查更新</span><span class="cap2" style="margin-left:16px">version ${typeof APP_VER!=='undefined'?APP_VER:''}</span></div>`,pp=>{F.forEach(f=>S[f[0]]=pp.querySelector('#r_'+f[0]).value.trim());SV('set',S);tick();toast('已保存');pp.querySelector('[data-c]').click()});
+ p.querySelector('#rup').onclick=()=>checkUpdate(true)}
+function openCircle(){const C=LS('circle',[{n:'你',r:'写信的人',d:'他每封信都在等的那个人'},{n:'老周',r:'发小',d:'唯一知道他在给谁写信的人'},{n:'沈薇',r:'过去',d:'很久没有联系了'}]);
+ const p=page('圈','＋ 添一个人',`<div class="cap2">fig. 06 — circle</div><h3>圈</h3><div style="border-top:1.3px solid #1b1b1b">${C.map((c,i)=>`<div class="it" data-i="${i}" style="align-items:flex-start"><s>${p2(i+1)}</s><p style="white-space:normal"><b>${esc(c.n)}</b> <span class="cap2">${esc(c.r)}</span><br><span style="font-size:13px;color:#888">${esc(c.d)}</span></p></div>`).join('')}</div><div class="grp">${esc(CN())} 身边的人 · 点一下删掉</div>`,()=>{const n=prompt('名字');if(!n)return;const r=prompt('和他的关系')||'';const d=prompt('一句话')||'';C.push({n,r,d});SV('circle',C);closeKP();setTimeout(openCircle,600)});
+ p.querySelector('.kb').addEventListener('click',e=>{const r=e.target.closest('[data-i]');if(!r)return;const c=C[+r.dataset.i];if(confirm('从圈里删掉「'+c.n+'」？')){C.splice(+r.dataset.i,1);SV('circle',C);closeKP();setTimeout(openCircle,600)}})}
+function openLog(){const D=LS('diary',[]);const E=[...L.map(x=>({ts:x.ts,t:(x.from==='him'?'收到来信 · ':'寄出一封 · ')+x.text.split('\n')[0]})),...D.map(x=>({ts:x.ts,t:'日记 · '+x.t.split('\n')[0]})),{ts:new Date((S.start||'2026-11-01')+'T00:00').getTime(),t:'认识 '+CN()+' 的那天'}].sort((a,b)=>b.ts-a.ts);
+ page('录','',`<div class="cap2">fig. 07 — index</div><h3>录</h3><div style="display:flex;gap:34px;margin-bottom:16px"><div><div style="font-size:30px" class="itl">${L.length}</div><div class="lb" style="margin:0">封信</div></div><div><div style="font-size:30px" class="itl">${D.length}</div><div class="lb" style="margin:0">篇日记</div></div><div><div style="font-size:30px" class="itl">${Math.max(1,Math.floor((Date.now()-new Date((S.start||'2026-11-01')+'T00:00'))/864e5)+1)}</div><div class="lb" style="margin:0">天</div></div></div><div style="border-top:1.3px solid #1b1b1b">${E.map(x=>`<div class="it"><s>${fmt(x.ts).slice(2,10)}</s><p>${esc(x.t)}</p></div>`).join('')}</div>`)}
+function openMeet(){page('见面','',`<div class="cap2">fig. 08 — meeting</div><h3>见面</h3><p class="wait" style="margin-top:60px;text-align:center;line-height:2.2">这一页还空着。<br>等雨停的那天再写。</p>`)}
 window.KZ={tick,setDesk};
 })();
