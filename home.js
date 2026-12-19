@@ -127,7 +127,8 @@ const PAGES=[
  {sl:SL,n:[['世界书','03','lore','wb'],['角色','04','persona','set'],['信匣','05','archive','box',1],['信圈','06','letters, general','app'],['枝杈','07','timeline','branch'],['见面','08','meeting','meet',1],['日记','09','diary','diary']]},
  {sl:SLL,n:[['年轮','09','rings','rings',1],['记忆簿','10','memory','mem'],['他的手机','11','his phone','his'],['枝上日报','12','the daily','daily',1],['枝上时间','13','rings · time','time'],['只给你看','14','for your eyes','eyes'],['记忆当铺','15','pawn','pawn',1]]},
  {sl:SLL,n:[['世界书','17','lore','wb3',1],['剧本杀','18','mystery night','myst'],['装订成册','19','bind','bind'],['主题','20','theme','theme',1],['换你当他','21','dossier','swap'],['二周目','22','second run','loop'],['设置','23','settings','settings',1]]},
- {sl:SLL,n:[['小诗','26','verse','verse',1],['日历','27','calendar','cal'],['时钟','28','clock','clock'],['录音','29','voice','voice',1],['相机','30','camera','cam'],['雨镇','31','rain town','town'],['小剧场','32','scenes','scenes',1]]}];
+ {sl:SLL,n:[['枝上听','32','what he listens to','a_ting',1],['转手','33','second hand','a_zhuan'],['镇声','34','the town speaks','a_zhen'],['雨帘','35','rain curtain','a_lian',1],['枝瓣','36','a petal of film','a_ban'],['问枝','37','ask the branch','a_wen'],['弹幕回放','38','replay','a_dan',1]]},
+ {sl:SLL,n:[['车票','40','one way','a_piao',1],['雨声','25','now playing','rain'],['小诗','26','verse','verse'],['日历','27','calendar','cal'],['时钟','28','clock','clock',1],['录音','29','voice','voice'],['雨镇','31','rain town','town']]}];
 const md=ts=>{const d=new Date(ts);return p2(d.getMonth()+1)+'.'+p2(d.getDate())};
 const days=()=>Math.max(1,Math.floor((Date.now()-new Date(((typeof S!=='undefined'&&S.start)||'2026-11-09')+'T00:00'))/864e5)+1);
 const MEM0=()=>['你说雨天的灯像在哭','你不吃香菜','你写字时会咬笔','第一封信写了三遍','你怕打雷，但喜欢听雨','你说过想去看海','你的伞是灰蓝色的'];
@@ -148,8 +149,10 @@ k.innerHTML=`
 <div class="pg on" data-p="0"><div class="box" data-k="letter"><div class="fg">fig. 02</div><b>信笺</b><div class="fg" id="kbu">2 unread</div></div>${PAGES[0].n.map((n,i)=>nodeH(n,SL,i)).join('')}</div>
 <div class="pg" data-p="1"><div class="box w" data-k="memo"><div class="fg">fig. 16</div><b>备忘</b><div id="kmemo"></div></div><i class="sq"></i>${PAGES[1].n.map((n,i)=>nodeH(n,SLL,i)).join('')}</div>
 <div class="pg" data-p="2"><div class="box w" data-k="diary"><div class="fg">fig. 24</div><b>日记</b><div class="dtx" id="kdtx"></div></div><i class="sq"></i>${PAGES[2].n.map((n,i)=>nodeH(n,SLL,i)).join('')}</div>
-<div class="pg" data-p="3"><div class="box w" data-k="rain"><div class="fg">fig. 25</div><b>雨声</b><div class="rnw"><div class="rnt" id="krnt">第七场雨</div><div class="rnb" id="krnb">${Array.from({length:18},(_,j)=>`<i style="animation-delay:-${(j*.13).toFixed(2)}s;height:${30+((j*37)%60)}%"></i>`).join('')}</div><div class="rnp"><span id="krnp">▶&#xfe0e;</span><span class="mono" id="krns">02:14</span></div></div></div><i class="sq"></i>${PAGES[3].n.map((n,i)=>nodeH(n,SLL,i)).join('')}</div>
-<div class="ab dk dots" id="kdots"><i class="on"></i><i></i><i></i><i></i></div>
+<div class="pg" data-p="3"><div class="box w" data-k="a_zj"><div class="fg">fig. 31</div><b>枝记</b><div style="display:flex;gap:1.6vw;margin-top:1.4vw;align-items:center"><div style="width:7.4vw;height:7.4vw;background:url(ph/cafe.jpg) center/cover;flex-shrink:0"></div><div style="font-size:2vw;line-height:1.6;color:#333" id="kzjt">雨天适合去的 3 个地方<br><span style="color:#8a1f2a">温迟 · 2,140 ♡&#xfe0e;</span></div></div></div><i class="sq"></i>${PAGES[3].n.map((n,i)=>nodeH(n,SLL,i)).join('')}</div>
+<div class="pg" data-p="4"><div class="box w" data-k="a_ye"><div class="fg">fig. 39</div><b>夜宵单</b><div style="font-size:2vw;line-height:1.7;color:#333;margin-top:1.2vw" id="kyet">他上次点：白粥 ×1<br><span style="color:#8a1f2a">备注：不要葱</span><br><span style="color:#999">03:10 · 雨巷老粥铺</span></div></div><i class="sq"></i>${PAGES[4].n.map((n,i)=>nodeH(n,SLL,i)).join('')}</div>
+
+<div class="ab dk dots" id="kdots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
 <div class="tap" id="ktap"></div>`;
 document.body.appendChild(k);
 let PG=0;
@@ -157,7 +160,7 @@ function renderMemo(){const M=LS('memo',[{t:'给'+CN()+'回信',d:1},{t:'去看�
 function subs(){k.querySelectorAll('[data-s]').forEach(e=>e.textContent=sub(e.dataset.s))}
 let typT=0;function typeDiary(){const D=LS('diary',[]);const t=(D.length?D[D.length-1].t:'今天那棵树，\n好像比昨天更瘦了。\n我还是没有拆信。').split('\n').slice(0,3).map(x=>x.slice(0,13)).join('\n');const el=$('kdtx');clearInterval(typT);let i=0;el.innerHTML='<span class="cur"></span>';
  typT=setInterval(()=>{i++;el.innerHTML=esc(t.slice(0,i)).replace(/\n/g,'<br>')+'<span class="cur"></span>';if(i>=t.length){clearInterval(typT);setTimeout(()=>{const c=el.querySelector('.cur');if(c)c.remove()},2400)}},140)}
-function setPage(n){n=Math.max(0,Math.min(3,n));if(n===PG)return;const was=PG;PG=n;if(!was!==!n)drawBase();k.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));k.querySelectorAll('#kdots i').forEach((d,i)=>d.classList.toggle('on',i===n));subs();if(n===2)setTimeout(typeDiary,500);if(n===3)rainBox()}
+function setPage(n){n=Math.max(0,Math.min(4,n));if(n===PG)return;const was=PG;PG=n;if(!was!==!n)drawBase();k.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));k.querySelectorAll('#kdots i').forEach((d,i)=>d.classList.toggle('on',i===n));subs();if(n===2)setTimeout(typeDiary,500);if(n===3){try{const z=JSON.parse(localStorage.getItem('yl_ap_zj')||'null');if(z&&z.notes&&z.notes[0]){const e=$('kzjt');if(e)e.innerHTML=esc(z.notes[0].t).slice(0,24)+'<br><span style="color:#8a1f2a">'+esc(z.notes[0].au)+'</span>'}}catch(_){}}if(n===4){try{const y=JSON.parse(localStorage.getItem('yl_ap_ye')||'null');if(y&&y.hist&&y.hist[0]){const e=$('kyet');if(e)e.innerHTML='他上次点：'+esc(y.hist[0].it).slice(0,14)+'<br><span style="color:#8a1f2a">备注：'+esc(y.hist[0].note).slice(0,12)+'</span><br><span style="color:#999">'+esc(y.hist[0].t)+'</span>'}}catch(_){}}}
 function rainBox(){const b=$('krnb'),p=$('krnp'),t=$('krns');if(!b)return;b.classList.toggle('on',!!rainOn);p.innerHTML=rainOn?'❚❚':'▶&#xfe0e;';t.textContent=rainT()}setInterval(()=>{if(PG===3)rainBox()},1000);
 renderMemo();setTimeout(subs,0);
 function drawBase(){const W=k.clientWidth,H=k.clientHeight,s=$('kzs');s.setAttribute('viewBox',`0 0 ${W} ${H}`);
