@@ -185,7 +185,7 @@ k.addEventListener('pointerup',e=>{const dy=e.clientY-sy,dx=e.clientX-sx;const d
  const t=e.target.closest('[data-k]');if(t&&Math.abs(dy)<10){const tp=$('ktap');tp.style.left=e.clientX+'px';tp.style.top=e.clientY+'px';tp.classList.remove('go');void tp.offsetWidth;tp.classList.add('go');setTimeout(()=>go(t.dataset.k),300)}});
 
 function go(key){
- ({letter:openLetter,box:openBox,diary:openDiary,wb:openWB,wb3:openWB,set:openRole,circle:openCircle,index:openLog,meet:openMeet,memo:openMemo,rings:openRings,mem:openMem,rain:openRain,cal:openCal,clock:openClock,cam:openCam,voice:openVoice,town:openTown,verse:openVerse,theme:openTheme,scenes:openScenes,saved:openSaved,settings:openSettings}[key]||(window.FX&&window.FX[key])||(()=>{}))();
+ ((window.FX&&window.FX[key])||{letter:openLetter,box:openBox,diary:openDiary,wb:openWB,wb3:openWB,set:openRole,circle:openCircle,index:openLog,meet:openMeet,memo:openMemo,rings:openRings,mem:openMem,rain:openRain,cal:openCal,clock:openClock,cam:openCam,voice:openVoice,town:openTown,verse:openVerse,theme:openTheme,scenes:openScenes,saved:openSaved,settings:openSettings}[key]||(()=>{}))();
 }
 /* ---- page helper ---- */
 function page(head,right,body,onR){const p=document.createElement('div');p.className='kp';p.innerHTML=`<div class="kh"><span data-c>‹ ${head}</span><span class="r" data-r>${right||''}</span></div><div class="kb">${body}</div>`;document.body.appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('open')));
