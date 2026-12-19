@@ -111,7 +111,7 @@ const css2=`
 #kzl .tag{position:relative;margin:-6vw 0 0 3vw;width:82vw;background:#fbfaf6;padding:6vw 6vw 6vw 15vw;clip-path:polygon(9vw 0,100% 0,100% 100%,9vw 100%,0 calc(100% - 9vw),0 9vw);filter:drop-shadow(0 .6vw 1.6vw rgba(0,0,0,.07));transform:rotate(-1.4deg)}
 #kzl .tag:before{content:'';position:absolute;left:4.2vw;top:50%;width:4.4vw;height:4.4vw;margin-top:-2.2vw;border-radius:50%;background:#f4f3f0;box-shadow:inset 0 0 0 .5vw #e4dfd6}
 #kzl .tag:after{content:'';position:absolute;left:12vw;top:3vw;bottom:3vw;border-left:1px dashed #d5cfc6}
-#kzl .cd{display:flex;align-items:baseline;gap:1.6vw;margin:3vw 0 2.4vw;font-size:7.2vw;letter-spacing:.06em}
+#kzl .cd{display:flex;align-items:baseline;gap:1.6vw;margin:3vw 0 2.4vw;font-size:6vw;letter-spacing:.04em}
 #kzl .cd span{font-style:italic;color:#1b1b1b}#kzl .cd i{font-style:normal;color:#c9a0a4;font-size:4vw}
 #kzl .cp{display:inline-block;font-size:2.4vw;letter-spacing:.3em;color:#2b3a7a;border:1px solid #9aa0c0;padding:1.2vw 3vw}
 #kzl .keys{position:relative;margin-top:9vw}
@@ -121,7 +121,7 @@ const css2=`
 #kzl .cell.cur:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#7d1d27;animation:kzbl 1s steps(1) infinite}
 @keyframes kzbl{50%{opacity:0}}
 #kzl .cell.f{border-color:#7d1d27}
-#kzl .hid{position:absolute;inset:0;opacity:0;width:100%;font-size:16px;border:0;background:none;color:transparent}
+#kzl .hid{display:block;width:100%;margin-top:5vw;font-size:16px;border:1px solid #d8d2ca;background:#fbfaf6;color:#7d1d27;text-align:center;padding:3.2vw 2vw;letter-spacing:.14em;font-family:'Courier New',monospace;outline:none;border-radius:0;-webkit-user-select:text;user-select:text}#kzl .hid::placeholder{color:#bbb;letter-spacing:.1em;font-family:var(--serif,serif);font-style:italic}#kzl .hid:focus{border-color:#7d1d27}
 #kzl .err{color:#8a2a33;font-size:2.6vw;text-align:center;min-height:4vw;margin-top:3vw;letter-spacing:.06em}
 #kzl .go{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:6vw;padding:4vw 5vw;background:#1b1b1b;color:#f4f3f0;border:0;font:inherit;font-size:3.4vw;letter-spacing:.4em;transition:background .4s}
 #kzl .go.ready{background:#7d1d27}#kzl .go em{font-size:2.2vw;letter-spacing:.1em;opacity:.6}
@@ -143,17 +143,17 @@ function login(){return new Promise(res=>{const code=devCode();const cs=document
  <div style="display:flex;justify-content:space-between;align-items:center"><span class="fg" style="color:#aaa">枯枝镇旧邮局 · 仅此一台</span><span class="cp" id="kqcp">复 制</span></div></div>
  <div class="keys"><div style="display:flex;justify-content:space-between"><span class="fg">fig. 03 — key · 与这台设备合为一体</span><span style="display:flex;gap:3vw;align-items:center"><span class="fg" style="color:#2b3a7a" id="kqn">0 / 12</span><span class="cp" id="kqps">粘 贴</span></span></div>
  <div class="cells" id="kqcells">${[0,1,2].map(g=>`<div class="grp">${[0,1,2,3].map(j=>`<span class="cell" data-c="${g*4+j}"></span>`).join('')}</div>${g<2?'<i class="dash"></i>':''}`).join('')}</div>
- <input class="hid" id="kqk" maxlength="40" autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text"></div>
+ <input class="hid" id="kqk" maxlength="40" autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" placeholder="长按这里 · 粘贴钥匙，或直接输入"></div>
  <div class="err" id="kqe"></div>
  <button class="go" id="kqin"><span>盖 印 入 镇</span><em>ENTER ⟶</em></button>
  <div class="note">把信箱号发给作者，换回一把十二位的钥匙。钥匙只认这一台设备。<br>删除主屏图标或清除数据后，信箱号会换新，需要重新申请。</div></div>
  <div class="done" id="kqd"><div class="wax"><b>枯<s>已签收</s></b></div><div class="dt"><div style="font-size:4.4vw;font-weight:700;letter-spacing:.3em">欢迎回到枯枝镇</div><div class="fg" style="margin-top:2vw">signed · 03:10 · box no. ${raw.slice(-4)}</div></div></div>`;
  document.body.appendChild(r);requestAnimationFrame(()=>r.classList.add('on'));
  const k=r.querySelector('#kqk'),cells=[...r.querySelectorAll('.cell')],btn=r.querySelector('#kqin'),err=r.querySelector('#kqe');
- const paint=()=>{const v=k.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);if(k.value!==v)k.value=v;cells.forEach((c,i)=>{c.textContent=v[i]||'';c.classList.toggle('f',!!v[i]);c.classList.toggle('cur',document.activeElement===k&&i===v.length)});r.querySelector('#kqn').textContent=v.length+' / 12';btn.classList.toggle('ready',v.length===12);err.textContent=''};
- k.addEventListener('input',paint);k.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData)?.getData('text')||'';if(t){e.preventDefault();k.value=t;paint()}});r.querySelector('#kqps').onclick=async e=>{e.stopPropagation();try{const t=await navigator.clipboard.readText();if(t){k.value=t;paint();return}}catch(_){}err.textContent='长按下面的格子，选「粘贴」';k.focus()};k.addEventListener('focus',paint);k.addEventListener('blur',paint);r.querySelector('#kqcells').onclick=()=>k.focus();
+ const paint=()=>{const v=k.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);const show=v.replace(/(.{4})(?=.)/g,'$1-');if(k.value!==show)k.value=show;cells.forEach((c,i)=>{c.textContent=v[i]||'';c.classList.toggle('f',!!v[i]);c.classList.toggle('cur',i===v.length&&v.length<12)});r.querySelector('#kqn').textContent=v.length+' / 12';btn.classList.toggle('ready',v.length===12);err.textContent=''};
+ k.addEventListener('input',paint);k.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData)?.getData('text')||'';if(t){e.preventDefault();k.value=t;paint()}});r.querySelector('#kqps').onclick=async e=>{e.stopPropagation();try{const t=await navigator.clipboard.readText();if(t){k.value=t;paint();return}}catch(_){}err.textContent='长按下面的输入框，选「粘贴」';k.focus()};k.addEventListener('focus',paint);k.addEventListener('blur',paint);r.querySelector('#kqcells').onclick=()=>k.focus();
  r.querySelector('#kqcp').onclick=async()=>{const el=r.querySelector('#kqcp');try{await navigator.clipboard.writeText(code);el.textContent='已 复 制'}catch(_){el.textContent=code}setTimeout(()=>el.textContent='复 制',1800)};
- btn.onclick=async()=>{const v=k.value;if(v.length<12){err.textContent='钥匙是十二位，还差 '+(12-v.length)+' 位';k.focus();return}const key=v.slice(0,4)+'-'+v.slice(4,8)+'-'+v.slice(8);
+ btn.onclick=async()=>{const v=k.value.replace(/-/g,'');if(v.length<12){err.textContent='钥匙是十二位，还差 '+(12-v.length)+' 位';k.focus();return}const key=v.slice(0,4)+'-'+v.slice(4,8)+'-'+v.slice(8);
   if(key!==await keyFor(code)){err.textContent='这把钥匙，打不开这只信箱。';r.querySelector('#kqcells').animate([{transform:'translateX(0)'},{transform:'translateX(-2vw)'},{transform:'translateX(2vw)'},{transform:'translateX(0)'}],{duration:320});return}
   k.blur();SV('act',{code,key,ts:Date.now()});r.querySelector('#kqd').classList.add('on');await wait(2600);r.classList.remove('on');setTimeout(()=>{r.remove();cs.remove();res()},800)}})}
 async function valid(){const a=LS('act',null);if(!a||a.code!==devCode())return false;return a.key===await keyFor(a.code)}
