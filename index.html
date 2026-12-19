@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="枯枝信">
 <meta name="theme-color" content="#f1f0ed">
 <link rel="manifest" href="manifest.webmanifest">
-<style>#pager,#ui{display:none!important}html,body{background:#f1f0ed!important}@media (display-mode: standalone){:root{--appH:calc(100vh + env(safe-area-inset-top))}}
+<style>#pager,#ui{display:none!important}html,body{background:#f1f0ed!important}
 </style>
 <link rel="apple-touch-icon" href="icon.png">
 <title>枯枝信</title>
@@ -296,11 +296,12 @@ textarea.fld{min-height:220px;resize:none;line-height:1.9;border:1px solid var(-
 </svg>
 
 <script>
-const APP_VER='20261220.40';
+const APP_VER='20261220.41';
 const kzSA=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches);const kzP=document.createElement('div');kzP.style.cssText='position:fixed;left:0;top:0;width:1px;height:100lvh;padding-top:env(safe-area-inset-top);box-sizing:content-box;visibility:hidden;pointer-events:none;z-index:-1';
 const kzH=()=>{if(!kzP.isConnected)document.documentElement.appendChild(kzP);const cs=getComputedStyle(kzP);const st=parseFloat(cs.paddingTop)||0,lv=parseFloat(cs.height)||0;let h=innerHeight;
- if(kzSA){const sh=matchMedia('(orientation: portrait)').matches?screen.height:screen.width;const gap=sh-innerHeight;
-  if(st>0&&gap>0&&Math.abs(gap-st)<=4)h=innerHeight+st; else if(gap>0&&gap<=80)h=sh; if(lv>h&&lv-h<=80)h=lv}
+ const sh=matchMedia('(orientation: portrait)').matches?screen.height:screen.width;const gap=sh-innerHeight;
+ if(st>0&&gap>0&&Math.abs(gap-st)<=6)h=innerHeight+st;
+ else if(kzSA){if(gap>0&&gap<=80)h=sh;if(lv>h&&lv-h<=80)h=lv}
  window.KZDIAG={ih:innerHeight,lv,st,sh:screen.height,h,sa:kzSA};document.documentElement.style.setProperty('--appH',h+'px');document.documentElement.style.setProperty('--kzGap',(innerHeight-h)+'px')};kzH();addEventListener('resize',kzH);addEventListener('orientationchange',()=>setTimeout(kzH,300));addEventListener('pageshow',kzH);setTimeout(kzH,600);setTimeout(kzH,2000);
 const $=id=>document.getElementById(id),p2=v=>String(v).padStart(2,'0'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem('yl_'+k))??d}catch(_){return d}},SV=(k,v)=>localStorage.setItem('yl_'+k,JSON.stringify(v));
