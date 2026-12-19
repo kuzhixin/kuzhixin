@@ -123,9 +123,9 @@ const SLL=[[51.8,29.1,0],[83.3,37.4,1],[88.9,56.2,1],[81.5,75,0],[48.2,81.2,0],[
 const sub=k=>{try{return sub0(k)}catch(_){return ''}};const sub0=k=>({rings:()=>`${ringsN()} 圈 · 最新 ${md((L[L.length-1]||{ts:Date.now()}).ts)}`,mem:()=>`她记得 ${LS('mem',MEM0()).length} 件事`,rain:()=>`第七场雨 · ${rainT()}`,cal:()=>`${md(Date.now())} · 回信日`,clock:()=>'停在 3:10',wb3:()=>{const V=vols();return `${V[0]?V[0].n:'雾港'} · ${V.length} 本`},town:()=>`${CN()} · 去旧邮局`,verse:()=>'寄不出的信，不会丢。',scenes:()=>`${LS('scenes',SC0()).filter(x=>!x.done).length} 幕未完`}[k]||(()=>''))();
 const RED={rings:1,wb3:1};
 const PAGES=[
- {sl:SL,n:[['世界书','03','lore','wb'],['角色','04','persona','set'],['信匣','05','archive','box',1],['圈','06','circle','circle'],['录','07','index','index'],['见面','08','meeting','meet',1],['日记','09','diary','diary']]},
- {sl:SLL,n:[['年轮','09','rings','rings',1],['记忆簿','10','memory','mem'],['雨声','11','now playing','rain'],['日历','12','calendar','cal',1],['时钟','13','clock','clock'],['相机','14','camera','cam'],['录音','15','voice','voice',1]]},
- {sl:SLL,n:[['世界书','17','lore','wb3',1],['雨镇','18','map','town'],['小诗','19','verse','verse'],['主题','20','theme','theme',1],['小剧场','21','scenes','scenes'],['收藏','22','saved','saved'],['设置','23','settings','settings',1]]}];
+ {sl:SL,n:[['世界书','03','lore','wb'],['角色','04','persona','set'],['信匣','05','archive','box',1],['信圈','06','letters, general','app'],['枝杈','07','timeline','branch'],['见面','08','meeting','meet',1],['日记','09','diary','diary']]},
+ {sl:SLL,n:[['年轮','09','rings','rings',1],['记忆簿','10','memory','mem'],['他的手机','11','his phone','his'],['枝上日报','12','the daily','daily',1],['枝上时间','13','rings · time','time'],['只给你看','14','for your eyes','eyes'],['记忆当铺','15','pawn','pawn',1]]},
+ {sl:SLL,n:[['世界书','17','lore','wb3',1],['剧本杀','18','mystery night','myst'],['装订成册','19','bind','bind'],['主题','20','theme','theme',1],['换你当他','21','dossier','swap'],['二周目','22','second run','loop'],['设置','23','settings','settings',1]]}];
 const md=ts=>{const d=new Date(ts);return p2(d.getMonth()+1)+'.'+p2(d.getDate())};
 const days=()=>Math.max(1,Math.floor((Date.now()-new Date(((typeof S!=='undefined'&&S.start)||'2026-11-09')+'T00:00'))/864e5)+1);
 const MEM0=()=>['你说雨天的灯像在哭','你不吃香菜','你写字时会咬笔','第一封信写了三遍','你怕打雷，但喜欢听雨','你说过想去看海','你的伞是灰蓝色的'];
@@ -185,7 +185,7 @@ k.addEventListener('pointerup',e=>{const dy=e.clientY-sy,dx=e.clientX-sx;const d
  const t=e.target.closest('[data-k]');if(t&&Math.abs(dy)<10){const tp=$('ktap');tp.style.left=e.clientX+'px';tp.style.top=e.clientY+'px';tp.classList.remove('go');void tp.offsetWidth;tp.classList.add('go');setTimeout(()=>go(t.dataset.k),300)}});
 
 function go(key){
- ({letter:openLetter,box:openBox,diary:openDiary,wb:openWB,wb3:openWB,set:openRole,circle:openCircle,index:openLog,meet:openMeet,memo:openMemo,rings:openRings,mem:openMem,rain:openRain,cal:openCal,clock:openClock,cam:openCam,voice:openVoice,town:openTown,verse:openVerse,theme:openTheme,scenes:openScenes,saved:openSaved,settings:openSettings}[key]||(()=>{}))();
+ ({letter:openLetter,box:openBox,diary:openDiary,wb:openWB,wb3:openWB,set:openRole,circle:openCircle,index:openLog,meet:openMeet,memo:openMemo,rings:openRings,mem:openMem,rain:openRain,cal:openCal,clock:openClock,cam:openCam,voice:openVoice,town:openTown,verse:openVerse,theme:openTheme,scenes:openScenes,saved:openSaved,settings:openSettings}[key]||(window.FX&&window.FX[key])||(()=>{}))();
 }
 /* ---- page helper ---- */
 function page(head,right,body,onR){const p=document.createElement('div');p.className='kp';p.innerHTML=`<div class="kh"><span data-c>‹ ${head}</span><span class="r" data-r>${right||''}</span></div><div class="kb">${body}</div>`;document.body.appendChild(p);requestAnimationFrame(()=>requestAnimationFrame(()=>p.classList.add('open')));
@@ -613,5 +613,5 @@ async function meetAI(M){if(!S.key||!S.base)return null;const P=LS('prof',null);
  const r=await fetch(S.base.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+S.key},body:JSON.stringify({model:S.model||'gpt-4o-mini',messages:[{role:'system',content:sys},{role:'user',content:hist}],temperature:.9})});
  const j=await r.json();const t=(j.choices?.[0]?.message?.content||'').replace(/^```json|```$/g,'');const m=t.match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null}
 
-window.KZgo=go;window.KZpage=setPage;window.KZ={tick,setDesk};
+window.KZX={get L(){return L},push(x){L.push(x);SV('letters',L);tick()},reply,days,MEM0,tick};window.KZgo=go;window.KZpage=setPage;window.KZ={tick,setDesk};
 })();
