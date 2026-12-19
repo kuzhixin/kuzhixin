@@ -295,8 +295,8 @@ textarea.fld{min-height:220px;resize:none;line-height:1.9;border:1px solid var(-
 </svg>
 
 <script>
-const APP_VER='20261220.36';
-document.documentElement.style.setProperty('--appH',innerHeight+'px');addEventListener('resize',()=>document.documentElement.style.setProperty('--appH',innerHeight+'px'));
+const APP_VER='20261220.37';
+const kzH=()=>{let h=innerHeight;if(navigator.standalone){const sh=matchMedia('(orientation: portrait)').matches?screen.height:screen.width;if(sh>h&&sh-h<80)h=sh}document.documentElement.style.setProperty('--appH',h+'px');document.documentElement.style.setProperty('--kzGap',(innerHeight-h)+'px')};kzH();addEventListener('resize',kzH);addEventListener('orientationchange',()=>setTimeout(kzH,300));
 const $=id=>document.getElementById(id),p2=v=>String(v).padStart(2,'0'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem('yl_'+k))??d}catch(_){return d}},SV=(k,v)=>localStorage.setItem('yl_'+k,JSON.stringify(v));
 let S=Object.assign({char:'温迟',persona:'温柔、话不多、有点别扭，喜欢在下雨天等人。说话短，一句一句发。',user:'你',start:'',meet:'22:00',base:'',key:'',model:'gpt-4o-mini'},LS('set',{}));
