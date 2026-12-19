@@ -295,7 +295,7 @@ textarea.fld{min-height:220px;resize:none;line-height:1.9;border:1px solid var(-
 </svg>
 
 <script>
-const APP_VER='20261219.16';
+const APP_VER='20261219.17';
 document.documentElement.style.setProperty('--appH',innerHeight+'px');addEventListener('resize',()=>document.documentElement.style.setProperty('--appH',innerHeight+'px'));
 const $=id=>document.getElementById(id),p2=v=>String(v).padStart(2,'0'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem('yl_'+k))??d}catch(_){return d}},SV=(k,v)=>localStorage.setItem('yl_'+k,JSON.stringify(v));
@@ -413,7 +413,6 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{update
 function toast(s){$('tt').textContent=s;const n=new Date();$('ttm').textContent=p2(n.getHours())+':'+p2(n.getMinutes());const t=$('toast');t.classList.add('show');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('show'),1800)}
 applyNames();tick();renderWB();setInterval(tick,15000);checkUpdate();
 </script>
-<script src="rooms.js"></script>
 <script src="home.js"></script>
 </body>
 </html>
