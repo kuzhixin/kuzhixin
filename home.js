@@ -35,6 +35,7 @@ html,body{background:#f1f0ed!important}
 #kz .nd .fg{font-size:1.55vw;margin-top:.3vw}
 #kz .nd .ns{font-size:1.85vw;color:#8c8b88;margin-top:.5vw;letter-spacing:.1vw}#kz .nd .ns.r{color:#8a2a33}
 #kz.desk .pg.on .nd .nc{animation:pop .5s ease both}
+#kz .rnw{margin-top:1.2vw}#kz .rnt{font-size:2.1vw;color:#333}#kz .rnb{display:flex;align-items:flex-end;gap:.45vw;height:4.6vw;margin:1.4vw 0 1.2vw}#kz .rnb i{flex:1;background:#9a9aa2;transform-origin:bottom;transform:scaleY(.35);transition:transform .4s}#kz .rnb.on i{background:#26306b;animation:krb 1.1s ease-in-out infinite}@keyframes krb{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}#kz .rnp{display:flex;justify-content:space-between;align-items:center;font-size:2.1vw;color:#7d1d27}#kz .rnp .mono{font-family:'Courier New',monospace;color:#999;font-size:1.9vw}
 #kz .box.w{left:5.5%;top:30.2%;width:31.4%;height:16.7%;padding:2.2vw 2.6vw;box-sizing:border-box}
 #kz .box.w b{font-size:4.6vw;margin:.8vw 0 1.6vw}
 #kz .mi{font-size:2.15vw;color:#333;display:flex;align-items:center;gap:1.4vw;margin:0 0 1.5vw;transition:color .3s}
@@ -125,7 +126,8 @@ const RED={rings:1,wb3:1};
 const PAGES=[
  {sl:SL,n:[['世界书','03','lore','wb'],['角色','04','persona','set'],['信匣','05','archive','box',1],['信圈','06','letters, general','app'],['枝杈','07','timeline','branch'],['见面','08','meeting','meet',1],['日记','09','diary','diary']]},
  {sl:SLL,n:[['年轮','09','rings','rings',1],['记忆簿','10','memory','mem'],['他的手机','11','his phone','his'],['枝上日报','12','the daily','daily',1],['枝上时间','13','rings · time','time'],['只给你看','14','for your eyes','eyes'],['记忆当铺','15','pawn','pawn',1]]},
- {sl:SLL,n:[['世界书','17','lore','wb3',1],['剧本杀','18','mystery night','myst'],['装订成册','19','bind','bind'],['主题','20','theme','theme',1],['换你当他','21','dossier','swap'],['二周目','22','second run','loop'],['设置','23','settings','settings',1]]}];
+ {sl:SLL,n:[['世界书','17','lore','wb3',1],['剧本杀','18','mystery night','myst'],['装订成册','19','bind','bind'],['主题','20','theme','theme',1],['换你当他','21','dossier','swap'],['二周目','22','second run','loop'],['设置','23','settings','settings',1]]},
+ {sl:SLL,n:[['小诗','26','verse','verse',1],['日历','27','calendar','cal'],['时钟','28','clock','clock'],['录音','29','voice','voice',1],['相机','30','camera','cam'],['雨镇','31','rain town','town'],['小剧场','32','scenes','scenes',1]]}];
 const md=ts=>{const d=new Date(ts);return p2(d.getMonth()+1)+'.'+p2(d.getDate())};
 const days=()=>Math.max(1,Math.floor((Date.now()-new Date(((typeof S!=='undefined'&&S.start)||'2026-11-09')+'T00:00'))/864e5)+1);
 const MEM0=()=>['你说雨天的灯像在哭','你不吃香菜','你写字时会咬笔','第一封信写了三遍','你怕打雷，但喜欢听雨','你说过想去看海','你的伞是灰蓝色的'];
@@ -146,7 +148,8 @@ k.innerHTML=`
 <div class="pg on" data-p="0"><div class="box" data-k="letter"><div class="fg">fig. 02</div><b>信笺</b><div class="fg" id="kbu">2 unread</div></div>${PAGES[0].n.map((n,i)=>nodeH(n,SL,i)).join('')}</div>
 <div class="pg" data-p="1"><div class="box w" data-k="memo"><div class="fg">fig. 16</div><b>备忘</b><div id="kmemo"></div></div><i class="sq"></i>${PAGES[1].n.map((n,i)=>nodeH(n,SLL,i)).join('')}</div>
 <div class="pg" data-p="2"><div class="box w" data-k="diary"><div class="fg">fig. 24</div><b>日记</b><div class="dtx" id="kdtx"></div></div><i class="sq"></i>${PAGES[2].n.map((n,i)=>nodeH(n,SLL,i)).join('')}</div>
-<div class="ab dk dots" id="kdots"><i class="on"></i><i></i><i></i></div>
+<div class="pg" data-p="3"><div class="box w" data-k="rain"><div class="fg">fig. 25</div><b>雨声</b><div class="rnw"><div class="rnt" id="krnt">第七场雨</div><div class="rnb" id="krnb">${Array.from({length:18},(_,j)=>`<i style="animation-delay:-${(j*.13).toFixed(2)}s;height:${30+((j*37)%60)}%"></i>`).join('')}</div><div class="rnp"><span id="krnp">▶&#xfe0e;</span><span class="mono" id="krns">02:14</span></div></div></div><i class="sq"></i>${PAGES[3].n.map((n,i)=>nodeH(n,SLL,i)).join('')}</div>
+<div class="ab dk dots" id="kdots"><i class="on"></i><i></i><i></i><i></i></div>
 <div class="tap" id="ktap"></div>`;
 document.body.appendChild(k);
 let PG=0;
@@ -154,7 +157,8 @@ function renderMemo(){const M=LS('memo',[{t:'给'+CN()+'回信',d:1},{t:'去看�
 function subs(){k.querySelectorAll('[data-s]').forEach(e=>e.textContent=sub(e.dataset.s))}
 let typT=0;function typeDiary(){const D=LS('diary',[]);const t=(D.length?D[D.length-1].t:'今天那棵树，\n好像比昨天更瘦了。\n我还是没有拆信。').split('\n').slice(0,3).map(x=>x.slice(0,13)).join('\n');const el=$('kdtx');clearInterval(typT);let i=0;el.innerHTML='<span class="cur"></span>';
  typT=setInterval(()=>{i++;el.innerHTML=esc(t.slice(0,i)).replace(/\n/g,'<br>')+'<span class="cur"></span>';if(i>=t.length){clearInterval(typT);setTimeout(()=>{const c=el.querySelector('.cur');if(c)c.remove()},2400)}},140)}
-function setPage(n){n=Math.max(0,Math.min(2,n));if(n===PG)return;const was=PG;PG=n;if(!was!==!n)drawBase();k.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));k.querySelectorAll('#kdots i').forEach((d,i)=>d.classList.toggle('on',i===n));subs();if(n===2)setTimeout(typeDiary,500)}
+function setPage(n){n=Math.max(0,Math.min(3,n));if(n===PG)return;const was=PG;PG=n;if(!was!==!n)drawBase();k.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',+p.dataset.p===n));k.querySelectorAll('#kdots i').forEach((d,i)=>d.classList.toggle('on',i===n));subs();if(n===2)setTimeout(typeDiary,500);if(n===3)rainBox()}
+function rainBox(){const b=$('krnb'),p=$('krnp'),t=$('krns');if(!b)return;b.classList.toggle('on',!!rainOn);p.innerHTML=rainOn?'❚❚':'▶&#xfe0e;';t.textContent=rainT()}setInterval(()=>{if(PG===3)rainBox()},1000);
 renderMemo();setTimeout(subs,0);
 function drawBase(){const W=k.clientWidth,H=k.clientHeight,s=$('kzs');s.setAttribute('viewBox',`0 0 ${W} ${H}`);
  const cx=W*.5,cy=H*.53,R=W*.385,desk=k.classList.contains('desk');
@@ -181,6 +185,7 @@ k.addEventListener('pointerup',e=>{const dy=e.clientY-sy,dx=e.clientX-sx;const d
  if(!desk){if(dy<-40||(Math.abs(dy)<10&&Math.abs(dx)<10)){if(Math.abs(dy)<10&&e.target.closest('#kl1')){setDesk(true);setTimeout(()=>openLetterSpec(),700);return}setDesk(true)}return}
  if(dy>70&&Math.abs(dx)<60){setDesk(false);return}
  if(Math.abs(dx)>50&&Math.abs(dy)<70){setPage(PG+(dx<0?1:-1));return}
+ if(e.target.closest('.rnp')||e.target.closest('.rnb')){if(rainOn){rainStop()}else{rainStart();rainOn=1}rainBox();return}
  const mi=e.target.closest('[data-mi]');if(mi&&Math.abs(dy)<10){const M=LS('memo',[{t:'给'+CN()+'回信',d:1},{t:'去看那棵枯树',d:0},{t:'写第七场雨',d:0}]);M[+mi.dataset.mi].d^=1;SV('memo',M);renderMemo();return}
  const t=e.target.closest('[data-k]');if(t&&Math.abs(dy)<10){const tp=$('ktap');tp.style.left=e.clientX+'px';tp.style.top=e.clientY+'px';tp.classList.remove('go');void tp.offsetWidth;tp.classList.add('go');setTimeout(()=>go(t.dataset.k),300)}});
 
