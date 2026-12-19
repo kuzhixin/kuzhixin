@@ -295,7 +295,7 @@ textarea.fld{min-height:220px;resize:none;line-height:1.9;border:1px solid var(-
 </svg>
 
 <script>
-const APP_VER='20261219.28';
+const APP_VER='20261220.29';
 document.documentElement.style.setProperty('--appH',innerHeight+'px');addEventListener('resize',()=>document.documentElement.style.setProperty('--appH',innerHeight+'px'));
 const $=id=>document.getElementById(id),p2=v=>String(v).padStart(2,'0'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem('yl_'+k))??d}catch(_){return d}},SV=(k,v)=>localStorage.setItem('yl_'+k,JSON.stringify(v));
