@@ -297,13 +297,13 @@ textarea.fld{min-height:220px;resize:none;line-height:1.9;border:1px solid var(-
 </svg>
 
 <script>
-const APP_VER='20261220.42';
+const APP_VER='20261220.43';
 const kzSA=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches);const kzP=document.createElement('div');kzP.style.cssText='position:fixed;left:0;top:0;width:1px;height:100lvh;padding-top:env(safe-area-inset-top);box-sizing:content-box;visibility:hidden;pointer-events:none;z-index:-1';
 const kzH=()=>{if(!kzP.isConnected)document.documentElement.appendChild(kzP);const cs=getComputedStyle(kzP);const st=parseFloat(cs.paddingTop)||0,lv=parseFloat(cs.height)||0;let h=innerHeight;
  const sh=matchMedia('(orientation: portrait)').matches?screen.height:screen.width;const gap=sh-innerHeight;
  if(st>0&&gap>0&&Math.abs(gap-st)<=6)h=innerHeight+st;
  else if(kzSA){if(gap>0&&gap<=80)h=sh;if(lv>h&&lv-h<=80)h=lv}
- window.KZDIAG={ih:innerHeight,lv,st,sh:screen.height,h,sa:kzSA};document.documentElement.style.setProperty('--appH',h+'px');document.documentElement.style.setProperty('--kzGap',(innerHeight-h)+'px');document.documentElement.classList.toggle('kzfull',h>innerHeight)};kzH();addEventListener('resize',kzH);addEventListener('orientationchange',()=>setTimeout(kzH,300));addEventListener('pageshow',kzH);setTimeout(kzH,600);setTimeout(kzH,2000);
+ window.KZDIAG={ih:innerHeight,lv,st,sh:screen.height,h,sa:kzSA};document.documentElement.style.setProperty('--appH',h+'px');document.documentElement.style.setProperty('--kzGap',(innerHeight-h)+'px');document.documentElement.classList.toggle('kzfull',h>innerHeight)};kzH();addEventListener('resize',kzH);addEventListener('orientationchange',()=>setTimeout(kzH,300));addEventListener('pageshow',kzH);setTimeout(kzH,600);setTimeout(kzH,2000);(function(){const st=document.createElement('style');document.head.appendChild(st);let last='';const pick=()=>{if(!document.documentElement.classList.contains('kzfull'))return;let el=document.elementFromPoint(innerWidth/2,innerHeight-3);let c='';while(el&&el!==document.documentElement){const b=getComputedStyle(el).backgroundColor;if(b&&b!=='transparent'&&!/rgba\([^)]*,\s*0\)$/.test(b)){c=b;break}el=el.parentElement}if(!c)c='#f1f0ed';if(c!==last){last=c;st.textContent='html{background-color:'+c+'!important}'}};setInterval(pick,350);addEventListener('touchend',()=>setTimeout(pick,60))})();
 const $=id=>document.getElementById(id),p2=v=>String(v).padStart(2,'0'),esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem('yl_'+k))??d}catch(_){return d}},SV=(k,v)=>localStorage.setItem('yl_'+k,JSON.stringify(v));
 let S=Object.assign({char:'温迟',persona:'温柔、话不多、有点别扭，喜欢在下雨天等人。说话短，一句一句发。',user:'你',start:'',meet:'22:00',base:'',key:'',model:'gpt-4o-mini'},LS('set',{}));
