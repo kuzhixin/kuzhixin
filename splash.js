@@ -323,6 +323,22 @@ const css5=`
 #kze .bt #ezgo.ok{opacity:1}#kze .bt #ezgo.ok:active{letter-spacing:.9em}
 #kze .bt .gh{order:2;border:0;padding:0;font:1.9vw 'Courier New',monospace;letter-spacing:.3em;color:#8a857c;text-decoration:underline;text-underline-offset:1vw}
 #kze .ftn{text-align:center;font:italic 2vw Georgia,serif;color:#b0aaa0;letter-spacing:.14em;margin-top:9vw}
+
+/* v52 compact ticket */
+#kze .eb{padding:3.4vw 4vw 3.6vw 6.4vw}
+#kze .sr{font-size:1.4vw;left:1.6vw;top:3.4vw;bottom:3.4vw;letter-spacing:.26em}
+#kze .k{font-size:1.75vw}
+#kze .nm{font-size:4.4vw;min-height:5.6vw;width:36vw;margin-top:.6vw}
+#kze .dv{font-size:2.1vw;margin-top:1.2vw}#kze .dv i{font-size:1.6vw;padding:.2vw 1.2vw}
+#kze .stp{width:13vw;height:16vw;right:4vw;top:3.4vw;padding:1vw}#kze .stp b{font-size:1.7vw}#kze .stp s{font-size:1.5vw}
+#kze .wv{right:17vw;top:4vw;width:15vw;height:7.5vw}
+#kze .rt{margin:3.6vw 0 3.2vw;gap:2vw}#kze .rt .p b{font-size:4.4vw}#kze .rt .p s{font-size:1.6vw}
+#kze .ln{height:4.4vw}#kze .ln i{width:4.8vw;height:3.3vw}
+#kze .gd{gap:2.6vw 2vw;padding-top:2.8vw}#kze .gd .v{font-size:2.6vw;margin-top:.6vw;min-height:3.4vw}#kze .v.ph{width:12vw;min-height:2.6vw}
+#kze .gd .v[style]{font-size:2.4vw!important}#kze #ez5{font-size:2.6vw}
+#kze .st{width:17vw;height:17vw;right:13vw;bottom:1vw}#kze .st:before{inset:1vw}#kze .st b{font-size:3.3vw}#kze .st s{font-size:1.4vw}#kze .st u{font-size:1.3vw;top:2.3vw}
+#kze .air{height:.9vw}
+#kze .wx{width:16vw;height:16vw;margin:-8vw 0 0 -8vw}#kze .wx b{width:11vw;height:11vw;font-size:5.8vw}
 `;
 const PLANE='<svg viewBox="0 0 32 22"><path d="M2 3l28 8-28 8 5-8z" fill="#1b1b1b"/><path d="M7 11h23" stroke="#faf9f6" stroke-width=".8"/></svg>';
 function entry(){return new Promise(res=>{const cs=document.createElement('style');cs.textContent=css5;document.head.appendChild(cs);
