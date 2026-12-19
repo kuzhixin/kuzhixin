@@ -5,9 +5,6 @@ const AL='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem('yl_'+k))??d}catch(_){return d}},SV=(k,v)=>localStorage.setItem('yl_'+k,JSON.stringify(v));
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return [...new Uint8Array(b)]}
-async function keyFor(code,salt){const b=await sha((salt||SALT)+'|'+code);let k='';for(let i=0;i<12;i++)k+=AL[b[i]%AL.length];return k.slice(0,4)+'-'+k.slice(4,8)+'-'+k.slice(8)}
-function devCode(){let c=LS('dev',null);if(!c){const r=crypto.getRandomValues(new Uint8Array(8));c='KZ'+[...r].map(x=>AL[x%AL.length]).join('');c=c.slice(0,2)+'-'+c.slice(2,6)+'-'+c.slice(6);SV('dev',c)}return c}
-window.KZkey={keyFor,devCode};
 
 const css=`
 #kzsp{position:fixed;inset:0;z-index:200;background:#f4f3f0;color:#1b1b1b;font-family:var(--serif,'Songti SC',serif);overflow:hidden;transition:opacity .9s}
@@ -83,87 +80,126 @@ async function splash(short){const s=document.createElement('div');s.id='kzsp';
  setTimeout(fin,(short?3200:7600));return pr}
 const $$=(r,q)=>[...r.querySelectorAll(q)];
 
-/* ---------- rules + key ---------- */
-const RULES=[['仅限成年女性','枯枝信只为年满十八岁的女性玩家准备。信里会有心跳、雨夜与很近的距离。'],['需有小手机经验','玩过同类小手机或 AI 角色扮演，懂得填写人设、世界书与 API，知道它会犯错。'],['会反馈，会 report','遇到 bug、穿帮、OOC，记下时间和截图反馈给作者；有意见就直说。它靠你一封一封修好。'],['一机一码，密钥一体','每台设备只有一个机器码，密钥与它绑定。不外借、不转卖、不公开截图密钥。']];
-function rules(){return new Promise(res=>{const r=document.createElement('div');r.id='kzr';const ok=new Set();
- r.innerHTML=`<div class="in"><img class="tr" src="tree.png"><div class="hd"><div class="l"><i class="sq"></i><em>· · · REGISTERED</em><b>(入镇须知</b></div><div class="no"><s>slip</s>no. 03:10</div></div>
- <div class="slip"><div class="pm"><span style="font-size:2.4vw;letter-spacing:.2em">枯枝镇</span><span style="font-style:italic">03:10</span><span>旧邮局</span></div>
- <div class="fg">fig. 01 — registered mail · receipt</div><div class="t1" style="margin-top:2vw">挂号回执</div><div style="font-size:2.6vw;color:#999;margin-top:1.4vw;line-height:1.7">这是一封挂号信。签收之前，请逐条读完，<br>并在每一条旁按下你的指印。</div>
- <div style="margin-top:4vw;border-top:1.3px solid #1b1b1b">${RULES.map((x,i)=>`<div class="rule"><span class="n">0${i+1}</span><div style="flex:1"><b>${x[0]}</b><p>${x[1]}</p></div><span class="ck" data-i="${i}">按印<i>阅</i></span></div>`).join('')}</div>
- <div style="font-size:2.4vw;color:#aaa;margin-top:4vw;line-height:1.8">签收即表示你确认以上四条属实。若不符合，请轻轻合上它，枯枝信会一直在这里等真正的收信人。</div>
- <button class="btn" id="kzgo" disabled>签 收</button></div></div>`;
- document.body.appendChild(r);requestAnimationFrame(()=>r.classList.add('on'));
- const gob=r.querySelector('#kzgo');$$(r,'.ck').forEach(el=>el.addEventListener('pointerdown',e=>{e.preventDefault();const i=el.dataset.i;if(ok.has(i)){ok.delete(i);el.classList.remove('on')}else{ok.add(i);el.classList.add('on')}gob.disabled=ok.size<RULES.length}));
- r.querySelector('#kzgo').onclick=()=>{SV('agree',{v:1,ts:Date.now()});r.classList.remove('on');setTimeout(()=>{r.remove();res()},700)}})}
-const css2=`
-#kzl{position:fixed;inset:0;z-index:199;background:#f4f3f0;overflow-y:auto;font-family:var(--serif,'Songti SC',serif);color:#1b1b1b;opacity:0;transition:opacity .8s;-webkit-overflow-scrolling:touch}
-#kzl.on{opacity:1}#kzl *{box-sizing:border-box}
-#kzl .in{padding:calc(env(safe-area-inset-top) + 7vw) 6vw 16vw;position:relative;min-height:100%}
-#kzl .smk{position:absolute;left:-14vw;top:30vw;width:90vw;height:90vw;background:radial-gradient(closest-side,rgba(0,0,0,.06),transparent);pointer-events:none}
-#kzl .hd{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:2}
-#kzl .hd .l{font-size:3vw}#kzl .hd i.sq{display:inline-block;width:2.4vw;height:2.4vw;background:#7d1d27;vertical-align:-1px;margin-right:2vw}
-#kzl .hd em{font-style:italic;color:#666;letter-spacing:.05em}#kzl .hd b{display:block;margin:.8vw 0 0 4.4vw;font-size:3.2vw}
-#kzl .no{font-style:italic;color:#2b3a7a;font-size:4.6vw;text-align:right}#kzl .no s{display:block;text-decoration:none;font-size:2.2vw;color:#bbb}
-#kzl .fg{font-size:2.3vw;font-style:italic;color:#b7a2a4}
-#kzl .stage{position:relative;height:66vw;margin-top:2vw}
-#kzl .stage svg{position:absolute;inset:0;width:100%;height:100%}
-#kzl .stage .hrt{position:absolute;left:36vw;top:13vw;width:16vw;opacity:.9}
-#kzl .tag{position:relative;margin:-6vw 0 0 3vw;width:82vw;background:#fbfaf6;padding:6vw 6vw 6vw 15vw;clip-path:polygon(9vw 0,100% 0,100% 100%,9vw 100%,0 calc(100% - 9vw),0 9vw);filter:drop-shadow(0 .6vw 1.6vw rgba(0,0,0,.07));transform:rotate(-1.4deg)}
-#kzl .tag:before{content:'';position:absolute;left:4.2vw;top:50%;width:4.4vw;height:4.4vw;margin-top:-2.2vw;border-radius:50%;background:#f4f3f0;box-shadow:inset 0 0 0 .5vw #e4dfd6}
-#kzl .tag:after{content:'';position:absolute;left:12vw;top:3vw;bottom:3vw;border-left:1px dashed #d5cfc6}
-#kzl .cd{display:flex;align-items:baseline;gap:1.6vw;margin:3vw 0 2.4vw;font-size:6vw;letter-spacing:.04em}
-#kzl .cd span{font-style:italic;color:#1b1b1b}#kzl .cd i{font-style:normal;color:#c9a0a4;font-size:4vw}
-#kzl .cp{display:inline-block;font-size:2.4vw;letter-spacing:.3em;color:#2b3a7a;border:1px solid #9aa0c0;padding:1.2vw 3vw}
-#kzl .keys{position:relative;margin-top:9vw}
-#kzl .cells{display:flex;justify-content:space-between;align-items:center;margin-top:3vw}
-#kzl .grp{display:flex;gap:1.4vw}#kzl .dash{width:3vw;height:1px;background:#999}
-#kzl .cell{width:6.4vw;height:9.6vw;border-bottom:1px solid #1b1b1b;display:flex;align-items:flex-end;justify-content:center;padding-bottom:1vw;font-size:5vw;font-style:italic;color:#7d1d27;position:relative}
-#kzl .cell.cur:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#7d1d27;animation:kzbl 1s steps(1) infinite}
-@keyframes kzbl{50%{opacity:0}}
-#kzl .cell.f{border-color:#7d1d27}
-#kzl .hid{display:block;width:100%;margin-top:5vw;font-size:16px;border:1px solid #d8d2ca;background:#fbfaf6;color:#7d1d27;text-align:center;padding:3.2vw 2vw;letter-spacing:.14em;font-family:'Courier New',monospace;outline:none;border-radius:0;-webkit-user-select:text;user-select:text}#kzl .hid::placeholder{color:#bbb;letter-spacing:.1em;font-family:var(--serif,serif);font-style:italic}#kzl .hid:focus{border-color:#7d1d27}
-#kzl .err{color:#8a2a33;font-size:2.6vw;text-align:center;min-height:4vw;margin-top:3vw;letter-spacing:.06em}
-#kzl .go{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:6vw;padding:4vw 5vw;background:#1b1b1b;color:#f4f3f0;border:0;font:inherit;font-size:3.4vw;letter-spacing:.4em;transition:background .4s}
-#kzl .go.ready{background:#7d1d27}#kzl .go em{font-size:2.2vw;letter-spacing:.1em;opacity:.6}
-#kzl .note{font-size:2.3vw;color:#aaa;margin-top:5vw;line-height:1.9;border-top:1px solid #e2dfda;padding-top:3vw}
-#kzl .done{position:fixed;inset:0;z-index:3;background:rgba(244,243,240,.94);display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .5s}
-#kzl .done.on{opacity:1;pointer-events:auto}
-#kzl .wax{width:34vw;height:34vw;border-radius:47% 53% 50% 50%/52% 48% 52% 48%;background:radial-gradient(circle at 36% 30%,#b23a46,#7a1520 60%,#5c0e16);display:flex;align-items:center;justify-content:center;box-shadow:0 1.4vw 4vw rgba(92,14,22,.35),inset 0 0 0 2.2vw rgba(0,0,0,.08);transform:scale(2.4) rotate(-28deg);opacity:0;will-change:transform}
-#kzl .done.on .wax{animation:kzwax .7s cubic-bezier(.25,1.4,.5,1) .15s forwards}
-@keyframes kzwax{0%{transform:scale(2.4) rotate(-28deg);opacity:0}55%{transform:scale(.94) rotate(-10deg);opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:1}}
-#kzl .wax b{width:24vw;height:24vw;border-radius:50%;border:1px solid rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,236,236,.92);font-size:8vw;font-weight:700;line-height:1}
-#kzl .wax b s{text-decoration:none;font-size:1.8vw;letter-spacing:.3em;font-weight:400;margin-top:1.4vw}
-#kzl .dt{margin-top:8vw;text-align:center;opacity:0;transition:opacity .8s .9s}#kzl .done.on .dt{opacity:1}
+/* ===== v32: 入镇协议 + 一机一码登录（按用户视频） ===== */
+async function keyFor(code,salt){const b=await sha((salt||SALT)+'|'+code);let k='';for(let i=0;i<16;i++)k+=AL[b[i]%AL.length];return k.match(/.{4}/g).join('-')}
+function devCode(){let c=LS('dev2',null);if(!c){const r=crypto.getRandomValues(new Uint8Array(12));const s=[...r].map(x=>'0123456789ABCDEF'[x%16]).join('');c='KZX-'+s.match(/.{4}/g).join('-');SV('dev2',c)}return c}
+window.KZkey={keyFor,devCode};
+const css3=`
+#kzg{position:fixed;inset:0;z-index:199;background:#f3f2ee;color:#1b1b1b;font-family:'Songti SC','Noto Serif SC',var(--serif,serif);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .8s}
+#kzg.on{opacity:1}#kzg *{box-sizing:border-box}
+#kzg .in{position:relative;min-height:100%;padding:calc(env(safe-area-inset-top) + 30vw) 10vw 14vw}
+#kzg .tr1{position:absolute;right:-8vw;top:calc(env(safe-area-inset-top) + 4vw);width:58vw;opacity:.26;pointer-events:none}
+#kzg .tr2{position:absolute;left:24vw;top:-4vw;width:70vw;opacity:0;pointer-events:none;transform:scaleX(-1) rotate(8deg);transition:opacity 1.2s}
+#kzg.lg .tr2{opacity:.16}
+#kzg h1{font-size:8.4vw;margin:0;font-weight:900;letter-spacing:.04em;position:relative}
+#kzg .en{font-size:2.1vw;letter-spacing:.32em;color:#a9a9a9;margin-top:1vw}
+#kzg .rl{width:5.6vw;height:2px;background:#8a1f2a;margin:3vw 0 0;transform:scaleX(0);transform-origin:left;transition:transform .8s}
+#kzg.lg .rl{transform:none}
+#kzg .mt{font-size:2.9vw;color:#555;margin-top:5vw;letter-spacing:.06em}#kzg .mt2{font-size:2vw;font-style:italic;color:#aaa;margin-top:1vw;font-family:Georgia,serif}
+/* agreement */
+#kzg .doc{position:relative;margin:7vw -6.4vw 0;background:#f8f7f3;padding:2.4vw;box-shadow:0 .8vw 3.6vw rgba(0,0,0,.08);transition:transform 1s cubic-bezier(.6,0,.3,1),opacity .8s}
+#kzg .doc.gone{transform:translateY(60vh) scale(.92);opacity:0}
+#kzg .doc .fr{border:1px solid #cfccc5;outline:1px solid #e2dfd9;outline-offset:-1.3vw;padding:5vw 4.4vw 6vw;position:relative}
+#kzg .mono{font-family:'Courier New',monospace;font-size:2vw;color:#888;letter-spacing:.06em}
+#kzg .dt{font-size:5.4vw;font-weight:900;text-align:center;letter-spacing:.3em;margin-top:.4vw}
+#kzg .ds{text-align:center;font-size:2.2vw;color:#999;margin-top:1vw}
+#kzg .dl{border-top:1px solid #333;border-bottom:1px solid #333;height:.8vw;margin:3vw 0 1vw}
+#kzg .ar{display:flex;gap:4vw;padding:2.4vw 0 2.2vw;align-items:flex-start}
+#kzg .ar .k{width:10vw;flex-shrink:0}#kzg .ar .k b{display:block;font-size:3vw;color:#8a1f2a;transition:color .4s}#kzg .ar .k s{display:block;text-decoration:none;font-size:2vw;color:#999;margin-top:.4vw}
+#kzg .ar.dim .k b{color:#e4c9cc}#kzg .ar.dim .k s{color:#ddd}
+#kzg .ar .v{flex:1;font-size:3vw;color:#333;border-bottom:1px solid #e2dfd9;min-height:6vw;line-height:1.6;padding-bottom:1.6vw}
+#kzg .sg{display:flex;align-items:flex-end;gap:3vw;margin-top:4vw}#kzg .sg span{font-size:2.3vw;color:#aaa;white-space:nowrap}
+#kzg .sgi{flex:0 0 40vw;border:0;border-bottom:1px solid #999;background:none;font-family:'Snell Roundhand','Savoye LET','Apple Chancery',Georgia,cursive;font-style:italic;font-size:7vw;color:#26306b;padding:0 1vw;outline:none;height:9vw}
+#kzg .sgi::placeholder{font-size:2.6vw;color:#ccc;font-family:var(--serif,serif);font-style:normal}
+#kzg .date{font-family:'Courier New',monospace;font-size:2.8vw;color:#333;letter-spacing:.1em}
+#kzg .stamp{position:absolute;right:3vw;bottom:2vw;width:23vw;height:23vw;border-radius:50%;border:2.2px solid rgba(160,28,40,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(160,28,40,.9);transform:scale(2.2) rotate(-24deg);opacity:0;pointer-events:none;mix-blend-mode:multiply}
+#kzg .stamp:before{content:'';position:absolute;inset:1.2vw;border:1px solid rgba(160,28,40,.6);border-radius:50%;border-style:dashed}
+#kzg .stamp b{font-size:6.6vw;font-weight:900;line-height:1;letter-spacing:.04em}#kzg .stamp s{text-decoration:none;font-size:2.6vw;font-weight:700;margin-top:1vw}
+#kzg .stamp.on{animation:kzst .45s cubic-bezier(.3,1.5,.6,1) forwards}
+@keyframes kzst{0%{transform:scale(2.2) rotate(-24deg);opacity:0}60%{transform:scale(.96) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-10deg);opacity:1}}
+#kzg .arch{position:absolute;left:5.6vw;top:2.4vw;font-family:'Courier New',monospace;font-size:2.1vw;color:#8a1f2a;opacity:0;transition:opacity .4s}#kzg .arch.on{opacity:1}
+#kzg .sbtn{display:block;margin:5vw auto 0;padding:2.6vw 10vw;border:1px solid #8a1f2a;color:#8a1f2a;background:none;font:inherit;font-size:3vw;letter-spacing:.4em;opacity:.3;transition:opacity .3s}
+#kzg .sbtn.ok{opacity:1}
+/* login */
+#kzg .form{margin-top:9vw;opacity:0;transform:translateY(4vw);transition:opacity .8s,transform .8s}#kzg .form.on{opacity:1;transform:none}
+#kzg .lb{font-size:2.1vw;color:#999;letter-spacing:.06em;margin-top:5vw;display:flex;justify-content:space-between}#kzg .lb.f{color:#1b1b1b}
+#kzg .dev{display:flex;justify-content:space-between;align-items:center;background:#e9e6e1;padding:3vw 3vw;margin-top:1.6vw;font-family:'Courier New',monospace;font-weight:700;font-size:3.2vw;letter-spacing:.06em}
+#kzg .dev i{font-style:normal;color:#8a1f2a;font-size:3.4vw}
+#kzg .fl{position:relative;border-bottom:1px solid #d6d2cb;transition:border-color .3s}#kzg .fl.f{border-color:#8a1f2a}
+#kzg .fl input{width:100%;border:0;background:none;outline:none;font-size:16px;padding:2.6vw 9vw 2.6vw 0;color:#1b1b1b;font-family:-apple-system,'PingFang SC',sans-serif;border-radius:0}
+#kzg .fl input::placeholder{color:#c4c0ba;font-size:14px}
+#kzg .fl.key input{font-family:'Courier New',monospace;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+#kzg .fl .ey{position:absolute;right:0;top:50%;transform:translateY(-50%);width:6vw;opacity:.5}
+#kzg .fl .ok{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:2.1vw;color:#8a1f2a}
+#kzg .fg2{text-align:right;font-size:2.1vw;color:#aaa;margin-top:1.6vw}
+#kzg .lock{display:flex;gap:2vw;align-items:center;font-size:2.1vw;color:#999;margin-top:4vw}#kzg .lock b{color:#555;font-weight:400}
+#kzg .lgo{width:100%;margin-top:3.6vw;height:12vw;border:0;background:#7a7775;color:#f3f2ee;font:inherit;font-size:3.6vw;letter-spacing:.5em;display:flex;align-items:center;justify-content:center;transition:background .4s}
+#kzg .lgo.ok{background:#1f1e1e}
+#kzg .spin{width:5vw;height:5vw;border:1.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:kzsp .8s linear infinite}@keyframes kzsp{to{transform:rotate(360deg)}}
+#kzg .reg{text-align:center;font-size:2.4vw;color:#999;margin-top:4vw}#kzg .reg a{color:#8a1f2a}
+#kzg .msg{text-align:center;font-size:2.4vw;color:#8a1f2a;margin-top:4vw;min-height:3vw}
+#kzg .foot{text-align:center;font-size:2vw;font-style:italic;color:#c4c0ba;margin-top:18vw;font-family:Georgia,serif}
+#kzg .toast{position:absolute;right:10vw;margin-top:-3vw;background:#3a3838;color:#eee;font-size:2.1vw;padding:.8vw 2.4vw;border-radius:3vw;opacity:0;transition:opacity .3s}#kzg .toast.on{opacity:1}
+#kzg .wel{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#f3f2ee;opacity:0;pointer-events:none;transition:opacity .7s}#kzg .wel.on{opacity:1;pointer-events:auto}
+#kzg .wax{width:23vw;height:23vw;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 35%,#b0242f,#8a1520 70%);clip-path:polygon(50% 0,61% 4%,72% 2%,80% 10%,90% 13%,93% 24%,100% 33%,97% 45%,100% 56%,94% 66%,95% 78%,85% 85%,78% 95%,66% 95%,55% 100%,44% 96%,33% 99%,24% 91%,13% 88%,9% 77%,2% 67%,4% 55%,0 44%,5% 33%,6% 21%,16% 14%,25% 5%,37% 4%);transform:scale(1.8);opacity:0}
+#kzg .wel.on .wax{animation:kzwx .6s cubic-bezier(.3,1.5,.6,1) .1s forwards}@keyframes kzwx{to{transform:scale(1);opacity:1}}
+#kzg .wax b{width:16vw;height:16vw;border-radius:50%;border:1px solid rgba(255,220,220,.5);display:flex;align-items:center;justify-content:center;color:#f6e3e3;font-size:8.6vw;font-weight:900}
+#kzg .wel .w1{font-size:4.8vw;margin-top:9vw;letter-spacing:.06em;opacity:0;transition:opacity .8s .7s}#kzg .wel .w1 i{font-family:Georgia,serif}
+#kzg .wel .w2{font-size:2.4vw;color:#999;margin-top:2vw;opacity:0;transition:opacity .8s .9s}#kzg .wel .w3{font-family:'Courier New',monospace;font-size:2vw;color:#aaa;margin-top:2vw;letter-spacing:.1em;opacity:0;transition:opacity .8s 1.1s}
+#kzg .wel.on .w1,#kzg .wel.on .w2,#kzg .wel.on .w3{opacity:1}#kzg .wel .rl2{width:5.6vw;height:2px;background:#8a1f2a;margin-top:4vw}
+#kzg .sheet{position:fixed;left:0;right:0;bottom:0;background:#f8f7f3;padding:6vw 10vw calc(8vw + env(safe-area-inset-bottom));box-shadow:0 -1vw 5vw rgba(0,0,0,.1);transform:translateY(110%);transition:transform .5s;z-index:3}#kzg .sheet.on{transform:none}
 `;
-function login(){return new Promise(res=>{const code=devCode();const cs=document.createElement('style');cs.textContent=css2;document.head.appendChild(cs);
- const r=document.createElement('div');r.id='kzl';const raw=code.replace(/-/g,'');
- r.innerHTML=`<div class="in"><div class="smk"></div><div class="hd"><div class="l"><i class="sq"></i><em>· · · P.O. BOX — ONE DEVICE, ONE KEY</em><b>(一机一码 · 密钥</b></div><div class="no"><s>box</s>no. ${raw.slice(-4)}</div></div>
- <div class="stage"><svg viewBox="0 0 100 70"><path d="M14 60 A36 36 0 0 1 86 60" fill="none" stroke="#26306b" stroke-width=".45"/><path d="M8 58 A42 42 0 0 1 92 56" fill="none" stroke="#c8c8c8" stroke-width=".22"/><path d="M-2 8 L40 40" stroke="#777" stroke-width=".2" stroke-dasharray="1.4 1.4"/><path d="M50 34 L20 70" stroke="#c9a0a4" stroke-width=".18"/><circle cx="20" cy="69" r=".8" fill="none" stroke="#8a2a33" stroke-width=".2"/><rect x="85" y="26" width="1.6" height="1.6" fill="#26306b"/><text x="62" y="12" font-size="2.2" font-style="italic" fill="#bbb">fig. 01 — a box that only opens once</text></svg><img class="hrt" src="heart.png"></div>
- <div class="tag"><div class="fg">fig. 02 — your device · 本机信箱号</div><div class="cd" id="kqc">${raw.slice(0,2).split('').map(c=>`<span>${c}</span>`).join('')}<i>·</i>${raw.slice(2,6).split('').map(c=>`<span>${c}</span>`).join('')}<i>·</i>${raw.slice(6).split('').map(c=>`<span>${c}</span>`).join('')}</div>
- <div style="display:flex;justify-content:space-between;align-items:center"><span class="fg" style="color:#aaa">枯枝镇旧邮局 · 仅此一台</span><span class="cp" id="kqcp">复 制</span></div></div>
- <div class="keys"><div style="display:flex;justify-content:space-between"><span class="fg">fig. 03 — key · 与这台设备合为一体</span><span style="display:flex;gap:3vw;align-items:center"><span class="fg" style="color:#2b3a7a" id="kqn">0 / 12</span><span class="cp" id="kqps">粘 贴</span></span></div>
- <div class="cells" id="kqcells">${[0,1,2].map(g=>`<div class="grp">${[0,1,2,3].map(j=>`<span class="cell" data-c="${g*4+j}"></span>`).join('')}</div>${g<2?'<i class="dash"></i>':''}`).join('')}</div>
- <input class="hid" id="kqk" maxlength="40" autocomplete="one-time-code" autocapitalize="characters" autocorrect="off" spellcheck="false" inputmode="text" placeholder="长按这里 · 粘贴钥匙，或直接输入"></div>
- <div class="err" id="kqe"></div>
- <button class="go" id="kqin"><span>盖 印 入 镇</span><em>ENTER ⟶</em></button>
- <div class="note">把信箱号发给作者，换回一把十二位的钥匙。钥匙只认这一台设备。<br>删除主屏图标或清除数据后，信箱号会换新，需要重新申请。</div></div>
- <div class="done" id="kqd"><div class="wax"><b>枯<s>已签收</s></b></div><div class="dt"><div style="font-size:4.4vw;font-weight:700;letter-spacing:.3em">欢迎回到枯枝镇</div><div class="fg" style="margin-top:2vw">signed · 03:10 · box no. ${raw.slice(-4)}</div></div></div>`;
- document.body.appendChild(r);requestAnimationFrame(()=>r.classList.add('on'));
- const k=r.querySelector('#kqk'),cells=[...r.querySelectorAll('.cell')],btn=r.querySelector('#kqin'),err=r.querySelector('#kqe');
- const paint=()=>{const v=k.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);const show=v.replace(/(.{4})(?=.)/g,'$1-');if(k.value!==show)k.value=show;cells.forEach((c,i)=>{c.textContent=v[i]||'';c.classList.toggle('f',!!v[i]);c.classList.toggle('cur',i===v.length&&v.length<12)});r.querySelector('#kqn').textContent=v.length+' / 12';btn.classList.toggle('ready',v.length===12);err.textContent=''};
- k.addEventListener('input',paint);k.addEventListener('paste',e=>{const t=(e.clipboardData||window.clipboardData)?.getData('text')||'';if(t){e.preventDefault();k.value=t;paint()}});r.querySelector('#kqps').onclick=async e=>{e.stopPropagation();try{const t=await navigator.clipboard.readText();if(t){k.value=t;paint();return}}catch(_){}err.textContent='长按下面的输入框，选「粘贴」';k.focus()};k.addEventListener('focus',paint);k.addEventListener('blur',paint);r.querySelector('#kqcells').onclick=()=>k.focus();
- r.querySelector('#kqcp').onclick=async()=>{const el=r.querySelector('#kqcp');try{await navigator.clipboard.writeText(code);el.textContent='已 复 制'}catch(_){el.textContent=code}setTimeout(()=>el.textContent='复 制',1800)};
- btn.onclick=async()=>{const v=k.value.replace(/-/g,'');if(v.length<12){err.textContent='钥匙是十二位，还差 '+(12-v.length)+' 位';k.focus();return}const key=v.slice(0,4)+'-'+v.slice(4,8)+'-'+v.slice(8);
-  if(key!==await keyFor(code)){err.textContent='这把钥匙，打不开这只信箱。';r.querySelector('#kqcells').animate([{transform:'translateX(0)'},{transform:'translateX(-2vw)'},{transform:'translateX(2vw)'},{transform:'translateX(0)'}],{duration:320});return}
-  k.blur();SV('act',{code,key,ts:Date.now()});r.querySelector('#kqd').classList.add('on');await wait(2600);r.classList.remove('on');setTimeout(()=>{r.remove();cs.remove();res()},800)}})}
-async function valid(){const a=LS('act',null);if(!a||a.code!==devCode())return false;return a.key===await keyFor(a.code)}
-
-/* boot: blocks the app until splash + rules + key */
+const ART=[['第一条','身份','本作仅限年满十八周岁之成年女性游玩。'],['第二条','经验','立约人须具备小手机类作品之游玩经验。'],['第三条','反馈','遇有问题，须及时反馈并提交 report。'],['第四条','意见','立约人愿就本作提出意见与建议。'],['第五条','设备','实行一机一码，一台设备一码，不得共用。'],['第六条','登录','须以账号、密码、密钥共同登录，缺一不可。']];
+const EYE='<svg class="ey" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z" fill="none" stroke="#333" stroke-width="1.2"/><circle cx="12" cy="12" r="2.6" fill="none" stroke="#333" stroke-width="1.2"/><path d="M4 20L20 4" stroke="#333" stroke-width="1.2"/></svg>';
+let G=null;
+function shell(){if(G)return G;const cs=document.createElement('style');cs.textContent=css3;document.head.appendChild(cs);G=document.createElement('div');G.id='kzg';
+ G.innerHTML=`<img class="tr2" src="tree.png"><img class="tr1" src="tree.png"><div class="in"><h1>枯枝信</h1><div class="en">WITHERED LETTERS</div><div class="rl"></div><div class="mt">一把钥匙，只开一扇门。</div><div class="mt2">one key, one device.</div><div id="kzgb"></div><div class="foot">every branch ends at a letter.</div></div>`;
+ document.body.appendChild(G);requestAnimationFrame(()=>G.classList.add('on'));return G}
+function rules(){return new Promise(async res=>{const g=shell(),b=g.querySelector('#kzgb');const d=new Date(),ds=d.getFullYear()+' . '+String(d.getMonth()+1).padStart(2,'0')+' . '+String(d.getDate()).padStart(2,'0');const no='KZX-'+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0')+'-A';
+ b.innerHTML=`<div class="doc" id="kzdoc"><div class="fr"><div class="arch" id="kzar">ARCHIVED　<span style="font-family:var(--serif)">已归档</span></div><div style="display:flex;justify-content:space-between"><span class="mono">AGREEMENT</span><span class="mono">No. ${no}</span></div><div class="dt">入镇协议</div><div class="ds">— 枯枝信 · 档案 —</div><div class="dl"></div>
+ ${ART.map((a,i)=>`<div class="ar dim" data-a="${i}"><div class="k"><b>${a[0]}</b><s>${a[1]}</s></div><div class="v"></div></div>`).join('')}
+ <div class="sg"><span>立约人（签名）</span><input class="sgi" id="kzsg" placeholder="写下你的名字" maxlength="16" autocomplete="off" disabled></div><div class="sg" style="margin-top:3vw"><span>日期</span><span class="date" id="kzdt" style="color:#ddd">${ds}</span></div>
+ <div class="stamp" id="kzst"><b>枯枝</b><s>档案章</s></div></div></div><button class="sbtn" id="kzsb">签 署</button>`;
+ const rows=[...b.querySelectorAll('.ar')];for(let i=0;i<rows.length;i++){rows[i].classList.remove('dim');const v=rows[i].querySelector('.v');for(const ch of ART[i][2]){v.textContent+=ch;await wait(26)}await wait(140)}
+ const sg=b.querySelector('#kzsg'),sb=b.querySelector('#kzsb');sg.disabled=false;b.querySelector('#kzdt').style.color='#333';
+ sg.oninput=()=>sb.classList.toggle('ok',!!sg.value.trim());
+ sb.onclick=async()=>{const n=sg.value.trim();if(!n){sg.focus();return}sg.blur();sg.disabled=true;sb.style.visibility='hidden';const st=b.querySelector('#kzst');st.classList.add('on');try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}await wait(700);b.querySelector('#kzar').classList.add('on');await wait(900);
+  SV('agree',{v:2,name:n,ts:Date.now()});b.querySelector('#kzdoc').classList.add('gone');await wait(900);res()}})}
+function login(){return new Promise(res=>{const g=shell(),b=g.querySelector('#kzgb');g.classList.add('lg');const code=devCode();const A=LS('acct',null);const nm=(LS('agree',{}).name)||'';
+ b.innerHTML=`<div class="form" id="kzf"><div class="lb"><span>本机设备码　DEVICE ID</span></div><span class="toast" id="kztt">已复制设备码</span><div class="dev" id="kzdv"><span>${code}</span><i id="kzdvi"><svg viewBox="0 0 24 24" style="width:4vw;opacity:.5"><rect x="8" y="8" width="12" height="12" fill="none" stroke="#333" stroke-width="1.4"/><path d="M4 16V4h12" fill="none" stroke="#333" stroke-width="1.4"/></svg></i></div>
+ <div class="lb" data-l="u"><span>账号　ACCOUNT</span></div><div class="fl" data-f="u"><input id="kzu" placeholder="请输入账号 / 手机号" autocomplete="username" autocapitalize="off"></div>
+ <div class="lb" data-l="p"><span>密码　PASSWORD</span></div><div class="fl" data-f="p"><input id="kzp" type="password" placeholder="请输入密码" autocomplete="current-password">${EYE}</div><div class="fg2" id="kzfp">忘记密码?</div>
+ <div class="lb" data-l="k" style="margin-top:2vw"><span>授权密钥　LICENSE KEY</span></div><div class="fl key" data-f="k"><input id="kzk2" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" autocorrect="off"><span class="ok" id="kzko"></span></div>
+ <div class="lock"><svg viewBox="0 0 24 24" style="width:3.4vw"><rect x="5" y="11" width="14" height="10" fill="none" stroke="#666" stroke-width="1.5"/><path d="M8 11V7a4 4 0 018 0v4" fill="none" stroke="#666" stroke-width="1.5"/></svg><b>一机一码</b> · 密钥与本机绑定，换机需重新授权</div>
+ <button class="lgo" id="kzgo2">登 录 并 激 活</button><div class="msg" id="kzm"></div><div class="reg" id="kzrg">还没有账号？<a>免费注册</a></div></div>
+ <div class="sheet" id="kzsh"><div style="font-size:4vw;font-weight:900;letter-spacing:.2em">免费注册</div><div class="en" style="margin-top:1vw">NEW ACCOUNT · THIS DEVICE</div><div class="lb">账号　ACCOUNT</div><div class="fl"><input id="kzru" placeholder="字母、数字或手机号" autocapitalize="off"></div><div class="lb">密码　PASSWORD</div><div class="fl"><input id="kzrp" type="password" placeholder="至少 6 位"></div><div class="lb">确认密码</div><div class="fl"><input id="kzrp2" type="password" placeholder="再输一次"></div><div class="msg" id="kzrm"></div><button class="lgo ok" id="kzrgo">注 册</button><div class="reg" id="kzrx">已有账号？<a>去登录</a></div></div>
+ <div class="wel" id="kzw"><div class="wax"><b>枯</b></div><div class="w1">欢迎回来，<i id="kzwn"></i></div><div class="w2">本机已绑定 · 永久免费使用</div><div class="w3">DEVICE　${code}</div><div class="rl2"></div></div>`;
+ requestAnimationFrame(()=>requestAnimationFrame(()=>b.querySelector('#kzf').classList.add('on')));
+ const $=s=>b.querySelector(s),u=$('#kzu'),p=$('#kzp'),k=$('#kzk2'),go=$('#kzgo2'),m=$('#kzm');if(A)u.value=A.u;
+ $('#kzdv').onclick=async()=>{try{await navigator.clipboard.writeText(code)}catch(_){const r=document.createRange();r.selectNodeContents($('#kzdv span'));const s=getSelection();s.removeAllRanges();s.addRange(r)}$('#kztt').classList.add('on');$('#kzdvi').innerHTML='✓';setTimeout(()=>$('#kztt').classList.remove('on'),1600)};
+ const fmtK=()=>{const v=k.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16);const s=(v.match(/.{1,4}/g)||[]).join('-');if(k.value!==s)k.value=s;$('#kzko').textContent=v.length===16?'格式正确':'';return v};
+ const chk=()=>{const v=fmtK();go.classList.toggle('ok',!!u.value.trim()&&p.value.length>0&&v.length===16);m.textContent=''};
+ [u,p,k].forEach(el=>{el.addEventListener('input',chk);el.addEventListener('focus',()=>{b.querySelector(`[data-f="${el===u?'u':el===p?'p':'k'}"]`).classList.add('f');b.querySelector(`[data-l="${el===u?'u':el===p?'p':'k'}"]`).classList.add('f')});el.addEventListener('blur',()=>{b.querySelector(`[data-f="${el===u?'u':el===p?'p':'k'}"]`).classList.remove('f');b.querySelector(`[data-l="${el===u?'u':el===p?'p':'k'}"]`).classList.remove('f')})});
+ $('.ey').onclick=()=>{p.type=p.type==='password'?'text':'password'};
+ const sh=$('#kzsh');$('#kzrg').onclick=()=>sh.classList.add('on');$('#kzrx').onclick=()=>sh.classList.remove('on');
+ $('#kzrgo').onclick=async()=>{const ru=$('#kzru').value.trim(),rp=$('#kzrp').value,rp2=$('#kzrp2').value,rm=$('#kzrm');if(!/^[\w.@+-]{3,32}$/.test(ru)){rm.textContent='账号 3 到 32 位，字母、数字或手机号';return}if(rp.length<6){rm.textContent='密码至少 6 位';return}if(rp!==rp2){rm.textContent='两次密码不一样';return}
+  const h=(await sha(SALT+'#'+ru+'#'+rp)).map(x=>x.toString(16).padStart(2,'0')).join('');SV('acct',{u:ru,h});u.value=ru;p.value='';sh.classList.remove('on');m.textContent='注册好了 · 输入密码和密钥登录';chk()};
+ $('#kzfp').onclick=()=>{m.textContent='账号只存在这台设备上。填好授权密钥，再点「免费注册」重设即可。'};
+ go.onclick=async()=>{const v=fmtK();if(!u.value.trim()||!p.value||v.length<16){m.textContent='账号、密码、密钥，缺一不可。';return}
+  go.innerHTML='<i class="spin"></i>';const A2=LS('acct',null);await wait(900);
+  const h=(await sha(SALT+'#'+u.value.trim()+'#'+p.value)).map(x=>x.toString(16).padStart(2,'0')).join('');
+  const fail=t=>{go.textContent='登 录 并 激 活';m.textContent=t;b.querySelector('#kzf').animate([{transform:'translateX(0)'},{transform:'translateX(-1.6vw)'},{transform:'translateX(1.6vw)'},{transform:'translateX(0)'}],{duration:300})};
+  if(!A2||A2.u!==u.value.trim())return fail('还没有这个账号 · 先免费注册');if(A2.h!==h)return fail('密码不对');
+  const key=v.match(/.{4}/g).join('-');if(key!==await keyFor(code))return fail('这把密钥，打不开这台设备。');
+  go.innerHTML='<svg viewBox="0 0 24 24" style="width:6vw"><path d="M4 12l5 5L20 6" fill="none" stroke="#fff" stroke-width="1.6"/></svg>';m.style.color='#8a1f2a';m.textContent='登录成功 · 已绑定本机';$('#kzrg').style.visibility='hidden';
+  SV('act',{code,key,u:u.value.trim(),ts:Date.now()});await wait(900);$('#kzwn').textContent=nm||u.value.trim().split(/[_@.]/)[0];$('#kzw').classList.add('on');await wait(2800);g.classList.remove('on');setTimeout(()=>{g.remove();G=null;res()},800)}})}
+async function valid(){const a=LS('act',null);if(!a||a.code!==devCode()||!a.u)return false;return a.key===await keyFor(a.code)}
 async function boot(){if(new URLSearchParams(location.search).has('keygen'))return keygen();
  const seen=sessionStorage.getItem('kz_splash');sessionStorage.setItem('kz_splash','1');
- const sp=splash(!!seen);const ok=await valid();await sp;if(!LS('agree',null))await rules();if(!ok)await login()}
+ const sp=splash(!!seen);const ok=await valid();await sp;const ag=LS('agree',null);if(!ag||ag.v!==2)await rules();if(!ok)await login();else if(G){G.classList.remove('on');setTimeout(()=>{G&&G.remove();G=null},800)}}
+
 /* owner keygen: ?keygen */
-function keygen(){const r=document.createElement('div');r.id='kzr';r.innerHTML=`<div class="in"><div class="hd"><div class="l"><i class="sq"></i><em>· · · KEYGEN</em><b>(作者发钥</b></div></div><div class="slip"><div class="fg">作者口令</div><input class="kin" id="kzg1" type="password" style="text-transform:none"><div class="fg" style="margin-top:6vw">玩家的机器码</div><input class="kin" id="kzg2" placeholder="KZ-XXXX-XXXX"><button class="btn" id="kzg3">生 成 密 钥</button><div class="code" id="kzg4" style="color:#7d1d27"></div></div></div>`;
+function keygen(){const r=document.createElement('div');r.id='kzr';r.innerHTML=`<div class="in"><div class="hd"><div class="l"><i class="sq"></i><em>· · · KEYGEN</em><b>(作者发钥</b></div></div><div class="slip"><div class="fg">作者口令</div><input class="kin" id="kzg1" type="password" style="text-transform:none"><div class="fg" style="margin-top:6vw">玩家的机器码</div><input class="kin" id="kzg2" placeholder="KZX-XXXX-XXXX-XXXX"><button class="btn" id="kzg3">生 成 密 钥</button><div class="code" id="kzg4" style="color:#7d1d27"></div></div></div>`;
  document.body.appendChild(r);r.classList.add('on');r.querySelector('#kzg3').onclick=async()=>{const b=await sha(r.querySelector('#kzg1').value.trim());const hex=b.map(x=>x.toString(16).padStart(2,'0')).join('');if(hex!==SALT){r.querySelector('#kzg4').textContent='口令不对';return}
   const c=r.querySelector('#kzg2').value.trim().toUpperCase();r.querySelector('#kzg4').textContent=await keyFor(c,hex)}}
 window.KZboot=boot();
