@@ -98,8 +98,8 @@ k.innerHTML=`
 <div class="sm" style="left:20%;top:12%;width:55%;height:22%"></div><div class="sm" style="left:36%;top:4%;width:40%;height:18%;animation-delay:-5s"></div>
 <svg class="base" id="kzs" preserveAspectRatio="none"></svg>
 <img class="hrt" src="heart.png" alt="">
-<div class="ab lk eye"><img src="eye.jpg" alt=""><i></i></div>
-<div class="ab lk fg fin" style="animation-delay:1.6s;left:59%;top:25.9%;font-size:1.9vw">fig. 01 — the eye remembers</div>
+
+
 <div class="ab itl clk fin" id="kclk" style="left:6.5%;top:15.4%;font-size:13.5vw"></div>
 <div class="ab lk fg fin" id="kf0" style="animation-delay:.5s;left:7.3%;top:24.8%;font-size:2.3vw">fig. 00 — the hour it rained</div>
 <div class="ab dk" style="left:6.5%;top:8.3%;font-size:2.5vw"><span class="rq"></span><span class="itl" style="color:#555;font-size:2.6vw">· · · WITHERED</span><div style="font-weight:700;margin:.9vw 0 0 5.4vw;font-size:2.5vw">(枯枝信</div></div>
