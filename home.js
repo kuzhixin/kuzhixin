@@ -384,7 +384,7 @@ function envSVG(){return `<svg viewBox="66 -6 188 134" style="width:100%;height:
 <rect x="110" y="60" width="100" height="62" fill="#ece9e1" stroke="#555" stroke-width=".7"/>
 <path d="M110 122 L160 92 L210 122" fill="none" stroke="#999" stroke-width=".5"/>
 <path class="flapC" d="M110 60 L160 96 L210 60" fill="none" stroke="#999" stroke-width=".5" style="transition:opacity .4s"/>
-<g class="stmp" style="opacity:0;transition:opacity .6s"><rect x="114" y="68" width="32" height="18" fill="#fff" stroke="#555" stroke-width=".6"/><image href="eye.jpg" x="116" y="70" width="28" height="14" preserveAspectRatio="xMidYMid slice"/></g>
+<g class="stmp" style="opacity:0;transition:opacity .6s"><rect x="114" y="68" width="32" height="18" fill="#fff" stroke="#555" stroke-width=".6"/><image href="heart_s.png" x="124" y="69.5" width="12" height="16" preserveAspectRatio="xMidYMid meet"/></g>
 <g class="seal" style="opacity:0;transition:opacity .4s,transform .6s;transform-origin:160px 60px"><circle cx="160" cy="62" r="7" fill="#7d1d27"/><text x="160" y="65" font-size="7" fill="#fff" text-anchor="middle" font-family="Songti SC,serif">${esc(lastCh())}</text></g>
 <line class="scan" x1="90" y1="80" x2="230" y2="80" stroke="#5a64a8" stroke-width=".6" style="opacity:0"/>
 <g class="cls" style="opacity:0;transition:opacity .6s" font-family="Songti SC,serif">
@@ -427,22 +427,22 @@ function ringData(){const out=[];const base=new Date((S.start||'2026-10-10')+'T1
  L.forEach(x=>out.push({ts:x.ts,len:x.text.length,bpm:70+(x.text.length%30),q:(x.text.split(/[。！？\n]/)[0]||x.text).slice(0,24)+'。',who:x.from==='him'?'他先写了信':'你先回了信',real:1}));
  return out.sort((a,b)=>a.ts-b.ts)}
 function openRings(){const RA=ringData(),n=RA.length;const B=Math.max(1,Math.ceil(n/14));const R=[];for(let i=0;i<n;i+=B){const g=RA.slice(i,i+B);const r=Object.assign({},g[g.length-1]);r.len=Math.round(g.reduce((a,x)=>a+x.len,0)/g.length);r.idx=i+g.length;R.push(r)};const m=R.length;const W=innerWidth*.87,cx=W/2,cy=W/2,r0=W*.13,r1=W*.47;
- const rad=i=>r0+(r1-r0)*(i+1)/m;const sw=l=>.6+Math.min(2.8,l/120);
+ const rad=i=>r0+(r1-r0)*(i+1)/m;const sw=(l,i)=>i%3===1?.7:1.1+Math.min(1.6,l/250);
  const MN=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],cm=new Date().getMonth();const months=[MN[(cm+10)%12],MN[(cm+11)%12],MN[cm]];
  const ax=[[-90,months[0]||'OCT'],[30,months[1]||'NOV'],[150,months[2]||'DEC']];
- const p=sheetX('',`<div class="sc"><div class="rhead"><div style="font-size:3vw"><span class="rq" style="display:inline-block;width:2.5vw;height:2.5vw;background:#7d1d27;vertical-align:-2px;margin-right:8px"></span><span class="it2" style="color:#555">· · · RINGS</span><div style="font-weight:700;margin:.9vw 0 0 5.4vw">(年轮 · 你 ⇄ ${esc(CN())}</div></div><div class="it2" style="color:#8a2a33;font-size:4.4vw">n = <span id="rn">${Math.max(0,n-1)}</span></div></div>
+ const p=sheetX('',`<div class="sm" style="position:absolute;left:4%;top:9%;width:62%;height:24%;border-radius:50%;background:radial-gradient(rgba(120,120,125,.2),transparent 65%);filter:blur(18px);pointer-events:none;animation:smk 14s ease-in-out infinite alternate"></div><div class="sm" style="position:absolute;left:18%;top:5%;width:40%;height:16%;border-radius:50%;background:radial-gradient(rgba(120,120,125,.16),transparent 65%);filter:blur(16px);pointer-events:none;animation:smk 16s -5s ease-in-out infinite alternate"></div><div class="sc"><div class="rhead"><div style="font-size:3vw"><span class="rq" style="display:inline-block;width:2.5vw;height:2.5vw;background:#7d1d27;vertical-align:-2px;margin-right:8px"></span><span class="it2" style="color:#555">· · · RINGS</span><div style="font-weight:700;margin:.9vw 0 0 5.4vw">(年轮 · 你 ⇄ ${esc(CN())}</div></div><div class="it2" style="color:#8a2a33;font-size:4.4vw">n = <span id="rn">${Math.max(0,n-1)}</span></div></div>
  <div style="position:relative;margin-top:4vw"><svg id="rsv" viewBox="${-W*.06} ${-W*.06} ${W*1.12} ${W*1.12}" style="width:100%;overflow:visible">
  <line x1="${-W*.1}" y1="${-W*.12}" x2="${W*1.1}" y2="${W*1.02}" stroke="#888" stroke-width=".8" stroke-dasharray="9 7"/>
  ${ax.map(a=>{const t=a[0]*Math.PI/180;return `<line x1="${cx}" y1="${cy}" x2="${cx+Math.cos(t)*r1}" y2="${cy+Math.sin(t)*r1}" stroke="#d6d4cf" stroke-width=".6"/><text x="${cx+Math.cos(t)*(r1+W*.045)}" y="${cy+Math.sin(t)*(r1+W*.045)+3}" font-size="${W*.024}" fill="#aaa" text-anchor="middle" font-style="italic" font-family="Didot,serif">${a[1]}</text>`}).join('')}
- <g id="rg">${R.map((r,i)=>`<circle data-i="${i}" cx="${cx}" cy="${cy}" r="${rad(i)}" fill="none" stroke="${i===m-1?'#8a2a33':'#5a5f94'}" stroke-width="${i===m-1?1.1:sw(r.len)}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 ${cx} ${cy})" style="transition:stroke-dashoffset .9s ease ${i*.16}s,stroke .3s,stroke-width .3s"/>`).join('')}</g>
- <image href="heart_s.png" x="${cx-W*.04}" y="${cy-W*.06}" width="${W*.08}" height="${W*.12}"/>
+ <g id="rg">${R.map((r,i)=>`<circle data-i="${i}" cx="${cx}" cy="${cy}" r="${rad(i)}" fill="none" stroke="${i===m-1?'#8a2a33':'#5a5f94'}" stroke-width="${i===m-1?1.1:sw(r.len,i)}" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90 ${cx} ${cy})" style="transition:stroke-dashoffset .9s ease ${i*.16}s,stroke .3s,stroke-width .3s"/>`).join('')}</g>
+ <image href="heart_s.png" x="${cx-W*.032}" y="${cy-W*.048}" width="${W*.064}" height="${W*.096}" opacity=".62"/>
  <text id="rnew" x="${W*1.02}" y="${W*.08}" font-size="${W*.024}" fill="#8a2a33" text-anchor="end" font-style="italic" font-family="Didot,serif" opacity="0" style="transition:opacity .6s">NEW · ring ${n}</text></svg></div>
  <div style="font-size:2.5vw;color:#999;margin-top:3vw">r = 时间　 w = 信的长度　 <span style="display:inline-block;width:2vw;height:2vw;border-radius:50%;background:#999;vertical-align:-2px"></span> = 心跳峰值</div>
  <div class="rcard" id="rcd"><div class="g"><div class="it2">ring<b id="c1"></b></div><div class="it2">date<b id="c2"></b></div><div>字数<b id="c3"></b></div><div>心跳<b id="c4"></b></div></div><q id="c5"></q><div class="cp" id="c6"></div></div></div>`);
  const cs=p.querySelectorAll('#rg circle');setTimeout(()=>cs.forEach(c=>c.setAttribute('stroke-dashoffset','0')),300);
  setTimeout(()=>{if(p._dead)return;p.querySelector('#rnew').setAttribute('opacity',1);p.querySelector('#rn').textContent=n},300+m*160+900);
  let sel=-1;p.querySelector('#rsv').addEventListener('click',e=>{const sv=p.querySelector('#rsv');const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const l=pt.matrixTransform(sv.getScreenCTM().inverse());const dd=Math.hypot(l.x-cx,l.y-cy);if(dd<r0*.8||dd>r1+8)return;
-  let i=Math.round((dd-r0)/(r1-r0)*m)-1;i=Math.max(0,Math.min(m-1,i));if(sel>=0&&sel!==m-1){cs[sel].setAttribute('stroke','#5a5f94');cs[sel].setAttribute('stroke-width',sw(R[sel].len))}sel=i;cs[i].setAttribute('stroke','#8a2a33');cs[i].setAttribute('stroke-width',2.6);
+  let i=Math.round((dd-r0)/(r1-r0)*m)-1;i=Math.max(0,Math.min(m-1,i));if(sel>=0&&sel!==m-1){cs[sel].setAttribute('stroke','#5a5f94');cs[sel].setAttribute('stroke-width',sw(R[sel].len,sel))}sel=i;cs[i].setAttribute('stroke','#8a2a33');cs[i].setAttribute('stroke-width',2.6);
   const r=R[i],cd=p.querySelector('#rcd');cd.classList.add('on');p.querySelector('#c1').textContent=p2(r.idx);p.querySelector('#c2').textContent=md(r.ts);p.querySelector('#c3').textContent=r.len;p.querySelector('#c4').textContent=r.bpm+' bpm';p.querySelector('#c6').textContent='fig. '+p2(r.idx)+' — '+r.who;
   const qq=p.querySelector('#c5');p._skip=0;p._tk=(p._tk||0)+1;const tk=p._tk;(async()=>{for(let j=1;j<=r.q.length;j++){if(p._dead||tk!==p._tk)return;qq.textContent=r.q.slice(0,j);await wait(60)}})();
   setTimeout(()=>cd.scrollIntoView({behavior:'smooth',block:'nearest'}),50)})}
@@ -553,13 +553,13 @@ function openRole(){let P=Object.assign(PF0(),LS('prof',{}));P.name=CN()||P.name
 
 /* ---------- 线下见面 ---------- */
 function treeSVG(){let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const segs=[];
- const br=(x,y,a,l,w,d)=>{if(d>7||l<4)return;const x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l;const mx=(x+x2)/2+(rnd()-.5)*l*.25,my=(y+y2)/2+(rnd()-.5)*l*.25;segs.push([x,y,mx,my,x2,y2,w,d]);const n=d<2?2:2+(rnd()<.45?1:0);for(let i=0;i<n;i++)br(x2,y2,a+(rnd()-.5)*1.25-(d<3?.12:0),l*(.66+rnd()*.16),w*.66,d+1)};
- br(14,138,-0.5,46,9,0);br(40,124,-0.95,30,5,1);br(70,104,-0.2,34,5,1);
+ const br=(x,y,a,l,w,d)=>{if(d>7||l<4)return;const x2=x+Math.cos(a)*l,y2=y+Math.sin(a)*l;const mx=(x+x2)/2+(rnd()-.5)*l*.25,my=(y+y2)/2+(rnd()-.5)*l*.25;segs.push([x,y,mx,my,x2,y2,w,d]);const n=d<2?2:2+(rnd()<.35?1:0);for(let i=0;i<n;i++)br(x2,y2,a+(rnd()-.5)*1.25-(d<3?.12:0),l*(.66+rnd()*.16),w*.66,d+1)};
+ br(14,138,-0.48,44,7,0);br(40,124,-0.95,28,4,1);br(70,104,-0.22,32,4,1);
  const path=(s)=>`M${s[0].toFixed(1)} ${s[1].toFixed(1)}Q${s[2].toFixed(1)} ${s[3].toFixed(1)} ${s[4].toFixed(1)} ${s[5].toFixed(1)}`;
- return `<svg viewBox="0 0 220 150" style="width:100%;overflow:visible"><defs><mask id="tm"><circle id="tmc" cx="14" cy="138" r="0" fill="#fff"/></mask></defs><g mask="url(#tm)" stroke-linecap="round" fill="none">
- <g stroke="#6a6966">${segs.filter(s=>s[6]>1.3).map(s=>`<path d="${path(s)}" stroke-width="${(s[6]+.9).toFixed(2)}"/>`).join('')}</g>
+ return `<svg viewBox="0 0 220 150" style="width:94%;margin-left:3%;overflow:visible"><defs><mask id="tm"><circle id="tmc" cx="14" cy="138" r="0" fill="#fff"/></mask></defs><g mask="url(#tm)" stroke-linecap="round" fill="none">
+ <g stroke="#7a7975">${segs.filter(s=>s[6]>1.3).map(s=>`<path d="${path(s)}" stroke-width="${(s[6]+.9).toFixed(2)}"/>`).join('')}</g>
  <g stroke="#f1f0ed">${segs.filter(s=>s[6]>1.3).map(s=>`<path d="${path(s)}" stroke-width="${(s[6]-.2).toFixed(2)}"/>`).join('')}</g>
- <g stroke="#6a6966">${segs.filter(s=>s[6]<=1.3).map(s=>`<path d="${path(s)}" stroke-width="${Math.max(.25,s[6]*.5).toFixed(2)}"/>`).join('')}</g></g>
+ <g stroke="#8d8c88">${segs.filter(s=>s[6]<=1.3).map(s=>`<path d="${path(s)}" stroke-width="${Math.max(.18,s[6]*.32).toFixed(2)}"/>`).join('')}</g></g>
  <g class="hang" style="opacity:0;transition:opacity .8s;transform-origin:196px 40px"><line x1="196" y1="40" x2="197" y2="98" stroke="#555" stroke-width=".4"/><g transform="translate(186 98) rotate(-6)"><rect width="22" height="14" fill="#f3f2ef" stroke="#555" stroke-width=".5"/><path d="M0 0 L11 8 L22 0" fill="none" stroke="#555" stroke-width=".5"/><circle cx="11" cy="8" r="1.4" fill="#8a2a33"/></g></g></svg>`}
 var OPEN0=()=>[{t:'nr',x:`雨停之前，你终于走到了镇口那棵枯树下。${CN()} 撑着一把旧伞，一封没写地址的信，压在掌心。`},{t:'hm',x:'你来了。',a:'把伞往你那边偏了偏。'}];
 var OPT0=['接过那封信','先不拆','问在等谁'];
