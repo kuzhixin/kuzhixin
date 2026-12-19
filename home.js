@@ -178,7 +178,7 @@ drawBase();tick();setInterval(tick,10000);addEventListener('resize',drawBase);
 let sy=0,sx=0,st0=0;
 k.addEventListener('pointerdown',e=>{sy=e.clientY;sx=e.clientX;st0=Date.now()});
 k.addEventListener('pointerup',e=>{const dy=e.clientY-sy,dx=e.clientX-sx;const desk=k.classList.contains('desk');
- if(!desk){if(dy<-40||(Math.abs(dy)<10&&Math.abs(dx)<10)){if(Math.abs(dy)<10&&e.target.closest('#kl1')){setDesk(true);setTimeout(()=>openLetter(),700);return}setDesk(true)}return}
+ if(!desk){if(dy<-40||(Math.abs(dy)<10&&Math.abs(dx)<10)){if(Math.abs(dy)<10&&e.target.closest('#kl1')){setDesk(true);setTimeout(()=>openLetterSpec(),700);return}setDesk(true)}return}
  if(dy>70&&Math.abs(dx)<60){setDesk(false);return}
  if(Math.abs(dx)>50&&Math.abs(dy)<70){setPage(PG+(dx<0?1:-1));return}
  const mi=e.target.closest('[data-mi]');if(mi&&Math.abs(dy)<10){const M=LS('memo',[{t:'给'+CN()+'回信',d:1},{t:'去看那棵枯树',d:0},{t:'写第七场雨',d:0}]);M[+mi.dataset.mi].d^=1;SV('memo',M);renderMemo();return}
@@ -200,7 +200,7 @@ function sendLetter(p){const ta=p.querySelector('#kta');const v=ta.value.trim();
  L.push({id:Date.now(),from:'me',text:v,ts:Date.now(),read:1});SV('letters',L);SV('draft','');ta.value='';toast('寄出了 · 慢信要等一会儿');p.querySelector('[data-c]').click();reply(v)}
 async function reply(v){if(typeof S==='undefined'||!S.key||!S.base){setTimeout(()=>toast('在「角色」里填好 API，他才能回信'),1600);return}
  SV('pending',1);const hist=L.slice(-8).map(x=>({role:x.from==='me'?'user':'assistant',content:x.text}));
- const sys=`你是${CN()}，正在和${S.user||'她'}互相写「慢信」。人设：${S.persona||''}\n世界设定：\n${typeof lore==='function'?lore(L.slice(-6).map(x=>x.text).join('\n')):''}\n他记得关于她的事：${LS('mem',MEM0()).join('；')}\n要求：写一封回信，像手写信，分几段，80到220字，克制、温柔、有细节；不要写称呼和落款，不要旁白。`;
+ const sys=`你是${CN()}，正在和${S.user||'她'}互相写「慢信」。人设：${S.persona||''}${S.profile?'\n档案：'+S.profile:''}\n世界设定：\n${typeof lore==='function'?lore(L.slice(-6).map(x=>x.text).join('\n')):''}\n他记得关于她的事：${LS('mem',MEM0()).join('；')}\n要求：写一封回信，像手写信，分几段，80到220字，克制、温柔、有细节；不要写称呼和落款，不要旁白。`;
  try{const r=await fetch(S.base.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+S.key},body:JSON.stringify({model:S.model||'gpt-4o-mini',messages:[{role:'system',content:sys},...hist],temperature:.9})});
   const j=await r.json();const t=(j.choices?.[0]?.message?.content||'').trim();if(!t)throw new Error(j.error?.message||'没有回信');
   const delay=20000+Math.random()*25000;setTimeout(()=>{L.push({id:Date.now(),from:'him',text:t,ts:Date.now(),read:0});SV('letters',L);SV('pending',0);tick();toast(CN()+' 寄来一封慢信')},delay)}
@@ -417,8 +417,14 @@ function specimen(x){if(x.from==='him'&&!x.read){x.read=1;SV('letters',L)}const 
   if(k==='cp'){navigator.clipboard&&navigator.clipboard.writeText(x.text).then(()=>toast('已复制正文')).catch(()=>toast('复制不了'))}}}
 function compose(){const pend=LS('pending',0);const body=`${pend?`<div class="wait">上一封还在路上，${esc(CN())} 在写回信……</div>`:''}<div class="cap2">to ${esc(CN())} · ${fmt(Date.now())}</div><div class="to" style="margin-top:14px">${esc(CN())}：</div><textarea id="kta"></textarea>`;
  const p=page('信笺','寄 · '+esc(CN()),body,sendLetter);const ta=p.querySelector('#kta');ta.value=LS('draft','');ta.oninput=()=>SV('draft',ta.value);setTimeout(()=>ta.focus(),600)}
-function openLetter(){const un=L.filter(x=>x.from==='him'&&!x.read);if(un.length)specimen(un[0]);else{const last=L.filter(x=>x.from==='him').pop();if(last&&!LS('seenSpec_'+last.id,0)){SV('seenSpec_'+last.id,1);specimen(last)}else compose()}}
+function openLetterSpec(){const un=L.filter(x=>x.from==='him'&&!x.read);if(un.length)specimen(un[0]);else{const last=L.filter(x=>x.from==='him').pop();if(last&&!LS('seenSpec_'+last.id,0)){SV('seenSpec_'+last.id,1);specimen(last)}else compose()}}
 function viewLetter(x){specimen(x)}
+function openLetter(){const un=L.filter(x=>x.from==='him'&&!x.read);un.forEach(x=>x.read=1);SV('letters',L);
+ const pend=LS('pending',0);
+ const body=`${un.map(x=>letterView(x)+'<div style="height:30px"></div>').join('')}${pend?`<div class="wait">上一封还在路上，他在写回信……</div>`:''}<div class="to" style="margin-top:${un.length?20:6}px">${esc(CN())}：</div><textarea id="kta" placeholder=""></textarea>`;
+ const p=page('信笺','寄 · '+esc(CN()),body,sendLetter);const ta=p.querySelector('#kta');ta.value=LS('draft','');ta.oninput=()=>SV('draft',ta.value);if(!un.length)setTimeout(()=>ta.focus(),550)}
+
+
 
 /* ---------- 年轮 ---------- */
 var RQ=['我不擅长道歉，所以先把信寄了。','今天的雨，比昨天小一点。','伞我留在门口了。','邮局的灯一直没灭。','你写的字，我认得。','那棵树又瘦了。','钟停了，我没去修。','信不必急着拆。','我在等雨停，也在等你。','你说想看海，我记下了。'];
@@ -505,7 +511,12 @@ var PF0=()=>({no:'031',hair:'灰',wear:'旧呢大衣',mark:'左手缠红线',rel
 var RDN=['温柔','理智','勇气','孤独','执念'];
 function profPersona(P){return `${P.name}，${P.sex}，${P.age}岁，${P.id}。来自《${P.wb}》。发色${P.hair}，常穿${P.wear}，${P.mark}。性格：${P.tags.join('、')}。${RDN.map((n,i)=>n+Math.round(P.rd[i]*10)).join('，')}（满分10）。关系：${P.rel.map(r=>r[0]+'（'+r[1]+'）').join('、')}。背景：${P.note}`}
 function radarPts(rd,cx,cy,R){return rd.map((v,i)=>{const a=(-90+i*72)*Math.PI/180;return[cx+Math.cos(a)*R*v,cy+Math.sin(a)*R*v]})}
-function openRole(){let P=Object.assign(PF0(),LS('prof',{}));P.name=CN()||P.name;
+async function genProfile(){const base=PF0();const per=(S.persona||'').trim();const lore=(typeof WB!=='undefined'?WB:[]).filter(e=>e.a).slice(0,5).map(e=>e.n+'：'+e.t.slice(0,120)).join('\n');
+ if(S.key&&S.base){try{const r=await fetch(S.base.replace(/\/$/,'')+'/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+S.key},body:JSON.stringify({model:S.model||'gpt-4o-mini',temperature:.7,messages:[{role:'system',content:'根据人设生成角色档案，只输出 JSON：{"sex":"","age":"","id":"一句身份","hair":"发色一两个字","wear":"衣着四五个字","mark":"一个外貌标志","rel":[["关系人","关系"],["关系人","关系"]],"h":身高数字,"wb":"所属世界书卷名","rd":[温柔,理智,勇气,孤独,执念 五个0到1的小数],"tags":["四到六个两三字的性格词"],"note":"一句背景，30字内，克制"}'},{role:'user',content:'名字：'+CN()+'\n人设：'+per+'\n世界：'+lore}]})});const j=await r.json();const t=j.choices?.[0]?.message?.content||'';const m=t.match(/\{[\s\S]*\}/);if(m){const o=JSON.parse(m[0]);return Object.assign(base,o,{name:CN(),no:base.no})}}catch(_){}}
+ const P=Object.assign(base,{name:CN()});if(per){const parts=per.split(/[，,。、；;\s]+/).map(x=>x.trim()).filter(x=>x&&x.length<=4&&!/^[男女]$/.test(x)&&!/\d|岁/.test(x));if(parts.length>=2)P.tags=parts.slice(0,6);P.note=per.replace(/\s+/g,'').slice(0,40)+(per.length>40?'…':'');const sx=per.match(/[男女]/);if(sx)P.sex=sx[0];const ag=per.match(/(\d{1,3})\s*岁/);if(ag)P.age=ag[1]}return P}
+function openRole(force){const saved=LS('prof',null),draft=LS('profDraft',null);
+ if(!saved&&!draft&&!force&&(S.persona||'').trim().length>6){toast('正在按人设生成档案…');genProfile().then(P=>{SV('profDraft',P);openRole(1)});return}
+ let P=Object.assign(PF0(),draft||{},saved||{});P.name=CN()||P.name;
  const fields=[['名字','name'],['性别','sex'],['年龄','age'],['身份','id'],['世界书','wb']];
  const p=sheetX('grid2',`<div class="sc"><div class="hd"><div><small class="it2">CHARACTER · SPEC</small><b>角色档案 · ${LS('prof',null)?'已归档':'新建'}</b></div><span class="no it2">No. ${esc(P.no)}</span></div>
  <div class="bust"><svg viewBox="0 0 100 66" style="position:absolute;inset:0;width:100%;height:100%;overflow:visible">
@@ -527,7 +538,7 @@ function openRole(){let P=Object.assign(PF0(),LS('prof',{}));P.name=CN()||P.name
   ${radarPts([1.22,1.22,1.22,1.22,1.22],50,48,36).map((x,i)=>`<text x="${x[0]}" y="${x[1]+1.4}" font-size="4" fill="#444" text-anchor="middle" font-family="Songti SC,serif">${RDN[i]}</text>`).join('')}
   <g id="rdh"></g></svg>
   <div style="flex:1;padding-top:3vw"><div style="font-size:2.6vw;color:#aaa">性格 [tags]</div><div id="tgs" style="margin-top:2vw"></div><div style="font-size:2.6vw;color:#aaa;margin-top:3vw">背景 / note</div><div id="nt" style="font-size:3.1vw;line-height:1.75;margin-top:1.6vw;min-height:14vw" data-e="note"></div></div></div>
- <div class="acts" style="justify-content:space-between;margin:5vw 0 8vw"><span data-a="imp" style="color:#aaa">[ 导入角色卡 ]</span><span data-a="sv" style="color:#8a2a33;font-weight:700">[ 保存档案 ]</span></div>
+ <div style="font-size:2.6vw;color:#aaa;margin-top:5vw">人设 / persona · 写在这里，再点「按人设生成」</div><textarea id="pso" style="width:100%;min-height:26vw;border:0;border-bottom:1px solid #1b1b1b;background:repeating-linear-gradient(transparent 0 7.4vw,#dcdad6 7.4vw calc(7.4vw + 1px));line-height:7.4vw;font-family:var(--serif);font-size:15px;outline:none;resize:none;color:#1b1b1b;padding:0;border-radius:0">${esc(S.persona||'')}</textarea><div class="acts" style="justify-content:space-between;margin:5vw 0 8vw"><span data-a="imp" style="color:#aaa">[ 导入角色卡 ]</span><span data-a="gen" style="color:#2a3170">[ 按人设生成 ]</span><span data-a="sv" style="color:#8a2a33;font-weight:700">[ 保存档案 ]</span></div>
  <div class="stamp">FILED · 已归档</div><input type="file" id="cf" accept=".json,.png,image/png,application/json" style="display:none"></div>`);
  const sv=p.querySelector('.bust svg');
  const renderTags=(anim)=>{p.querySelector('#tgs').innerHTML=P.tags.map((t,i)=>`<span class="tg2${anim?'':' on'}" data-t="${i}">[${esc(t)}]</span>`).join('')+'<span class="tg2 on" data-t="+" style="color:#bbb">[+]</span>';if(anim)p.querySelectorAll('.tg2').forEach((e,i)=>setTimeout(()=>e.classList.add('on'),i*160))};
@@ -544,8 +555,8 @@ function openRole(){let P=Object.assign(PF0(),LS('prof',{}));P.name=CN()||P.name
  p.querySelector('#nt').onclick=()=>{if(ed('note','背景'))p.querySelector('#nt').textContent=P.note};
  const rs=p.querySelector('#rdr');let dh=-1;rs.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');if(h){dh=+h.dataset.h;rs.setPointerCapture(e.pointerId)}});
  rs.addEventListener('pointermove',e=>{if(dh<0)return;const pt=rs.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const l=pt.matrixTransform(rs.getScreenCTM().inverse());const a=(-90+dh*72)*Math.PI/180;const proj=((l.x-50)*Math.cos(a)+(l.y-48)*Math.sin(a))/36;P.rd[dh]=Math.max(.05,Math.min(1,proj));setRadar(P.rd)});rs.addEventListener('pointerup',()=>dh=-1);
- p.querySelector('.acts').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='imp')p.querySelector('#cf').click();
-  if(a.dataset.a==='sv'){if(LS('prof',null)===null)P.no=p2(LS('profN',30)+1).padStart(3,'0');SV('profN',+P.no);SV('prof',P);S.char=P.name;S.persona=profPersona(P);SV('set',S);try{applyNames()}catch(_){}tick();renderMemo();const s=p.querySelector('.stamp');s.classList.remove('on');void s.offsetWidth;s.classList.add('on');if(navigator.vibrate)navigator.vibrate(15);toast('档案已归档')}};
+ p.querySelector('.acts').onclick=e=>{const a=e.target.closest('[data-a]');if(!a)return;if(a.dataset.a==='imp')p.querySelector('#cf').click();if(a.dataset.a==='gen'){S.persona=p.querySelector('#pso').value.trim();SV('set',S);a.textContent='[ 生成中… ]';genProfile().then(G=>{SV('profDraft',G);SV('prof',null);p._close();setTimeout(()=>openRole(1),620)});return}
+  if(a.dataset.a==='sv'){if(LS('prof',null)===null)P.no=p2(LS('profN',30)+1).padStart(3,'0');SV('profN',+P.no);SV('prof',P);SV('profDraft',null);S.char=P.name;S.persona=p.querySelector('#pso').value.trim()||profPersona(P);S.profile=profPersona(P);SV('set',S);try{applyNames()}catch(_){}tick();renderMemo();const s=p.querySelector('.stamp');s.classList.remove('on');void s.offsetWidth;s.classList.add('on');if(navigator.vibrate)navigator.vibrate(15);toast('档案已归档')}};
  p.querySelector('#cf').onchange=async e=>{const f=e.target.files[0];if(!f)return;let card=null;try{if(/png$/i.test(f.name)||f.type==='image/png'){const b=new Uint8Array(await f.arrayBuffer());let i=8;while(i<b.length){const len=(b[i]<<24|b[i+1]<<16|b[i+2]<<8|b[i+3])>>>0;const ty=String.fromCharCode(...b.slice(i+4,i+8));if(ty==='tEXt'){const d=b.slice(i+8,i+8+len);const z=d.indexOf(0);const key=new TextDecoder().decode(d.slice(0,z));if(key==='chara'||key==='ccv3'){const b64=new TextDecoder().decode(d.slice(z+1));card=JSON.parse(decodeURIComponent(escape(atob(b64))));if(key==='ccv3')break}}i+=12+len}}else card=JSON.parse(await f.text())}catch(err){toast('读不出这张角色卡');return}
   if(!card){toast('这张图里没有角色卡');return}const d=card.data||card;P.name=d.name||P.name;P.note=[d.description,d.personality,d.scenario].filter(Boolean).join('\n').slice(0,600)||P.note;if(d.tags&&d.tags.length)P.tags=d.tags.slice(0,6);
   const bk=d.character_book;if(bk&&bk.entries){const V=vols();V.unshift({id:'v'+Date.now(),n:bk.name||d.name+'的世界',ty:'现代',cnt:0,up:md(Date.now()),en:bk.entries.map((x,i)=>({id:Date.now()+i,n:x.name||x.comment||[].concat(x.keys||[])[0]||'词条'+(i+1),k:[].concat(x.keys||[]).join(','),t:x.content||'',a:x.constant?1:0,on:x.enabled===false?0:1,c:'其他'}))});SV('vols',V);syncWB(V);P.wb=V[0].n}
@@ -575,9 +586,9 @@ function openMeet(){let M=LS('meet',null);const fresh=!M;if(!M)M={log:OPEN0(),op
  <div class="inb"><b>落笔</b><em id="md">动作 ›</em><input id="mi" placeholder="描写你的动作或说的话…" enterkeyhint="send"><span class="go" id="mg">→</span></div>`);
  const lg=p.querySelector('#lg');const tm=p.querySelector('#tmc');const ecg=p.querySelector('#ecgg');
  ecg.animate([{transform:'translateX(0)'},{transform:'translateX(-40px)'}],{duration:60000/M.bpm,iterations:Infinity});
- (async()=>{const st=performance.now();const grow=t=>{const k=Math.min(1,(t-st)/2600);tm.setAttribute('r',k*260);if(k<1&&!p._dead)requestAnimationFrame(grow)};requestAnimationFrame(grow);await wait(700);on(p,p.querySelector('#loc'),0);await wait(1800);
+ (async()=>{const st=performance.now();const grow=t=>{const k=Math.min(1,(t-st)/1800);tm.setAttribute('r',k*260);if(k<1&&!p._dead)requestAnimationFrame(grow)};requestAnimationFrame(grow);await wait(400);on(p,p.querySelector('#loc'),0);await wait(900);
   const hg=p.querySelector('.hang');hg.style.opacity=1;hg.animate([{transform:'rotate(3deg)'},{transform:'rotate(-3deg)'}],{duration:2600,iterations:Infinity,direction:'alternate',easing:'ease-in-out'});
-  await wait(400);on(p,p.querySelector('#dst'),0);await wait(300);p.querySelector('#dl').style.width='3vw';const dv=p.querySelector('#dv');let d=5.7;const tt=setInterval(()=>{d=Math.max(M.dist,d-.35);dv.textContent=d.toFixed(1)+' m';if(d<=M.dist)clearInterval(tt)},120);await wait(1800);on(p,p.querySelector('#ecg'),0);
+  await wait(400);on(p,p.querySelector('#dst'),0);await wait(300);p.querySelector('#dl').style.width='3vw';const dv=p.querySelector('#dv');let d=5.7;const tt=setInterval(()=>{d=Math.max(M.dist,d-.45);dv.textContent=d.toFixed(1)+' m';if(d<=M.dist)clearInterval(tt)},90);await wait(500);on(p,p.querySelector('#ecg'),0);
   for(const it of M.log){if(p._dead)return;await addLine(it,fresh);}showOpts(M.opts);setTimeout(()=>p.querySelector('#ps').style.opacity=1,600)})();
  async function addLine(it,anim){const d=document.createElement('div');const nm=enName();
   if(it.t==='nr'){d.className='nr';lg.appendChild(d);anim?await typeInto(p,d,it.x,40):d.textContent=it.x}
