@@ -56,28 +56,11 @@ const st=document.createElement('style');st.textContent=css;document.head.append
 
 /* ---------- splash ---------- */
 async function splash(short){const s=document.createElement('div');s.id='kzsp';
- s.innerHTML=`<img class="a" data-t="0" src="sp_tree.jpg" style="left:-4vw;top:0;width:68vw;opacity:0">
- <svg class="a" data-t="300" viewBox="0 0 100 178" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%"><path class="dr" style="--l:200" d="M0 20 L56 88 L100 150" fill="none" stroke="#555" stroke-width=".18" stroke-dasharray="1 1"/><path class="dr" style="--l:120" d="M86 7 L90 38" fill="none" stroke="#555" stroke-width=".15" stroke-dasharray=".6 .6"/><circle cx="86.8" cy="7.4" r=".8" fill="none" stroke="#555" stroke-width=".15"/><path class="dr" style="--l:80" d="M90 38 L57 92" fill="none" stroke="#333" stroke-width=".12"/><path d="M13 111 L13 178" stroke="#888" stroke-width=".12"/><circle cx="13" cy="107.5" r=".9" fill="none" stroke="#8a2a33" stroke-width=".15"/><path d="M93 0 L93 28" stroke="#ccc" stroke-width=".12"/></svg>
- <div class="a" data-t="900" style="left:6.6vw;top:24.6vw;width:31.6vw;transform:translateY(3vw)"><div class="bx" style="padding:0"><img src="sp_eye.jpg"></div><div class="cap" style="margin-top:2vw">fig. 01 — the eye remembers</div></div>
- <div class="a rbx" data-t="1300" style="left:31.6vw;top:43.4vw;width:9.6vw;height:7.4vw"></div>
- <div class="a" data-t="1600" style="left:39.6vw;top:22vw;transform:translateX(-3vw)"><div style="font-size:2.8vw"><i style="display:inline-block;width:2vw;height:2vw;background:#7d1d27;margin-right:2.4vw;vertical-align:-1px"></i><span class="it" style="letter-spacing:.06em">· · · WITHERED / LETTERS ”</span></div><div style="font-size:2.8vw;font-weight:700;margin:1.4vw 0 0 3.6vw">（雨落下的时候，心也在下雨）</div><div class="it" style="font-size:1.9vw;margin:1.4vw 0 0 5vw;color:#999">○ “ where every drop begins. ” //</div></div>
- <svg class="a" data-t="1900" viewBox="0 0 100 60" style="position:absolute;left:0;top:47vw;width:100%"><path class="dr" style="--l:140" d="M16 31 A41 41 0 0 1 84.5 25" fill="none" stroke="#26306b" stroke-width=".35"/><path class="dr" style="--l:160" d="M14 15 A48 48 0 0 1 95 33" fill="none" stroke="#bbb" stroke-width=".14"/><path d="M5 22 A60 60 0 0 1 98 20" fill="none" stroke="#ddd" stroke-width=".12"/><rect x="82.6" y="19" width="1.6" height="1.6" fill="#26306b"/></svg>
- <div class="a" data-t="2200" style="left:27.4vw;top:64.8vw;width:50vw;transform:scale(.92)"><div class="beat"><img src="sp_heart.jpg"></div></div>
- <div class="a" data-t="2800" style="left:72vw;top:38.3vw;width:18.4vw;transform:translateY(-3vw)"><div class="bx" style="padding:0;border-color:#444"><img src="sp_lily.jpg"></div><div class="cap" style="margin-top:1.6vw">lilium ·　<span style="font-style:normal;color:#555">白百合</span></div></div>
- <div class="a" data-t="3300" style="left:71.5vw;top:106.6vw"><div style="font-size:2.6vw;color:#333;font-family:-apple-system,sans-serif">It rains inside the heart</div><div style="font-size:2vw;color:#999;margin-top:.8vw">心里也会下雨。</div></div>
- <div class="a rbx" data-t="3600" style="left:60.5vw;top:126.8vw;width:42vw;height:43.5vw;transform:translateX(4vw)"><img src="sp_hands.jpg" style="width:76%;margin:4vw 0 0 8%"></div>
- <div class="drop" style="left:75.5vw;top:115vw;animation-delay:3.8s;opacity:0"></div><div class="drop" style="left:69.6vw;top:103vw;animation-delay:4.6s;opacity:0"></div><div class="drop" style="left:92.4vw;top:27vw;animation-delay:4.2s;opacity:0"></div>
- <div class="a" data-t="4200" style="left:2.6vw;top:111vw;border-left:1px solid #555;padding-left:2vw;transform:translateY(3vw)"><div id="kzt" style="font-size:6vw;line-height:1.55;width:7vw;min-height:28vw"></div><div class="it" style="font-size:1.8vw;color:#999;margin-top:2vw;line-height:1.5">No.<br>02</div></div>
- <div class="a" data-t="2600" style="left:8vw;top:146vw;width:5vw;height:1.6vw;background:#ccc"></div><div class="a" data-t="2600" style="left:47.5vw;top:46vw;width:6.6vw;height:1.4vw;background:#e3e3e3"></div><div class="a" data-t="3000" style="left:43.4vw;top:141.6vw;width:1vw;height:1vw;background:#26306b"></div>
- <div class="a" data-t="5000" style="left:15.6vw;top:169vw"><div style="font-size:2.8vw;color:#333;font-family:-apple-system,sans-serif">▸　Tears never lie　:</div><div style="font-size:2vw;color:#999;margin:1vw 0 0 2.6vw">眼泪不会说谎。</div></div>
- <div class="skip">轻触跳过</div>`;
+ s.style.cssText='position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:300;background:#f6f7f5 url(kzsplash.jpg) center center/100% auto no-repeat;opacity:0;transition:opacity .6s';
  document.body.appendChild(s);let done=false,res;const pr=new Promise(r=>res=r);
- const fin=()=>{if(done)return;done=true;s.style.opacity=0;setTimeout(()=>{s.remove()},900);res()};
- s.onclick=fin;const sc=short?.35:1;
- $$(s,'.a').forEach(el=>setTimeout(()=>{el.classList.add('on');if(el.tagName==='svg'||el.tagName==='SVG')el.classList.add('on')},(+el.dataset.t||0)*sc+60));
- $$(s,'img.a').forEach(el=>{el.style.opacity='';});
- setTimeout(async()=>{const t=s.querySelector('#kzt');for(const ch of ['枯','枝','信']){if(done)return;t.innerHTML+=ch+'<br>';await wait(380*sc)}},4300*sc);
- setTimeout(fin,(short?3200:7600));return pr}
+ const im=new Image();im.src='kzsplash.jpg';const show=()=>requestAnimationFrame(()=>s.style.opacity=1);(im.decode?im.decode().then(show,show):show());
+ const fin=()=>{if(done)return;done=true;s.style.transition='opacity .9s';s.style.opacity=0;setTimeout(()=>s.remove(),950);res()};
+ s.onclick=fin;setTimeout(fin,short?1700:2900);return pr}
 const $$=(r,q)=>[...r.querySelectorAll(q)];
 
 /* ===== v32: 入镇协议 + 一机一码登录（按用户视频） ===== */
