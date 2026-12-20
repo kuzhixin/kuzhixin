@@ -84,219 +84,177 @@ const $$=(r,q)=>[...r.querySelectorAll(q)];
 async function keyFor(code,salt){const b=await sha((salt||SALT)+'|'+code);let k='';for(let i=0;i<16;i++)k+=AL[b[i]%AL.length];return k.match(/.{4}/g).join('-')}
 function devCode(){let c=LS('dev2',null);if(!c){const r=crypto.getRandomValues(new Uint8Array(12));const s=[...r].map(x=>'0123456789ABCDEF'[x%16]).join('');c='KZX-'+s.match(/.{4}/g).join('-');SV('dev2',c)}return c}
 window.KZkey={keyFor,devCode};
-/* ===== v50: 入镇函 · 一机一码（原创：邮政信函式） ===== */
+/* ===== v56: 一机一码 → 密钥登录（按用户视频「图解版 v3」复刻） ===== */
 const css5=`
-#kze{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:199;background:#f3f2ee;color:#1b1b1b;font-family:-apple-system,'PingFang SC',sans-serif;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;opacity:0;transition:opacity .7s}
+#kze{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:200;background:#f3f2ef;overflow:hidden;color:#1b1b1b;font-family:'Songti SC','Noto Serif CJK SC',serif;opacity:0;transition:opacity .7s}
 #kze.on{opacity:1}#kze *{box-sizing:border-box}
-#kze .w{padding:calc(env(safe-area-inset-top) + 7vw) 5vw 12vw;perspective:1400px}
-#kze .hd{display:flex;justify-content:space-between;align-items:baseline;padding:0 1vw 2.6vw}
-#kze .hd b{font-family:'Songti SC',serif;font-weight:900;font-size:4.4vw;letter-spacing:.08em}#kze .hd em{font-style:normal;font-size:2.3vw;letter-spacing:.18em;color:#555;margin-left:1.6vw}
-#kze .hd .r{font-family:'Songti SC',serif;font-weight:900;font-size:4.2vw}#kze .hd .r s{text-decoration:none;font:400 2.1vw 'Courier New',monospace;letter-spacing:.24em;color:#777;border-left:1px solid #bbb;padding-left:1.6vw;margin-left:1.6vw}
-#kze .cd{background:#faf9f6;border:1px solid #d9d6cf;border-radius:2.4vw;padding:4vw;position:relative;transition:transform 1.1s cubic-bezier(.6,0,.25,1),opacity .7s,max-height .9s,margin .9s,padding .9s;transform-origin:top center}
-#kze .env{padding:0;overflow:hidden}
-#kze .air{height:1.6vw;background:repeating-linear-gradient(135deg,#7d1d27 0 3.4vw,#faf9f6 3.4vw 4.8vw,#26306b 4.8vw 8.2vw,#faf9f6 8.2vw 9.6vw)}
-#kze .eb{padding:4vw 4vw 4.4vw;position:relative}
-#kze .k{font-size:2.3vw;color:#777;letter-spacing:.04em}#kze .v{font-size:3.6vw;font-weight:700;margin-top:1vw;min-height:4.6vw;font-family:'Courier New',monospace;letter-spacing:.02em}
-#kze .v.ph{color:#bbb;font-weight:400;font-size:2.6vw;border-bottom:1px dotted #bbb;width:16vw;min-height:3vw}
-#kze .nm{font-family:'Songti SC',serif;font-size:5vw;font-weight:900;margin-top:1vw;min-height:6.4vw;border-bottom:1px dotted #ccc;width:44vw;color:#1b1b1b}
-#kze .nm:empty:before{content:'—';color:#ccc;font-weight:400}
-#kze .dv{font:700 2.9vw 'Courier New',monospace;margin-top:1.6vw;color:#444;display:inline-flex;gap:1.6vw;align-items:center}#kze .dv i{font-style:normal;font-size:2vw;color:#8a1f2a;border:1px solid #d8c3c5;padding:.2vw 1.4vw;border-radius:2vw}
-#kze .stp{position:absolute;right:4vw;top:4vw;width:19vw;height:23vw;background:#faf9f6;padding:1.4vw;filter:drop-shadow(0 .3vw .6vw rgba(0,0,0,.12));-webkit-mask:radial-gradient(circle at 50% 50%,#000 70%,transparent 71%) -.9vw -.9vw/1.8vw 1.8vw,linear-gradient(#000,#000) center/calc(100% - 1.8vw) calc(100% - 1.8vw) no-repeat;mask:radial-gradient(circle,#000 0 .55vw,transparent .6vw) 0 0/1.8vw 1.8vw round,linear-gradient(#000,#000) center/calc(100% - 1.2vw) calc(100% - 1.2vw) no-repeat}
-#kze .stp div{width:100%;height:100%;background:#e8e3da url(tree.png) center 70%/130% no-repeat;border:1px solid #cfc8bc;display:flex;flex-direction:column;justify-content:space-between;padding:1vw;font-family:'Songti SC',serif}
-#kze .stp b{font-size:2.2vw;color:#7d1d27}#kze .stp s{text-decoration:none;font:2vw 'Courier New',monospace;text-align:right;color:#555}
-#kze .rt{display:flex;align-items:center;gap:2.4vw;margin:5vw 0 4vw}
-#kze .rt .p b{display:block;font-family:'Songti SC',serif;font-weight:900;font-size:5.6vw;letter-spacing:.06em}#kze .rt .p s{text-decoration:none;font-size:2vw;letter-spacing:.24em;color:#666}
-#kze .ln{flex:1;position:relative;height:6vw;display:flex;align-items:center}
-#kze .ln:before{content:'';position:absolute;left:0;right:0;top:50%;border-top:1.5px dotted #666}
-#kze .ln:after{content:'';position:absolute;right:-1vw;top:calc(50% - .9vw);width:1.8vw;height:1.8vw;border:1px solid #666;border-radius:50%;background:#faf9f6}
-#kze .ln i{position:relative;left:14%;width:6.4vw;height:4.4vw;background:#faf9f6;transition:left 1.6s cubic-bezier(.5,0,.3,1)}
-#kze .ln i svg{width:100%;height:100%}
-#kze.done .ln i{left:66%}
-#kze .gd{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3.4vw 2vw}
-#kze .gd .v{font-size:3.4vw}
-#kze .st{position:absolute;right:16vw;bottom:1.6vw;width:23vw;height:23vw;border-radius:50%;border:1.6px solid rgba(125,29,39,.75);color:rgba(125,29,39,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:scale(2.4) rotate(-30deg);opacity:0;mix-blend-mode:multiply;pointer-events:none;font-family:'Songti SC',serif}
-#kze .st:before{content:'';position:absolute;inset:1.3vw;border:1px solid rgba(125,29,39,.5);border-radius:50%}
-#kze .st b{font-size:4.4vw;font-weight:900;letter-spacing:.1em}#kze .st s{text-decoration:none;font:1.8vw 'Courier New',monospace;letter-spacing:.06em;margin-top:.8vw}
-#kze .st u{text-decoration:none;font:1.7vw 'Courier New',monospace;position:absolute;top:3.2vw;letter-spacing:.2em}
-#kze .st.on{animation:kzst .5s cubic-bezier(.3,1.5,.6,1) forwards}
-#kze .tear{display:flex;align-items:center;gap:2vw;margin:2.2vw 1vw;font:1.9vw 'Courier New',monospace;color:#aaa;letter-spacing:.1em}#kze .tear:after,#kze .tear .m{content:'';flex:1;border-top:1px dashed #ccc}#kze .tear .m{display:block}
-#kze .two{display:grid;grid-template-columns:1fr 30vw;gap:2.4vw;margin-bottom:2.6vw}
-#kze h4{margin:0 0 2.4vw;font-size:3.3vw;font-weight:800;letter-spacing:.06em}
-#kze .rl{margin:0;padding:0;list-style:none;font-size:2.55vw;line-height:1.75;color:#333}#kze .rl li{padding-left:2.6vw;text-indent:-2.6vw}#kze .rl li:before{content:'· '}
-#kze .ky{display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
-#kze .ky svg{width:15vw;margin:1.4vw 0 2vw}#kze .ky p{margin:0;font-size:2.3vw;color:#666;line-height:1.6}#kze .ky p b{color:#1b1b1b}
-#kze .fm{margin-bottom:2.6vw}
-#kze .fm .tb{display:flex;gap:4vw;margin-bottom:1.4vw}#kze .fm .tb a{font-size:3.3vw;font-weight:800;color:#bbb;letter-spacing:.06em;padding-bottom:1vw;border-bottom:2px solid transparent}#kze .fm .tb a.on{color:#1b1b1b;border-color:#1b1b1b}
-#kze .fi{position:relative;border-bottom:1px solid #d6d2cb;transition:border-color .3s}#kze .fi.f{border-color:#1b1b1b}
-#kze .fi input{width:100%;border:0;background:none;outline:none;font-size:16px;padding:3vw 16vw 3vw 0;color:#1b1b1b;border-radius:0;font-family:inherit}
-#kze .fi input::placeholder{color:#bbb;font-size:14px}#kze .fi.key input{font-family:'Courier New',monospace;font-weight:700;letter-spacing:.05em;text-transform:uppercase}
-#kze .fi span{position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:2.2vw;color:#999}#kze .fi span.ok{color:#26306b}
-#kze .fi.r2{display:none}#kze .fm.reg .fi.r2{display:block}
-#kze .ag{display:flex;gap:2vw;align-items:center;font-size:2.6vw;color:#444;margin-top:3.6vw}#kze .ag i{width:3.8vw;height:3.8vw;border:1px solid #888;border-radius:.8vw;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .2s}#kze .ag.on i{background:#1b1b1b;border-color:#1b1b1b}#kze .ag.on i:after{content:'';width:1.4vw;height:2.2vw;border:solid #fff;border-width:0 1.5px 1.5px 0;transform:rotate(45deg) translate(-.2vw,-.2vw)}#kze .ag u{text-underline-offset:.6vw}
-#kze .fl{margin-bottom:2.6vw}
-#kze .sx{display:flex;justify-content:space-between;position:relative;margin-top:1vw}
-#kze .sx:before{content:'';position:absolute;left:6%;right:6%;top:1.4vw;border-top:1px dotted #aaa}
-#kze .sx div{position:relative;width:20%;text-align:center;font-size:2.2vw;color:#777}
-#kze .sx i{display:block;margin:0 auto 1.2vw;width:2.8vw;height:2.8vw;border:1px solid #888;border-radius:50%;background:#faf9f6;position:relative}
-#kze .sx .on i:after{content:'';position:absolute;inset:.55vw;border-radius:50%;background:#1b1b1b}
-#kze .sx b{display:block;font:700 2.5vw 'Courier New',monospace;color:#bbb;margin-bottom:.4vw}#kze .sx .ok b{color:#1b1b1b}#kze .sx .on b{color:#1b1b1b;font-family:inherit}
-#kze .ft{text-align:center;font-size:2.4vw;color:#555;margin-top:2.6vw;font-weight:600;min-height:3.4vw;transition:color .3s}#kze .ft.er{color:#8a1f2a}
-#kze .bt{display:flex;justify-content:center;gap:2.4vw;margin-top:3.6vw}
-#kze .bt button{font:inherit;font-size:3vw;padding:2.2vw 7vw;border-radius:1.6vw;border:1px solid #1b1b1b;background:#1b1b1b;color:#f3f2ee;letter-spacing:.3em;opacity:.3;transition:opacity .3s}#kze .bt button.ok{opacity:1}
-#kze .bt .gh{background:none;color:#555;border-color:#ccc;opacity:1;letter-spacing:.1em}
-#kze .spin{display:inline-block;width:3.4vw;height:3.4vw;border:1.5px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:kzsp .8s linear infinite;vertical-align:middle}
-#kze .typ{animation:kzty .5s steps(6)}@keyframes kzty{0%{opacity:0;filter:blur(2px)}100%{opacity:1;filter:none}}
-#kze.fold .cd.x{max-height:0!important;opacity:0;padding-top:0;padding-bottom:0;margin:0;border-width:0}
-#kze.fold .tear,#kze.fold .hd,#kze.fold .ft2{opacity:0;transition:opacity .5s}
-#kze .cd.x{max-height:200vw;overflow:hidden}
-
-#kze .wx{position:fixed;left:50%;top:var(--wy,52%);width:22vw;height:22vw;margin:-11vw 0 0 -11vw;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 35%,#a5232e,#7d1d27 70%);clip-path:polygon(50% 0,61% 4%,72% 2%,80% 10%,90% 13%,93% 24%,100% 33%,97% 45%,100% 56%,94% 66%,95% 78%,85% 85%,78% 95%,66% 95%,55% 100%,44% 96%,33% 99%,24% 91%,13% 88%,9% 77%,2% 67%,4% 55%,0 44%,5% 33%,6% 21%,16% 14%,25% 5%,37% 4%);transform:scale(2);opacity:0;pointer-events:none;z-index:5}
-#kze.seal .wx{animation:kzwx .55s cubic-bezier(.3,1.5,.6,1) .7s forwards}
-#kze .wx b{width:15vw;height:15vw;border-radius:50%;border:1px solid rgba(255,220,220,.5);display:flex;align-items:center;justify-content:center;color:#f6e3e3;font:900 8vw 'Songti SC',serif}
-#kze .wlc{position:fixed;left:0;right:0;top:var(--ly,70%);text-align:center;opacity:0;transition:opacity .8s 1.3s;font-family:'Songti SC',serif}#kze.seal .wlc{opacity:1}
-@keyframes kzst{0%{transform:scale(2.4) rotate(-30deg);opacity:0}60%{transform:scale(.95) rotate(-10deg);opacity:1}100%{transform:scale(1) rotate(-12deg);opacity:1}}@keyframes kzsp{to{transform:rotate(360deg)}}@keyframes kzwx{to{transform:scale(1);opacity:1}}
-#kze .wlc b{font-size:4.6vw;letter-spacing:.06em}#kze .wlc s{display:block;text-decoration:none;font:2vw 'Courier New',monospace;color:#999;letter-spacing:.2em;margin-top:2vw}
-
-/* v51 premium */
-#kze{background:#efeee9}
-#kze:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.35;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-#kze .w{padding-top:calc(env(safe-area-inset-top) + 9vw);position:relative}
-#kze .hd{align-items:flex-end;padding:0 1vw 4vw;border-bottom:.5px solid #bdb8ae;margin-bottom:4vw}
-#kze .hd b{font-size:7.4vw;letter-spacing:.14em;display:block}#kze .hd em{display:block;margin:1.2vw 0 0;font:italic 2.5vw Georgia,serif;letter-spacing:.12em;color:#8a857c}
-#kze .hd .r{text-align:right;font-size:3.4vw;letter-spacing:.3em}#kze .hd .r s{display:block;border:0;padding:0;margin:1vw 0 0;font-size:1.8vw;letter-spacing:.32em;color:#9a958c}
-#kze .cd{border:0;border-radius:.8vw;background:#faf9f5;box-shadow:0 0 0 .5px rgba(60,50,40,.16),0 2.4vw 5vw -2.4vw rgba(60,45,30,.22)}
-#kze .cd,#kze .tear,#kze .bt{animation:kzup 1s cubic-bezier(.2,.7,.2,1) both}
-#kze .two{animation:kzup 1s .18s cubic-bezier(.2,.7,.2,1) both}#kze .two .cd{animation:none}
-#kze .fm{animation-delay:.3s}#kze .fl{animation-delay:.42s}#kze .bt{animation-delay:.54s}#kze .tear{animation-delay:.1s}
-@keyframes kzup{from{opacity:0;transform:translateY(5vw)}to{opacity:1;transform:none}}
-#kze .air{height:1.1vw;opacity:.92}
-#kze .eb{padding:5vw 5vw 5.4vw 7.4vw}
-#kze .sr{position:absolute;left:1.8vw;top:5vw;bottom:5vw;writing-mode:vertical-rl;font:1.7vw 'Courier New',monospace;letter-spacing:.34em;color:#b3ada2;border-right:.5px solid #ddd8cf;padding-right:.8vw}
-#kze .k{font-size:2vw;letter-spacing:.16em;color:#9a958c}
-#kze .nm{font-size:6.4vw;letter-spacing:.06em;border-bottom:.5px solid #cfc9bf;min-height:8vw;padding-bottom:.6vw}
-#kze .dv{font-size:2.5vw;letter-spacing:.12em;color:#6b665e}#kze .dv i{border:.5px solid #c9b3b5;border-radius:0;font-size:1.8vw;letter-spacing:.2em;padding:.4vw 1.6vw}
-#kze .stp{width:18vw;height:22vw;transform:rotate(2deg)}
-#kze .stp div{border:.5px solid #bfb6a7;filter:sepia(.25) contrast(.96)}
-#kze .wv{position:absolute;right:20vw;top:6.6vw;width:20vw;height:10vw;opacity:0;transition:opacity .3s}#kze.done .wv{opacity:.8}
-#kze .wv path{stroke:#7d1d27;stroke-width:.9;fill:none;stroke-dasharray:120;stroke-dashoffset:120}#kze.done .wv path{animation:kzdr 1s ease forwards}#kze.done .wv path:nth-child(2){animation-delay:.08s}#kze.done .wv path:nth-child(3){animation-delay:.16s}#kze.done .wv path:nth-child(4){animation-delay:.24s}
-@keyframes kzdr{to{stroke-dashoffset:0}}
-#kze .rt{margin:6vw 0 5vw}#kze .rt .p b{font-size:6.2vw;letter-spacing:.12em}#kze .rt .p s{font:italic 1.9vw Georgia,serif;letter-spacing:.3em;color:#9a958c}
-#kze .ln:before{border-top:.5px dashed #8d887f}#kze .ln:after{border:.5px solid #555;width:1.4vw;height:1.4vw;top:calc(50% - .7vw)}
-#kze .ln i{background:#faf9f5}
-#kze .gd{gap:4vw 2vw;border-top:.5px solid #e4dfd6;padding-top:4vw}
-#kze .gd .v{font-size:3.2vw;letter-spacing:.04em}#kze .v.ph{border-bottom:.5px solid #cfc9bf;width:15vw}
-#kze .tear{position:relative;margin:3vw -5vw;padding:0 5vw;font-size:1.7vw;letter-spacing:.3em;color:#aaa49a}
-#kze .tear:before{content:'';position:absolute;left:3.4vw;right:3.4vw;top:50%;border-top:.5px dashed #bdb7ad;z-index:0}
-#kze .tear span{position:relative;background:#efeee9;padding:0 1.6vw}#kze .tear .m{visibility:hidden}#kze .tear:after{display:none}
-#kze .two{gap:3vw;margin-bottom:3vw}
-#kze h4{font-family:'Songti SC',serif;font-size:3.6vw;font-weight:900;letter-spacing:.2em;margin-bottom:3vw;display:flex;justify-content:space-between;align-items:baseline}
-#kze h4 small{font:italic 400 1.9vw Georgia,serif;letter-spacing:.14em;color:#a29d93}
-#kze .rl{counter-reset:r;font-size:2.45vw;line-height:1.85;color:#4a463f}
-#kze .rl li{counter-increment:r;padding-left:4.4vw;text-indent:-4.4vw;margin-bottom:.8vw}#kze .rl li:before{content:counter(r,upper-roman)'.';display:inline-block;width:4.4vw;text-indent:0;font:italic 2.2vw Georgia,serif;color:#7d1d27}
-#kze .ky svg{width:13vw}#kze .ky svg circle:first-child{animation:kzrot 30s linear infinite;transform-origin:center}@keyframes kzrot{to{transform:rotate(360deg)}}
-#kze .ky p{font-size:2.2vw;letter-spacing:.06em}
-#kze .fm{padding:5vw}
-#kze .fm .tb{gap:6vw;margin-bottom:3vw;border-bottom:.5px solid #e4dfd6}#kze .fm .tb a{font-family:'Songti SC',serif;font-size:3.6vw;letter-spacing:.2em;border-bottom-width:1px;margin-bottom:-.5px;padding-bottom:2vw;transition:color .3s}
-#kze .fi{border-bottom:.5px solid #cfc9bf;padding-top:4.6vw}
-#kze .fi:before{content:attr(data-l);position:absolute;left:0;top:1.4vw;font:1.75vw 'Courier New',monospace;letter-spacing:.24em;color:#a8a297;transition:color .3s}
-#kze .fi.f:before{color:#7d1d27}#kze .fi.f{border-color:#1b1b1b}
-#kze .fi:after{content:'';position:absolute;left:0;bottom:-.5px;height:1px;width:100%;background:#7d1d27;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}#kze .fi.f:after{transform:none}
-#kze .fi input{padding:1.6vw 16vw 2.6vw 0;letter-spacing:.04em}#kze .fi input::placeholder{color:#c6c0b6;font-size:13px}
-#kze .fi span{top:auto;bottom:2.8vw;transform:none;font-size:1.9vw;letter-spacing:.14em}
-#kze .ag{font-size:2.35vw;color:#6b665e;margin-top:4.4vw;letter-spacing:.03em}#kze .ag i{border-radius:0;border:.5px solid #777;width:3.4vw;height:3.4vw}
-#kze .sx:before{border-top:.5px solid #d2ccc2;top:1.2vw}#kze .sx i{width:2.4vw;height:2.4vw;border:.5px solid #888}
-#kze .sx .ok i{background:#1b1b1b;border-color:#1b1b1b}#kze .sx .on i{border-color:#7d1d27;box-shadow:0 0 0 0 rgba(125,29,39,.4);animation:kzpl 1.8s infinite}#kze .sx .on i:after{background:#7d1d27;inset:.5vw}
-@keyframes kzpl{0%{box-shadow:0 0 0 0 rgba(125,29,39,.35)}100%{box-shadow:0 0 0 2.4vw rgba(125,29,39,0)}}
-#kze .sx b{font-size:2.2vw;letter-spacing:.06em}#kze .sx div{font-size:2vw;letter-spacing:.12em}#kze .sx .on b{color:#7d1d27}
-#kze .ft{font-size:2.2vw;letter-spacing:.08em;color:#8a857c;font-weight:400;margin-top:4vw}
-#kze .bt{flex-direction:column;align-items:center;gap:3.4vw;margin-top:5vw}
-#kze .bt #ezgo{width:100%;height:13vw;border-radius:0;font-family:'Songti SC',serif;font-size:3.6vw;letter-spacing:.7em;padding:0 0 0 .7em;position:relative;background:#1b1b1b;outline:.5px solid #1b1b1b;outline-offset:1vw;opacity:.28;transition:opacity .4s,letter-spacing .4s}
-#kze .bt #ezgo.ok{opacity:1}#kze .bt #ezgo.ok:active{letter-spacing:.9em}
-#kze .bt .gh{order:2;border:0;padding:0;font:1.9vw 'Courier New',monospace;letter-spacing:.3em;color:#8a857c;text-decoration:underline;text-underline-offset:1vw}
-#kze .ftn{text-align:center;font:italic 2vw Georgia,serif;color:#b0aaa0;letter-spacing:.14em;margin-top:9vw}
-
-/* v52 compact ticket */
-#kze .eb{padding:3.4vw 4vw 3.6vw 6.4vw}
-#kze .sr{font-size:1.4vw;left:1.6vw;top:3.4vw;bottom:3.4vw;letter-spacing:.26em}
-#kze .k{font-size:1.75vw}
-#kze .nm{font-size:4.4vw;min-height:5.6vw;width:36vw;margin-top:.6vw}
-#kze .dv{font-size:2.1vw;margin-top:1.2vw}#kze .dv i{font-size:1.6vw;padding:.2vw 1.2vw}
-#kze .stp{width:13vw;height:16vw;right:4vw;top:3.4vw;padding:1vw}#kze .stp b{font-size:1.7vw}#kze .stp s{font-size:1.5vw}
-#kze .wv{right:17vw;top:4vw;width:15vw;height:7.5vw}
-#kze .rt{margin:3.6vw 0 3.2vw;gap:2vw}#kze .rt .p b{font-size:4.4vw}#kze .rt .p s{font-size:1.6vw}
-#kze .ln{height:4.4vw}#kze .ln i{width:4.8vw;height:3.3vw}
-#kze .gd{gap:2.6vw 2vw;padding-top:2.8vw}#kze .gd .v{font-size:2.6vw;margin-top:.6vw;min-height:3.4vw}#kze .v.ph{width:12vw;min-height:2.6vw}
-#kze .gd .v[style]{font-size:2.4vw!important}#kze #ez5{font-size:2.6vw}
-#kze .st{width:17vw;height:17vw;right:13vw;bottom:1vw}#kze .st:before{inset:1vw}#kze .st b{font-size:3.3vw}#kze .st s{font-size:1.4vw}#kze .st u{font-size:1.3vw;top:2.3vw}
-#kze .air{height:.9vw}
-#kze .wx{width:16vw;height:16vw;margin:-8vw 0 0 -8vw}#kze .wx b{width:11vw;height:11vw;font-size:5.8vw}
+#kze .mo{font-family:'Courier New',ui-monospace,Menlo,monospace}
+#kze .bgh{position:absolute;right:-14vw;top:calc(env(safe-area-inset-top) + 12vw);width:66vw;opacity:.32;filter:grayscale(1);mix-blend-mode:multiply;pointer-events:none}
+#kze .arc{position:absolute;left:24vw;top:calc(env(safe-area-inset-top) + 9vw);width:88vw;height:88vw;border-radius:50%;border:1px solid transparent;border-left-color:#26306b;border-top-color:#26306b;transform:rotate(18deg);pointer-events:none}
+#kze .arc2{position:absolute;left:12vw;top:calc(env(safe-area-inset-top) + 2vw);width:110vw;height:110vw;border-radius:50%;border:1px solid rgba(0,0,0,.07);pointer-events:none}
+#kze .sqd{position:absolute;left:24vw;top:calc(env(safe-area-inset-top) + 56vw);width:2vw;height:2vw;background:#26306b}
+#kze .dg{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 49.8%,rgba(0,0,0,.06) 50%,transparent 50.2%)}
+#kze .hd{position:absolute;left:6vw;right:6vw;top:calc(env(safe-area-inset-top) + 4vw);display:flex;justify-content:space-between;align-items:center;font-size:2.7vw;color:#777;font-style:italic}
+#kze .hd i{display:inline-block;width:2.2vw;height:2.2vw;background:#7d1d27;margin-right:2vw;vertical-align:-.2vw}
+#kze .hd .n{font-style:normal;font-size:2.1vw;letter-spacing:.2em;color:#999}
+#kze .tt{position:absolute;left:6vw;top:calc(env(safe-area-inset-top) + 12vw);display:flex;align-items:flex-start;gap:5vw}
+#kze .tt .no{font-family:'Times New Roman',Georgia,serif;font-style:italic;font-size:13vw;line-height:1;font-weight:300}
+#kze .tt b{display:block;font-weight:400;font-size:6.4vw;margin-top:1.4vw;letter-spacing:.04em}
+#kze .tt em{display:block;font-family:Georgia,serif;font-size:2.4vw;color:#999;margin-top:1vw}
+#kze .pg{position:absolute;left:6vw;top:calc(env(safe-area-inset-top) + 29vw);display:flex;gap:1.4vw}
+#kze .pg span{width:19.5vw;height:1px;background:#c9c6c0}#kze .pg span.on{background:#7d1d27}
+#kze .stg{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 50vw);height:110vw}
+#kze .sc{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);transform:translateY(4vw)}
+#kze .sc.on{opacity:1;pointer-events:auto;transform:none}
+#kze .cd{position:absolute;background:#f7f5ef;border:1px solid #d6d2ca;box-shadow:0 1.6vw 4vw rgba(0,0,0,.10)}
+#kze .cd:before{content:'';position:absolute;inset:1.2vw;border:1px dashed rgba(0,0,0,.12);pointer-events:none}
+#kze .tk{left:5vw;top:6vw;width:63vw;height:39vw;transform:rotate(1deg);padding:3.6vw 4vw}
+#kze .tk .h{font-weight:700;font-size:3.8vw}#kze .tk .h i,#kze .bp .h i{display:inline-block;width:2.2vw;height:2.2vw;background:#7d1d27;margin-right:1.6vw}
+#kze .sm{font-size:1.9vw;letter-spacing:.3em;color:#777}
+#kze .tk .sm{margin:1.2vw 0 2.6vw 4vw}
+#kze .ln1{border-top:1px solid #333;margin:0 0 2vw}
+#kze .cdv{font-size:4.6vw;letter-spacing:.04em;margin:1vw 0 2.8vw}
+#kze .row{display:flex;justify-content:space-between;font-size:2.8vw}#kze .row .k{font-size:1.6vw;letter-spacing:.25em;color:#888;margin-bottom:.8vw}
+#kze .tk .hrt{position:absolute;right:3vw;top:11vw;width:10vw;filter:grayscale(1)}
+#kze .stub{left:69vw;top:6.6vw;width:22vw;height:37vw;transform:rotate(1deg);padding:3.4vw 2.6vw;transition:transform .9s cubic-bezier(.2,.8,.2,1);cursor:pointer}
+#kze .stub.off{transform:translate(1vw,26vw) rotate(14deg)}
+#kze .stub b{display:block;font-size:3.6vw;margin:1.6vw 0 2vw}#kze .stub.off b{color:#7d1d27}
+#kze .bc{height:10vw;background:repeating-linear-gradient(90deg,#1b1b1b 0 .5vw,transparent .5vw .9vw,#1b1b1b .9vw 1.1vw,transparent 1.1vw 1.6vw,#1b1b1b 1.6vw 2.3vw,transparent 2.3vw 2.6vw)}
+#kze .tiny{font-size:1.7vw;letter-spacing:.1em;color:#888;margin-top:1.6vw;line-height:1.5;word-break:break-all}
+#kze .hint{position:absolute;left:6vw;right:6vw;font-size:3vw;color:#888;letter-spacing:.04em}
+#kze .red{position:absolute;left:6vw;right:6vw;font-size:3.2vw;color:#7d1d27;font-weight:700;letter-spacing:.06em;opacity:0;transition:opacity .4s}
+#kze .red.on{opacity:1}#kze .red.er{color:#7d1d27;font-weight:400}
+#kze .nx{position:absolute;right:6vw;font-size:3vw;color:#1b1b1b;letter-spacing:.2em;border-bottom:1px solid #1b1b1b;padding-bottom:.6vw;cursor:pointer;opacity:0;transition:opacity .4s}#kze .nx.on{opacity:1}
+#kze .env{left:6vw;top:33vw;width:88vw;height:52vw;transform:rotate(1.2deg);background:#efece4;padding:0;overflow:hidden}
+#kze .env:before{border:0}#kze .env svg.fl{position:absolute;inset:0;width:100%;height:100%}
+#kze .env .to{position:absolute;left:8vw;top:30vw;font-size:4.2vw;font-weight:700}
+#kze .env .ad{position:absolute;left:8vw;top:36.4vw;font-size:2vw;letter-spacing:.2em;color:#777}
+#kze .env .po{position:absolute;left:8vw;right:8vw;top:40.6vw;border-top:1px solid #ccc;padding-top:2vw;font-size:2.7vw;color:#888}
+#kze .stp{position:absolute;right:5vw;top:5vw;width:13vw;height:16vw;background:#fff;padding:1vw;outline:1px dashed #bbb;outline-offset:.6vw}
+#kze .stp img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+#kze .pm{position:absolute;right:15vw;top:9vw;width:12vw;height:12vw;border:1px solid #999;border-radius:50%;font-size:1.5vw;color:#888;text-align:center;line-height:1.3;padding-top:2.4vw}#kze .pm b{display:block;font-size:2.2vw;font-weight:400;color:#666}
+#kze .tg{left:7vw;top:28vw;width:84vw;height:31vw;background:#fbfaf6;border:1px solid #7d1d27;transform:rotate(-.6deg);transition:transform 1s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:0;padding:0}
+#kze .tg:before,#kze .tg:after{display:none}#kze .sc.on .tg.up{transform:translateY(-27vw) rotate(.6deg);opacity:1}
+#kze .tg .tgb{background:#7d1d27;color:#fff;display:flex;justify-content:space-between;align-items:center;padding:1.6vw 3vw;font-size:2vw;letter-spacing:.35em}#kze .tg .tgb b{letter-spacing:.06em;font-size:3vw}
+#kze .tg .bd{padding:2.4vw 3vw}#kze .tg input{width:100%;border:0;border-bottom:1px solid #ddd;background:none;outline:0;font-family:'Courier New',monospace;font-size:5.2vw;letter-spacing:.04em;padding:1.4vw 0;color:#1b1b1b;text-transform:uppercase;border-radius:0}
+#kze .tg input::placeholder{color:#c8c4bc}#kze .tg .m{font-size:2.8vw;margin-top:1.6vw}
+#kze .lb{left:9vw;top:2vw;width:62vw;height:84vw;transform:rotate(-3deg);padding:7vw 4vw 3vw}
+#kze .lb .hole{position:absolute;left:50%;top:2.6vw;width:3vw;height:3vw;margin-left:-1.5vw;border-radius:50%;border:1px solid #aaa;background:#f3f2ef}
+#kze .lb h3{font-weight:700;font-size:4.1vw;margin:2vw 0 .6vw}
+#kze .lb table{width:100%;border-collapse:collapse;margin-top:2.6vw;font-size:2.6vw}
+#kze .lb td,#kze .lb th{border-bottom:1px solid #ddd;padding:1.6vw 1vw;text-align:left;vertical-align:top}#kze .lb th{font-weight:400;font-size:1.6vw;letter-spacing:.2em;color:#888;border-bottom:1px solid #333}
+#kze .lb td:first-child{border-right:1px solid #ddd;width:13vw}
+#kze .str{position:absolute;left:30vw;top:-16vw;width:40vw;height:22vw;pointer-events:none}
+#kze .bd2{position:absolute;left:12vw;top:52vw;border:2px solid #8a1f2a;outline:1px solid #8a1f2a;outline-offset:.8vw;color:#8a1f2a;padding:1.2vw 3vw;text-align:center;transform:rotate(-4deg) scale(2.4);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s;background:rgba(247,245,239,.4)}
+#kze .bd2.on{transform:rotate(-4deg) scale(1);opacity:.92}#kze .bd2 b{display:block;font-size:4vw;letter-spacing:.06em}#kze .bd2 s{text-decoration:none;font-size:2.2vw}
+#kze .vd{left:46vw;top:66vw;width:48vw;height:22vw;transform:translateX(60vw) rotate(-2deg);transition:transform .8s cubic-bezier(.2,.8,.2,1);padding:3vw}
+#kze .vd.on{transform:rotate(3deg)}#kze .vd .x{font-size:3.6vw;margin:1vw 0}#kze .vd .vs{position:absolute;right:3vw;bottom:3vw;border:2px solid #8a1f2a;color:#8a1f2a;padding:.8vw 2vw;font-size:3vw;transform:rotate(-5deg)}
+#kze .bp{left:6vw;top:0;width:88vw;height:68vw;transform:rotate(.6deg);padding:0;display:flex;flex-direction:column}
+#kze .bp:before{display:none}
+#kze .bp .bk{background:#1b1b1b;color:#fff;display:flex;align-items:center;padding:2vw 3.4vw;font-size:2.2vw;letter-spacing:.35em}#kze .bp .bk b{letter-spacing:.05em;font-size:3.6vw;margin-left:7vw}#kze .bp .bk i{margin-left:auto;width:1.8vw;height:1.8vw;background:#7d1d27}
+#kze .bp .bb{flex:1;display:flex}
+#kze .bp .lf{flex:1;padding:2.6vw 3.4vw;border-right:1px dashed #bbb;position:relative}
+#kze .bp .rt{width:24vw;padding:3vw}
+#kze .fld{position:relative;margin-bottom:1.8vw}#kze .fld .k{font-size:1.7vw;letter-spacing:.25em;color:#888}
+#kze .fld input{width:100%;border:0;border-bottom:1px solid #ddd;background:none;outline:0;font-family:'Courier New',monospace;font-size:3.8vw;padding:1vw 0;color:#1b1b1b;border-radius:0}
+#kze .fld.f input{border-bottom-color:#7d1d27}#kze .fld:after{content:'';position:absolute;right:0;top:0;width:1.6vw;height:1.6vw;background:#7d1d27}
+#kze #kk{letter-spacing:.16em;font-size:3.4vw;text-transform:uppercase}
+#kze .bp .row{font-size:2.6vw;margin-top:1.4vw}#kze .bp .ft{font-size:1.6vw;letter-spacing:.2em;color:#7d1d27;margin-top:1.6vw}
+#kze .bp .rt .bc{height:15vw;margin:3vw 0 2vw;opacity:0;transition:opacity .5s}#kze .bp.ok .rt .bc{opacity:1}
+#kze .adm{position:absolute;left:23vw;top:12vw;border:2px solid #8a1f2a;outline:1px solid #8a1f2a;outline-offset:.8vw;color:#8a1f2a;padding:.8vw 2.6vw;text-align:center;transform:rotate(12deg) scale(2.4);opacity:0;transition:transform .35s cubic-bezier(.3,1.6,.5,1),opacity .2s;pointer-events:none;background:rgba(247,245,239,.5)}
+#kze .adm.on{transform:rotate(12deg) scale(1);opacity:.92}#kze .adm b{display:block;font-size:3.6vw;letter-spacing:.05em}#kze .adm s{text-decoration:none;font-size:2.1vw}
+#kze .go{position:absolute;left:6vw;width:88vw;top:75vw;height:11vw;border:1px solid #ddd;background:#f6f5f2;color:#aaa;font-family:inherit;font-size:3.6vw;letter-spacing:.2em;display:flex;align-items:center;justify-content:center;transition:background .3s,color .3s}
+#kze .go.ok{background:#7d1d27;border-color:#7d1d27;color:#fff}#kze .go:after{content:'->';position:absolute;right:4vw;font-size:2.4vw;font-family:'Courier New',monospace}
+#kze .agr{position:absolute;left:6vw;top:89vw;font-size:2.6vw;color:#999;display:flex;align-items:center;gap:1.6vw}#kze .agr i{width:3vw;height:3vw;border:1px solid #999;border-radius:50%;display:inline-block}#kze .agr.on i{background:#7d1d27;border-color:#7d1d27}#kze .agr u{color:#555}
+#kze .rl{position:absolute;left:6vw;right:6vw;top:95vw;font-size:2.5vw;color:#777;line-height:1.7;display:none}#kze .rl.on{display:block}
+#kze .ftr{position:absolute;left:6vw;bottom:calc(env(safe-area-inset-bottom) + 6vw);font-size:2vw;letter-spacing:.3em;color:#c2beb7}
+#kze .end{position:absolute;inset:0;background:#f3f2ef url(kzend.jpg) center top/100% auto no-repeat;opacity:0;transition:opacity 1s;pointer-events:none}#kze.fin .end{opacity:1}
+#kze .spin{display:inline-block;width:3.4vw;height:3.4vw;border:1px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:kzsp .8s linear infinite}@keyframes kzsp{to{transform:rotate(360deg)}}
 `;
-const PLANE='<svg viewBox="0 0 32 22"><path d="M2 3l28 8-28 8 5-8z" fill="#1b1b1b"/><path d="M7 11h23" stroke="#faf9f6" stroke-width=".8"/></svg>';
 function entry(RP){return new Promise(res=>{const cs=document.createElement('style');cs.textContent=css5;document.head.appendChild(cs);
  const code=devCode(),A=LS('acct',null),ag0=LS('agree',null),ACT=RP?LS('act',null):null;const R=document.createElement('div');R.id='kze';
- const now=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
- const T={};const stp=['签署','注册','登录','授权','入镇'];
- R.innerHTML=`<div class="w"><div class="hd"><div><b>入镇函</b><em>a letter of entry</em></div><div class="r">枯枝镇<s>KUZHI · POST OFFICE</s></div></div>
- <div class="cd env"><div class="air"></div><div class="eb"><div class="sr">KUZHI POST · ${code}</div><svg class="wv" viewBox="0 0 80 40"><path d="M0 8q5-5 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0"/><path d="M0 16q5-5 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0"/><path d="M0 24q5-5 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0"/><path d="M0 32q5-5 10 0t10 0 10 0 10 0 10 0 10 0 10 0 10 0"/></svg>
-  <div class="k">收件人</div><div class="nm" id="ezn"></div>
-  <div class="dv" id="ezdv">${code}<i>复制</i></div>
-  <div class="stp"><div><b>枯枝</b><s>¥0.00</s></div></div>
-  <div class="rt"><div class="p"><b>人间</b><s>HUMAN</s></div><div class="ln"><i>${PLANE}</i></div><div class="p"><b>枯枝镇</b><s>KUZHI</s></div></div>
-  <div class="gd"><div><div class="k">投递日期</div><div class="v ph" id="ez1"></div></div><div><div class="k">投递时刻</div><div class="v ph" id="ez2"></div></div><div><div class="k">函件编号</div><div class="v ph" id="ez3"></div></div>
-  <div><div class="k">寄发</div><div class="v" style="font-family:inherit;font-weight:400;font-size:3vw">枯枝镇邮局</div></div><div><div class="k">授权码</div><div class="v ph" id="ez4"></div></div><div><div class="k">状态</div><div class="v" id="ez5" style="font-family:'Songti SC',serif;color:#999">待投递</div></div></div>
-  <div class="st" id="ezst"><u>KUZHI · POST</u><b>已签收</b><s id="ezsd"></s></div>
- </div><div class="air"></div></div>
- <div class="tear"><span>✂ TEAR HERE</span><span class="m"></span><span>沿虚线撕开</span></div>
- <div class="two"><div class="cd x"><h4>入镇须知<small>notice</small></h4><ul class="rl"><li>仅限年满 18 周岁、有小手机游玩经验的女性。</li><li>一机一码，一台设备一把钥匙，不得共用。</li><li>账号、密码、密钥，缺一不可。</li><li>尊重每一部作品，链接不二传、不二贩。</li><li>遇到问题请反馈，意见和建议都欢迎。</li></ul></div>
-  <div class="cd x ky"><h4>一把钥匙</h4><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="none" stroke="#bbb" stroke-dasharray="2 3"/><circle cx="30" cy="25" r="7" fill="none" stroke="#1b1b1b" stroke-width="1.4"/><path d="M26.5 31l-3 14h13l-3-14" fill="none" stroke="#1b1b1b" stroke-width="1.4"/></svg><p>只开<b>这一扇门</b><br>换机需重新授权</p></div></div>
- <div class="cd x fm ${A?'':'reg'}" id="ezf"><div class="tb"><a data-m="l" class="${A?'on':''}">登录</a><a data-m="r" class="${A?'':'on'}">注册</a></div>
-  <div class="fi" data-l="01 · 账号 ACCOUNT"><input id="ezu" placeholder="字母、数字或手机号" autocomplete="username" autocapitalize="off" value="${A?A.u:''}"></div>
-  <div class="fi" data-l="02 · 密码 PASSWORD"><input id="ezp" type="password" placeholder="密码（至少 6 位）" autocomplete="current-password"><span id="ezey">显示</span></div>
-  <div class="fi r2" data-l="03 · 确认 CONFIRM"><input id="ezp2" type="password" placeholder="再输一次密码"></div>
-  <div class="fi r2" data-l="04 · 收件人 NAME"><input id="ezn2" placeholder="你想在镇上被叫的名字" maxlength="16" value="${ag0&&ag0.name||''}"></div>
-  <div class="fi key" data-l="05 · 授权密钥 LICENSE KEY"><input id="ezk" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" autocorrect="off"><span id="ezko"></span></div>
-  <div class="ag ${ag0&&ag0.v===2?'on':''}" id="ezag"><i></i><span>我确认符合入镇资格，已阅读并同意<u>入镇须知</u></span></div></div>
- <div class="cd x fl"><h4>投递流程<small>route</small></h4><div class="sx" id="ezsx">${stp.map((s,i)=>`<div data-s="${i}"><i></i><b>--:--</b>${s}</div>`).join('')}</div><div class="ft" id="ezm">把设备码发给作者，换一把钥匙。</div></div>
- <div class="bt ft2"><button class="gh" id="ezcp">复制设备码</button><button id="ezgo">盖戳入镇</button></div><div class="ftn">every branch ends at a letter.</div></div>
- <div class="wx"><b>枯</b></div><div class="wlc"><b id="ezwl">欢迎来到枯枝镇</b><s>DEVICE ${code}</s></div>`;
+ const d0=new Date(),dd=String(d0.getMonth()+1).padStart(2,'0')+'.'+String(d0.getDate()).padStart(2,'0');
+ const half=c=>{const p=c.split('-');return [p.slice(0,2).join('-'),p.slice(2).join('-')]};const [c1,c2]=half(code);
+ const T=[['设备码','fig. 01 — a ticket, for this device only'],['换取密钥','fig. 02 — the key arrives by post'],['绑定本机','fig. 03 — stamped onto one card'],['密钥登录','fig. 04 — boarding, three parts in hand']];
+ R.innerHTML=`<img class="bgh" src="kzheart.jpg" alt=""><div class="arc2"></div><div class="arc"></div><div class="sqd"></div><div class="dg"></div>
+ <div class="hd"><span><i></i>· · · WITHERED</span><span class="n mo" id="kn">N° 01 / 04</span></div>
+ <div class="tt"><span class="no" id="kno">01</span><div><b id="ktt">设备码</b><em id="kem">${T[0][1]}</em></div></div>
+ <div class="pg">${[0,1,2,3].map(i=>`<span data-p="${i}"></span>`).join('')}</div>
+ <div class="stg">
+  <div class="sc" data-s="0">
+   <div class="cd tk"><div class="h"><i></i>枯枝镇 · 第七放映厅</div><div class="sm mo">ADMIT ONE · THIS DEVICE ONLY</div><div class="ln1"></div>
+    <div class="sm mo" style="margin:0">DEVICE NO. <span style="letter-spacing:0;font-family:serif">设备码</span></div><div class="cdv mo">${code}</div>
+    <div class="row mo"><div><div class="k">ROW</div>01</div><div><div class="k">SEAT</div><span style="font-family:serif">本机</span></div><div><div class="k">DATE</div>${dd}</div><div><div class="k">SHOW</div><span style="font-family:serif">枯枝信</span></div></div><img class="hrt" src="kzheart.jpg" alt=""></div>
+   <div class="cd stub" id="kstub"><div class="mo" style="font-size:2vw">N° 0001</div><b>存根</b><div class="bc"></div><div class="tiny mo">${c1}<br>${c2}</div></div>
+   <div class="hint" style="top:52vw">由这台手机生成，只属于这一台。<br><span style="font-size:2.6vw;color:#aaa">点存根，复制设备码发给作者。</span></div>
+   <div class="red" id="kr0" style="top:72vw">已复制 · 存根留在你手里</div><div class="nx" id="kx0" style="top:84vw">下一步 →</div>
+  </div>
+  <div class="sc" data-s="1">
+   <div class="cd tg" id="ktg"><div class="tgb mo">TELEGRAM · KEY<b style="font-family:serif">密钥电报</b></div><div class="bd"><div class="sm mo">TO THIS DEVICE · STOP</div>
+    <input id="kkey" placeholder="XXXX-XXXX-XXXX-XXXX" autocomplete="off" autocapitalize="characters" spellcheck="false" autocorrect="off" inputmode="text"><div class="m">此密钥只认一台设备。</div><div class="sm mo" style="margin-top:1vw;font-size:1.7vw">STOP · ${dd} · N° 0001</div></div></div>
+   <div class="cd env"><svg class="fl" viewBox="0 0 100 60" preserveAspectRatio="none"><path d="M0 0L50 34L100 0" fill="none" stroke="#d3cfc6" stroke-width=".3"/><path d="M0 60L40 28M100 60L60 28" fill="none" stroke="#e0dcd4" stroke-width=".3"/></svg>
+    <div class="pm"><span class="mo">KUZHI</span><b class="mo">${dd}</b><span class="mo">TOWN</span></div><div class="stp"><img src="kzlily.jpg" alt=""></div>
+    <div class="to">致：本机</div><div class="ad mo">${code}</div><div class="po">枯枝镇邮局 · 密钥一封</div></div>
+   <div class="hint" style="top:90vw" id="kh1">把设备码发给作者，收到的密钥填在电报上。</div><div class="red" id="kr1" style="top:97vw"></div>
+  </div>
+  <div class="sc" data-s="2">
+   <svg class="str" viewBox="0 0 40 22" style="left:30vw;top:-14vw"><path d="M2 22C6 4 18 -2 24 6S30 20 36 22" fill="none" stroke="#7d1d27" stroke-width=".35"/></svg>
+   <div class="cd lb"><div class="hole"></div><h3>枯枝镇图书馆 · 借阅卡</h3><div class="sm mo">BORROWER CARD &nbsp; N° 0001</div>
+    <table class="mo"><tr><th>DATE</th><th>BOUND TO</th></tr><tr><td>${dd}</td><td><span style="font-family:serif">本机</span> ${c1}<br>${c2}</td></tr><tr><td>${dd}</td><td><span style="font-family:serif">密钥</span> <span id="kb1"></span><br><span id="kb2"></span></td></tr><tr><td>&nbsp;</td><td></td></tr><tr><td>&nbsp;</td><td></td></tr></table>
+    <div class="bd2" id="kbd"><b>BOUND · 仅限本机</b><s>一台设备一码 &nbsp;${dd}</s></div></div>
+   <div class="cd vd" id="kvd"><div class="sm mo">OTHER DEVICE</div><div class="x">其他设备</div><div class="mo" style="font-size:2.4vw;color:#bbb">XXXX-XXXX-XXXX-XXXX</div><div class="vs">VOID · 无法使用</div></div>
+   <div class="red" id="kr2" style="top:96vw">一台设备一码，不可共用。</div>
+  </div>
+  <div class="sc" data-s="3">
+   <div class="cd bp" id="kbp"><div class="bk mo">BOARDING PASS<b style="font-family:serif">入镇证</b><i></i></div><div class="bb"><div class="lf">
+    <div class="fld"><div class="k mo">PASSENGER <span style="font-family:serif;letter-spacing:0">账号</span></div><input id="ku" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="${A?'':'首次入镇，起一个账号'}" value="${A?A.u:''}"></div>
+    <div class="fld"><div class="k mo">PASSWORD <span style="font-family:serif;letter-spacing:0">密码</span></div><input id="kp" type="password" autocomplete="current-password" placeholder="${A?'':'至少 6 位'}"></div>
+    <div class="fld"><div class="k mo">KEY <span style="font-family:serif;letter-spacing:0">密钥</span></div><input id="kk" autocomplete="off" autocapitalize="characters" spellcheck="false" autocorrect="off"></div>
+    <div class="row mo"><div><div class="k">FROM</div><span style="font-family:serif">本机</span></div><div><div class="k">TO</div><span style="font-family:serif">枯枝镇</span></div><div><div class="k">GATE</div>04</div><div><div class="k">SEAT</div><span style="font-family:serif">永久免费</span></div></div>
+    <div class="ft mo">ACCOUNT + PASSWORD + KEY · <span style="font-family:serif;letter-spacing:0">缺一不可</span></div>
+    <div class="adm" id="kadm"><b>ADMITTED · 准入</b><s>本机已验证 &nbsp;${dd}</s></div></div>
+    <div class="rt"><div class="sm mo">GATE 04</div><div style="font-size:4.6vw;font-weight:700;margin-top:1.4vw">入镇</div><div class="bc"></div><div class="sm mo" style="font-size:1.6vw">N° 0001</div></div></div></div>
+   <button class="go" id="kgo">检票入镇</button>
+   <div class="agr ${ag0&&ag0.v===2?'on':''}" id="kag"><i></i><span>我已满 18 岁，并同意<u id="kru">入镇须知</u></span></div>
+   <div class="rl" id="krl">仅限年满 18 周岁、有小手机游玩经验的女性。一机一码，一台设备一把钥匙，不得共用。账号、密码、密钥，缺一不可。尊重每一部作品，链接不二传、不二贩。</div>
+   <div class="red er" id="kr3" style="top:95vw"></div>
+  </div>
+ </div>
+ <div class="ftr mo">DEVICE &nbsp; ${code}</div><div class="end"></div>`;
  document.body.appendChild(R);requestAnimationFrame(()=>R.classList.add('on'));
- if(ACT){setTimeout(()=>{const $1=s=>R.querySelector(s);$1('#ezf').classList.remove('reg');R.querySelectorAll('.tb a').forEach(x=>x.classList.toggle('on',x.dataset.m==='l'));$1('#ezu').value=ACT.u;$1('#ezp').value='••••••••';$1('#ezp').type='password';$1('#ezp').addEventListener('input',e=>e.target.dataset.typed=1,{once:true});$1('#ezk').value=ACT.key;$1('#ezag').classList.add('on');$1('#ezm').textContent='本机已绑定 · 点「盖戳入镇」';$1('#ezu').dispatchEvent(new Event('input'))},50)}
- const $=s=>R.querySelector(s),u=$('#ezu'),p=$('#ezp'),p2=$('#ezp2'),n2=$('#ezn2'),k=$('#ezk'),go=$('#ezgo'),m=$('#ezm'),f=$('#ezf'),ag=$('#ezag');
- const step=(i,st)=>{const d=R.querySelector(`[data-s="${i}"]`);if(!d)return;d.classList.remove('on');if(st==='on'){d.classList.add('on');d.querySelector('b').textContent='进行中'}else if(st==='ok'){d.classList.add('ok');d.querySelector('b').textContent=T[i]||(T[i]=now())}};
- const reg=()=>f.classList.contains('reg');
- const paint=()=>{[0,1,2,3,4].forEach(i=>{const d=R.querySelector(`[data-s="${i}"]`);d.className='';d.querySelector('b').textContent=T[i]||'--:--';if(T[i])d.classList.add('ok')});
-  const cur=!T[0]?0:!T[1]?(reg()?1:2):!T[2]?2:!T[3]?3:4;step(cur,'on')};
- if(ag0&&ag0.v===2)T[0]=now();if(A)T[1]=now();
- const setN=()=>{const v=(reg()?n2.value.trim():'')||(ag0&&ag0.name)||u.value.trim();$('#ezn').textContent=v};
- const fmtK=()=>{const v=k.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16);const s=(v.match(/.{1,4}/g)||[]).join('-');if(k.value!==s)k.value=s;$('#ezko').textContent=v.length===16?'格式正确':v.length?v.length+'/16':'';$('#ezko').className=v.length===16?'ok':'';return v};
- const ready=()=>{const v=fmtK();if(ACT&&!reg())return v.length===16&&ag.classList.contains('on')&&u.value.trim();return u.value.trim()&&p.value.length>=(reg()?6:1)&&(!reg()||p2.value)&&v.length===16&&ag.classList.contains('on')};
- const chk=()=>{go.classList.toggle('ok',!!ready());m.classList.remove('er');setN();
-  if(ag.classList.contains('on')&&!T[0]){T[0]=now()}if(!ag.classList.contains('on')&&T[0]&&!(ag0&&ag0.v===2))delete T[0];
-  if(u.value.trim()&&p.value.length>=6&&!T[1]&&reg()&&p2.value===p.value)T[1]=now();if(fmtK().length===16&&!T[3]){}paint()};
- [u,p,p2,n2,k].forEach(el=>{el.addEventListener('input',chk);el.addEventListener('focus',()=>el.parentNode.classList.add('f'));el.addEventListener('blur',()=>el.parentNode.classList.remove('f'))});
- ag.onclick=()=>{ag.classList.toggle('on');chk()};
- R.querySelectorAll('.tb a').forEach(a=>a.onclick=()=>{R.querySelectorAll('.tb a').forEach(x=>x.classList.toggle('on',x===a));f.classList.toggle('reg',a.dataset.m==='r');if(a.dataset.m==='r'&&!LS('acct',null))delete T[1];else if(LS('acct',null))T[1]=T[1]||now();m.textContent=a.dataset.m==='r'&&LS('acct',null)?'重新注册会覆盖本机旧账号 · 需要密钥':'把设备码发给作者，换一把钥匙。';chk()});
- $('#ezey').onclick=()=>{p.type=p.type==='password'?'text':'password';$('#ezey').textContent=p.type==='password'?'显示':'隐藏'};
- const copy=async()=>{try{await navigator.clipboard.writeText(code)}catch(_){}$('#ezdv i').textContent='已复制';$('#ezcp').textContent='已复制';setTimeout(()=>{$('#ezdv i').textContent='复制';$('#ezcp').textContent='复制设备码'},1600)};
- $('#ezdv').onclick=copy;$('#ezcp').onclick=copy;
- const fail=t=>{go.textContent='盖戳入镇';m.textContent=t;m.classList.add('er');R.querySelector('.env').animate([{transform:'translateX(0)'},{transform:'translateX(-1.4vw)'},{transform:'translateX(1.4vw)'},{transform:'translateX(0)'}],{duration:320});try{navigator.vibrate&&navigator.vibrate([10,40,10])}catch(_){}};
- const typ=async(id,t)=>{const e=$(id);e.classList.remove('ph');e.textContent='';for(const ch of t){e.textContent+=ch;await wait(38)}};
- go.onclick=async()=>{if(!ready()){const v=fmtK();m.classList.add('er');m.textContent=!ag.classList.contains('on')?'先勾选同意入镇须知。':!u.value.trim()?'账号还空着。':reg()&&p.value.length<6?'密码至少 6 位。':reg()&&!p2.value?'再输一次密码。':!p.value?'密码还空着。':v.length<16?'授权密钥是 16 位。':'';return}
-  const un=u.value.trim(),v=fmtK();if(reg()){if(!/^[\w.@+-]{3,32}$/.test(un))return fail('账号 3 到 32 位，字母、数字或手机号。');if(p.value!==p2.value)return fail('两次密码不一样。')}
-  go.innerHTML='<i class="spin"></i>';await wait(700);
-  const h=(await sha(SALT+'#'+un+'#'+p.value)).map(x=>x.toString(16).padStart(2,'0')).join('');const A2=LS('acct',null);
-  if(!reg()&&!(ACT&&un===ACT.u&&!p.dataset.typed)){if(!A2||A2.u!==un)return fail('镇上没有这个账号 · 先注册');if(A2.h!==h)return fail('密码不对。')}
+ const $=s=>R.querySelector(s);let cur=-1,KEY=ACT?ACT.key:'';
+ const show=i=>{cur=i;R.querySelectorAll('.sc').forEach(s=>s.classList.toggle('on',+s.dataset.s===i));R.querySelectorAll('.pg span').forEach(s=>s.classList.toggle('on',+s.dataset.p===i));
+  $('#kno').textContent='0'+(i+1);$('#ktt').textContent=T[i][0];$('#kem').textContent=T[i][1];$('#kn').textContent='N° 0'+(i+1)+' / 04';
+  if(i===1){setTimeout(()=>$('#ktg').classList.add('up'),300);if(kk.value)setTimeout(tryKey,1300)}if(i===2)bind();if(i===3){$('#kk').value=KEY;chk()}};
+ R.querySelectorAll('.pg span').forEach(s=>s.onclick=()=>{const i=+s.dataset.p;if(i<=1||(i>=2&&KEY))show(i)});
+ const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(_){}};
+ $('#kstub').onclick=async()=>{try{await navigator.clipboard.writeText(code)}catch(_){}$('#kstub').classList.add('off');$('#kr0').classList.add('on');$('#kx0').classList.add('on');vib(12)};
+ $('#kx0').onclick=()=>show(1);
+ const fmt=el=>{const v=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,16);const s=(v.match(/.{1,4}/g)||[]).join('-');if(el.value!==s)el.value=s;return v};
+ const kk=$('#kkey');if(ACT)kk.value=ACT.key;
+ const tryKey=async()=>{const v=fmt(kk);const r=$('#kr1');if(v.length<16){r.classList.remove('on');return}const key=v.match(/.{4}/g).join('-');
+  if(key!==await keyFor(code)){r.textContent='这把钥匙，打不开这台设备。';r.classList.add('on','er');$('#ktg').animate([{transform:'translateY(-27vw) translateX(0)'},{transform:'translateY(-27vw) translateX(-1.4vw)'},{transform:'translateY(-27vw) translateX(1.4vw)'},{transform:'translateY(-27vw) translateX(0)'}],{duration:320});vib([10,40,10]);return}
+  KEY=key;r.classList.remove('er');r.textContent='密钥只认这一台设备。';r.classList.add('on');kk.blur();vib(14);setTimeout(()=>show(2),1300)};
+ kk.addEventListener('input',tryKey);
+ const bind=async()=>{const [k1,k2]=half(KEY);$('#kb1').textContent='';$('#kb2').textContent='';$('#kbd').classList.remove('on');$('#kvd').classList.remove('on');$('#kr2').classList.remove('on');
+  for(const ch of k1){$('#kb1').textContent+=ch;await wait(45)}for(const ch of k2){$('#kb2').textContent+=ch;await wait(45)}await wait(300);$('#kbd').classList.add('on');vib(18);await wait(700);$('#kvd').classList.add('on');await wait(500);$('#kr2').classList.add('on');await wait(1500);if(cur===2)show(3)};
+ const u=$('#ku'),p=$('#kp'),k=$('#kk'),go=$('#kgo'),m=$('#kr3'),ag=$('#kag');
+ if(ACT){u.value=ACT.u;p.value='••••••••';p.addEventListener('input',e=>e.target.dataset.typed=1,{once:true})}
+ const ready=()=>{const v=fmt(k);return u.value.trim()&&p.value.length>=(A?1:6)&&v.length===16&&ag.classList.contains('on')};
+ const chk=()=>{go.classList.toggle('ok',!!ready());m.classList.remove('on')};
+ [u,p,k].forEach(el=>{el.addEventListener('input',chk);el.addEventListener('focus',()=>el.parentNode.classList.add('f'));el.addEventListener('blur',()=>el.parentNode.classList.remove('f'))});
+ ag.onclick=e=>{if(e.target.id==='kru'){$('#krl').classList.toggle('on');return}ag.classList.toggle('on');chk()};
+ const fail=t=>{go.textContent='检票入镇';m.textContent=t;m.classList.add('on');$('#kbp').animate([{transform:'rotate(.6deg) translateX(0)'},{transform:'rotate(.6deg) translateX(-1.4vw)'},{transform:'rotate(.6deg) translateX(1.4vw)'},{transform:'rotate(.6deg) translateX(0)'}],{duration:320});vib([10,40,10])};
+ go.onclick=async()=>{const v=fmt(k);if(!ready()){m.textContent=!u.value.trim()?'账号还空着。':!p.value?'密码还空着。':!A&&p.value.length<6?'密码至少 6 位。':v.length<16?'密钥是 16 位。':!ag.classList.contains('on')?'先勾选同意入镇须知。':'';m.classList.add('on');return}
+  const un=u.value.trim();if(!A&&!/^[\w.@+-]{3,32}$/.test(un))return fail('账号 3 到 32 位，字母、数字或手机号。');
+  go.innerHTML='<i class="spin"></i>';await wait(600);
+  const h=(await sha(SALT+'#'+un+'#'+p.value)).map(x=>x.toString(16).padStart(2,'0')).join('');
+  if(A&&!(ACT&&un===ACT.u&&!p.dataset.typed)){if(A.u!==un)return fail('镇上没有这个账号。');if(A.h!==h)return fail('密码不对。')}
   const key=v.match(/.{4}/g).join('-');if(key!==await keyFor(code))return fail('这把钥匙，打不开这台设备。');
-  if(reg())SV('acct',{u:un,h});const nm=(reg()&&n2.value.trim())||(ag0&&ag0.name)||un.split(/[_@.]/)[0];SV('agree',{v:2,name:nm,ts:(ag0&&ag0.ts)||Date.now()});SV('act',{code,key,u:un,ts:Date.now()});
-  [0,1,2,3].forEach(i=>T[i]=T[i]||now());paint();step(4,'on');go.innerHTML='✓';m.textContent='持函人已确认入镇资格，并同意遵守以上须知。';
-  R.scrollTo({top:0,behavior:'smooth'});$('#ezn').textContent=nm;await wait(500);R.classList.add('done');
-  const d=new Date(),ds=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0');
-  let no=(LS('entryNo',0)||0)+1;SV('entryNo',no);
-  await typ('#ez1',ds);await typ('#ez2',now());await typ('#ez3','No.'+String(no).padStart(4,'0'));await typ('#ez4',key.slice(-4)+code.slice(-2));
-  const s5=$('#ez5');s5.textContent='已签收';s5.style.color='#1b1b1b';$('#ezsd').textContent=ds;$('#ezst').classList.add('on');try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}
-  T[4]=now();paint();R.querySelector('[data-s="4"] b').textContent=T[4];await wait(1300);
-  R.classList.add('fold');await wait(900);R.querySelectorAll('.cd.x,.two,.tear,.bt,.ftn').forEach(x=>x.style.display='none');{const ev=R.querySelector('.env');ev.style.animation='none';const r=ev.getBoundingClientRect(),H=R.clientHeight,sc=.9,dy=H/2-(r.top+r.height/2)-H*.06;ev.style.transform=`translateY(${dy}px) scale(${sc}) rotate(-1.5deg)`;ev.style.boxShadow='0 3vw 8vw rgba(0,0,0,.12)';R.style.setProperty('--wy',(H/2-H*.06)+'px');R.style.setProperty('--ly',(H/2-H*.06+r.height*sc/2+24)+'px')}await wait(400);$('#ezwl').textContent='欢迎来到枯枝镇，'+nm;R.classList.add('seal');await wait(3000);R.classList.remove('on');setTimeout(()=>{R.remove();cs.remove();res()},750)};
- chk()})}
+  if(!A)SV('acct',{u:un,h});const nm=(ag0&&ag0.name)||un.split(/[_@.]/)[0];SV('agree',{v:2,name:nm,ts:(ag0&&ag0.ts)||Date.now()});SV('act',{code,key,u:un,ts:Date.now()});
+  [u,p,k].forEach(x=>x.blur());go.textContent='检票入镇';$('#kadm').classList.add('on');$('#kbp').classList.add('ok');vib(20);await wait(1500);
+  R.classList.add('fin');await wait(2600);R.classList.remove('on');setTimeout(()=>{R.remove();cs.remove();res()},750)};
+ show(0)})}
 async function valid(){const a=LS('act',null);if(!a||a.code!==devCode()||!a.u)return false;return a.key===await keyFor(a.code)}
 async function boot(){if(new URLSearchParams(location.search).has('keygen'))return keygen();
  const seen=sessionStorage.getItem('kz_splash');sessionStorage.setItem('kz_splash','1');
