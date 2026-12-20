@@ -258,7 +258,7 @@ function entry(RP){return new Promise(res=>{const cs=document.createElement('sty
 async function valid(){const a=LS('act',null);if(!a||a.code!==devCode()||!a.u)return false;return a.key===await keyFor(a.code)}
 async function boot(){if(new URLSearchParams(location.search).has('keygen'))return keygen();
  const seen=sessionStorage.getItem('kz_splash');sessionStorage.setItem('kz_splash','1');
- const sp=splash(!!seen);const ok=await valid();await sp;const ag=LS('agree',null);if(!ok||!ag||ag.v!==2)await entry();else if(!LS('entry52',0)){await entry(true)}SV('entry52',1)}
+ const sp=splash(!!seen);const ok=await valid();await sp;const ag=LS('agree',null);if(!ok||!ag||ag.v!==2)await entry();else if(!LS('entry52',0)||new URLSearchParams(location.search).has('entry')){await entry(true)}SV('entry52',1)}
 
 /* owner keygen: ?keygen */
 function keygen(){const r=document.createElement('div');r.id='kzr';r.innerHTML=`<div class="in"><div class="hd"><div class="l"><i class="sq"></i><em>· · · KEYGEN</em><b>(作者发钥</b></div></div><div class="slip"><div class="fg">作者口令</div><input class="kin" id="kzg1" type="password" style="text-transform:none"><div class="fg" style="margin-top:6vw">玩家的机器码</div><input class="kin" id="kzg2" placeholder="KZX-XXXX-XXXX-XXXX"><button class="btn" id="kzg3">生 成 密 钥</button><div class="code" id="kzg4" style="color:#7d1d27"></div></div></div>`;
