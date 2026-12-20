@@ -27,9 +27,9 @@ cloud:'<path d="M7 18h10a4 4 0 00.5-8 5.5 5.5 0 00-10.6 1.2A3.5 3.5 0 007 18z"/>
 out:'<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>',off:'<path d="M5 15a4 4 0 01.6-8 6 6 0 0111.3 1.5M4 4l16 16"/>'};
 const ic=(n,s=22,c='')=>`<svg class="ic ${c}" viewBox="0 0 24 24" width="${s}" height="${s}">${IC[n]||''}</svg>`;
 const css=`
-#t4z{position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:29;background:#0d0d0d;overflow:hidden;opacity:0;transition:opacity .3s;font-family:'Songti SC','Noto Serif SC','Noto Serif CJK SC',serif;color:#1b1b1b;-webkit-user-select:none;user-select:none}
+body.t4open #kz{visibility:hidden}#t4z{touch-action:manipulation;position:fixed;left:0;right:0;top:0;height:var(--appH,100%);z-index:29;background:#0d0d0d;overflow:hidden;opacity:0;transition:opacity .3s;font-family:'Songti SC','Noto Serif SC','Noto Serif CJK SC',serif;color:#1b1b1b;-webkit-user-select:none;user-select:none}
 #t4z.on{opacity:1}#t4z *{box-sizing:border-box}
-#t4z .v{position:absolute;inset:0;background:#f0efea;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;transform:translateX(100%);transition:transform .32s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+#t4z .v{position:absolute;inset:0;background:#f0efea;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 #t4z .v::-webkit-scrollbar{display:none}#t4z .v.in,#t4z .v.root{transform:none}#t4z .v.root{transition:none}#t4z .v.back{transform:translateX(-22%)}
 #t4z .v.nt{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
 #t4z .sa{height:env(safe-area-inset-top);background:#0d0d0d}
@@ -70,9 +70,10 @@ const css=`
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 let Z=null,stack=[],APP=null;
-function boot(a){if(!Z){Z=document.createElement('div');Z.id='t4z';document.body.appendChild(Z);requestAnimationFrame(()=>Z.classList.add('on'))}Z.innerHTML='';stack=[];APP=a;const v=mk('root');stack=[{v,id:a.tab||a.first}];draw(v,a.tab||a.first,1)}
+function boot(a){if(!Z){Z=document.createElement('div');Z.id='t4z';document.body.appendChild(Z);requestAnimationFrame(()=>Z.classList.add('on'));setTimeout(()=>{if(Z)document.body.classList.add('t4open')},340)}pre(a);Z.innerHTML='';stack=[];APP=a;const v=mk('root');stack=[{v,id:a.tab||a.first}];draw(v,a.tab||a.first,1)}
 function mk(c){const v=document.createElement('div');v.className='v '+(c||'');Z.appendChild(v);return v}
-function close(){if(!Z)return;Z.classList.remove('on');const z=Z;Z=null;setTimeout(()=>z.remove(),320)}
+function close(){if(!Z)return;document.body.classList.remove('t4open');Z.classList.remove('on');const z=Z;Z=null;setTimeout(()=>z.remove(),320)}
+const PRE={};function pre(a){const src=Object.values(a.S).map(x=>String(x.h)).join(' ');const ks=new Set();(src.match(/t4\/\w+\.jpg/g)||[]).forEach(k=>ks.add(k));(src.match(/(?:top|full)\('(\w+)'/g)||[]).forEach(m=>ks.add('t4/'+m.split("'")[1]+'.jpg'));let d=0;ks.forEach(k=>{if(PRE[k])return;const i=new Image();i.decoding='async';PRE[k]=i;setTimeout(()=>{i.src=k;i.decode&&i.decode().catch(()=>{})},d+=60)})}
 function go(id){const pv=stack[stack.length-1].v;const v=mk('nt');stack.push({v,id});draw(v,id,0);requestAnimationFrame(()=>requestAnimationFrame(()=>{v.classList.add('in');pv.classList.add('back')}))}
 function back(){if(stack.length<2)return close();const t=stack.pop();t.v.classList.remove('in');stack[stack.length-1].v.classList.remove('back');setTimeout(()=>t.v.remove(),330)}
 function tab(id){APP.tab=id;const r=stack[0];r.id=id;while(stack.length>1){const t=stack.pop();t.v.remove()}r.v.classList.remove('back');draw(r.v,id,1);r.v.scrollTop=0}
@@ -91,5 +92,5 @@ function sheet(html,on){const m=document.createElement('div');m.className='msk';
 const swK=(k,d)=>{const o=LS('t4sw',{});return (o[k]??d)?'on':''};
 const thr=(st,d)=>`<svg class="thr" style="${st}" viewBox="0 0 100 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="${d}"/></svg>`;
 const fmtT=s=>p2(Math.floor(s/60))+':'+p2(Math.floor(s%60));
-window.T4={re,boot,go,back,tab,sheet,close,ov,top,ic,thr,esc,LS,SV,tt,CN,swK,fmtT,p2};
+window.T4={pre,re,boot,go,back,tab,sheet,close,ov,top,ic,thr,esc,LS,SV,tt,CN,swK,fmtT,p2};
 })();
