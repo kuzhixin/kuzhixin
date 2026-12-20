@@ -22,7 +22,7 @@ html.kzfull,html.kzfull body{overflow:visible!important}
 html{background:#ececeb;transition:background .4s}
 html,body{position:fixed;top:0;left:0;right:0;bottom:auto;height:var(--appH,100%);overflow:hidden;overscroll-behavior:none;font-family:var(--sans);color:var(--ink);background:#ececeb}
 .cap{font-size:10px;letter-spacing:4px;color:var(--g2);text-transform:uppercase}
-.grain:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.grain:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url(noise.png)}
 svg.i{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 /* pager */
 #pager{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
@@ -297,7 +297,7 @@ textarea.fld{min-height:220px;resize:none;line-height:1.9;border:1px solid var(-
 </svg>
 
 <script>
-const APP_VER='20261220.56';
+const APP_VER='20261220.57';
 const kzSA=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches);const kzP=document.createElement('div');kzP.style.cssText='position:fixed;left:0;top:0;width:1px;height:100lvh;padding-top:env(safe-area-inset-top);box-sizing:content-box;visibility:hidden;pointer-events:none;z-index:-1';
 const kzH=()=>{if(!kzP.isConnected)document.documentElement.appendChild(kzP);const cs=getComputedStyle(kzP);const st=parseFloat(cs.paddingTop)||0,lv=parseFloat(cs.height)||0;let h=innerHeight;
  const sh=matchMedia('(orientation: portrait)').matches?screen.height:screen.width;const gap=sh-innerHeight;
