@@ -5,8 +5,8 @@ const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&g
 const CN=()=>(typeof S!=='undefined'&&S.char)||'温迟';
 const tt=s=>{try{toast(s)}catch(_){}};
 const p2=v=>String(v).padStart(2,'0');
-const E={ting1:518,ting2:518,ting3:495,ting4:518,ting5:519,ting6:519,ting7:519,ting8:519,lian1:518,lian2:518,lian3:518,lian4:518,lian5:512,lian6:519,lian7:519,lian8:519,ban1:439,ban2:323,ban3:404,ban4:518,ban5:519,ban6:519,ban7:323,ban8:380,wen1:519,wen2:518,wen3:462,wen4:518,wen5:519,wen6:390,wen7:470,wen8:519};
-const BX={ting5:[60,82,374,437],wen1:[97,96,311,423]};
+const E={ting1:518,ting2:518,ting3:495,ting4:518,ting5:519,ting6:519,ting7:519,ting8:519,lian1:518,lian2:518,lian3:518,lian4:518,lian5:512,lian6:519,lian7:519,lian8:519,ban1:439,ban2:323,ban3:404,ban4:518,ban5:519,ban6:519,ban7:323,ban8:380,wen1:519,wen2:518,wen3:462,wen4:518,wen5:519,wen6:390,wen7:470,wen8:519,dan1:518,dan2:518,dan3:518,dan4:518,dan5:421,dan6:519,dan7:519,dan8:519};
+const BX={ting5:[60,82,374,437],wen1:[97,96,311,423],dan7:[60,48,380,471]};
 const box=k=>BX[k]||[0,0,491,E[k]];
 /* overlay rect in tile px → % of top image */
 const ov=(k,x0,y0,x1,y1,attr,inner)=>{const [bx,by,bw,bh]=box(k);return `<div class="ov" ${attr||''} style="left:${(x0-bx)/bw*100}%;top:${(y0-by)/bh*100}%;width:${(x1-x0)/bw*100}%;height:${(y1-y0)/bh*100}%">${inner||''}</div>`};
