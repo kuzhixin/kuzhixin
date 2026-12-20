@@ -3,7 +3,7 @@
 const LS=(k,d)=>{try{return JSON.parse(localStorage.getItem('yl_'+k))??d}catch(_){return d}},SV=(k,v)=>{try{localStorage.setItem('yl_'+k,JSON.stringify(v))}catch(_){}};
 const esc=s=>String(s??'').replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
 const CN=()=>(typeof S!=='undefined'&&S.char)||'温迟';
-const tt=s=>{try{toast(s)}catch(_){}};
+const tt=s=>{try{toast(s)}catch(_){};try{window.T4L&&window.T4L(s)}catch(_){}};
 const p2=v=>String(v).padStart(2,'0');
 const E={ting1:518,ting2:518,ting3:495,ting4:518,ting5:519,ting6:519,ting7:519,ting8:519,lian1:518,lian2:518,lian3:518,lian4:518,lian5:512,lian6:519,lian7:519,lian8:519,ban1:439,ban2:323,ban3:404,ban4:518,ban5:519,ban6:519,ban7:323,ban8:380,wen1:519,wen2:518,wen3:462,wen4:518,wen5:519,wen6:390,wen7:470,wen8:519,dan1:518,dan2:518,dan3:518,dan4:518,dan5:421,dan6:519,dan7:519,dan8:519};
 const BX={ting5:[60,82,374,437],wen1:[97,96,311,423],dan7:[60,48,380,471]};
@@ -85,12 +85,12 @@ function draw(v,id,root){const s=APP.S[id];v.innerHTML=s.h()+`<div class="nav">$
  v.querySelectorAll('.pg-one').forEach(g=>g.querySelectorAll('.pp').forEach(p=>p.addEventListener('click',()=>{g.querySelectorAll('.pp').forEach(x=>x.classList.remove('on'));p.classList.add('on')})));
  v.querySelectorAll('.pg-many .pp').forEach(p=>p.addEventListener('click',()=>p.classList.toggle('on')));
  v.querySelectorAll('.sw').forEach(w=>w.addEventListener('click',()=>{w.classList.toggle('on');if(w.dataset.k){const o=LS('t4sw',{});o[w.dataset.k]=w.classList.contains('on')?1:0;SV('t4sw',o)}}));
- if(s.b)s.b(v)}
+ if(s.b)s.b(v);if(window.T4F)window.T4F(v,id,root,APP)}
 function re(){const t=stack[stack.length-1];const y=t.v.scrollTop;draw(t.v,t.id,stack.length===1);t.v.scrollTop=y}
 function tabsH(id){const t=APP.tabs;return `<div class="tb ${APP.tbdk?'dk':''}">${t.map(([n,i,to])=>`<b class="${(APP.S[id].tab||id)===to?'on':''}" data-tab="${to}">${ic(i,22)}<span>${n}</span></b>`).join('')}</div>`}
 function sheet(html,on){const m=document.createElement('div');m.className='msk';m.innerHTML=`<div class="sh">${html}</div>`;stack[stack.length-1].v.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));const cl=()=>{m.classList.remove('on');setTimeout(()=>m.remove(),300)};m.onclick=e=>{if(e.target===m)cl()};if(on)on(m.querySelector('.sh'),cl);return cl}
 const swK=(k,d)=>{const o=LS('t4sw',{});return (o[k]??d)?'on':''};
 const thr=(st,d)=>`<svg class="thr" style="${st}" viewBox="0 0 100 100" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="${d}"/></svg>`;
 const fmtT=s=>p2(Math.floor(s/60))+':'+p2(Math.floor(s%60));
-window.T4={pre,re,boot,go,back,tab,sheet,close,ov,top,ic,thr,esc,LS,SV,tt,CN,swK,fmtT,p2};
+window.T4={app:()=>APP,pre,re,boot,go,back,tab,sheet,close,ov,top,ic,thr,esc,LS,SV,tt,CN,swK,fmtT,p2};
 })();
